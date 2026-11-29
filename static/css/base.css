@@ -1411,17 +1411,469 @@ th {
     text-decoration: underline;
 }
 
+/* ==================================================
+   HOMEPAGE
+   ================================================== */
 
-/* ---------- Reduced motion ---------- */
 
-@media (prefers-reduced-motion: reduce) {
+/* ---------- Hero section ---------- */
 
-    .product-card:hover,
-    .product-card:hover .product-image,
-    .profile-navigation .nav-link,
-    .order-product-link {
-        transform: none;
+.home-hero {
+    background-color: var(--soft-beige);
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+}
+
+.home-eyebrow {
+    color: var(--chocolate-brown);
+    font-family: var(--body-font);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.home-hero-title {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.home-hero-description {
+    color: var(--chocolate-brown);
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+.home-shop-button {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+
+/* ---------- Collections section ---------- */
+
+.home-collections {
+    background-color: var(--warm-cream);
+}
+
+.home-collections h2 {
+    color: var(--chocolate-brown);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.home-section-description {
+    color: var(--chocolate-brown);
+    line-height: 1.8;
+}
+
+
+/* ---------- Collection cards ---------- */
+
+.home-collection-card {
+    background-color: transparent;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.home-collection-card h3 {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+}
+
+.collection-image-link {
+    display: block;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.collection-visual {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--border-radius);
+    transition: transform 0.3s ease;
+}
+
+.collection-one {
+    background-color: var(--soft-beige);
+    color: var(--chocolate-brown);
+}
+
+.collection-two {
+    background-color: var(--caramel-brown);
+    color: var(--chocolate-brown);
+}
+
+.collection-visual i {
+    font-size: clamp(3rem, 6vw, 5rem);
+}
+
+.collection-image-link:hover .collection-visual {
+    transform: scale(1.03);
+}
+
+.collection-description {
+    color: var(--chocolate-brown);
+    line-height: 1.7;
+}
+
+
+/* ---------- Collection links ---------- */
+
+.collection-link {
+    display: inline-block;
+    color: var(--chocolate-brown);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.collection-link:hover {
+    color: var(--terracotta-orange);
+    text-decoration: underline;
+}
+
+.collection-link i {
+    transition: transform 0.2s ease;
+}
+
+.collection-link:hover i {
+    transform: translateX(4px);
+}
+
+
+/* ---------- Brand introduction ---------- */
+
+.home-brand-section {
+    background-color: var(--soft-beige);
+}
+
+.home-brand-icon {
+    color: var(--terracotta-orange);
+    font-size: 2.5rem;
+}
+
+.home-brand-section h2 {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.home-brand-tagline {
+    color: var(--chocolate-brown);
+    font-size: 1.15rem;
+}
+
+.home-brand-description {
+    color: var(--chocolate-brown);
+    line-height: 1.9;
+}
+
+
+/* ---------- Mobile layout ---------- */
+
+@media (max-width: 767.98px) {
+
+    .home-hero {
+        min-height: 380px;
     }
+
+    .home-hero-description {
+        font-size: 1rem;
+    }
+
+    .home-eyebrow {
+        letter-spacing: 1.5px;
+    }
+
+    .home-brand-tagline {
+        font-size: 1rem;
+    }
+}
+
+/* ==================================================
+   HEADER AND NAVIGATION
+   ================================================== */
+
+
+/* ---------- Site header ---------- */
+
+.site-header {
+    background-color: var(--warm-cream);
+    border-bottom: 1px solid var(--soft-beige);
+}
+
+.site-header .header-top {
+    border-bottom: 1px solid var(--soft-beige);
+}
+
+
+/* ---------- Brand logo ---------- */
+
+.site-header .brand-logo {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-header .brand-logo:hover {
+    color: var(--terracotta-orange);
+}
+
+
+/* ---------- Header action icons ---------- */
+
+.site-header .header-actions {
+    flex-shrink: 0;
+}
+
+.site-header .header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: var(--chocolate-brown);
+    font-size: 1.2rem;
+    text-decoration: none;
+    border-radius: 50%;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.site-header .header-icon:hover {
+    background-color: var(--soft-beige);
+    color: var(--terracotta-orange);
+}
+
+
+/* ---------- Navbar ---------- */
+
+.sia-navbar {
+    background-color: var(--warm-cream);
+
+    --bs-navbar-color: var(--chocolate-brown);
+    --bs-navbar-hover-color: var(--terracotta-orange);
+    --bs-navbar-active-color: var(--terracotta-orange);
+}
+
+.sia-navbar .nav-link {
+    position: relative;
+    padding: 10px 14px;
+    color: var(--chocolate-brown);
+    font-family: var(--body-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.sia-navbar .nav-link:hover,
+.sia-navbar .nav-link.active {
+    color: var(--terracotta-orange);
+}
+
+.sia-navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 14px;
+    right: 14px;
+    height: 2px;
+    background-color: var(--terracotta-orange);
+}
+
+.sia-navbar .sale-link {
+    color: var(--terracotta-orange);
+}
+
+
+/* ---------- Mobile navigation button ---------- */
+
+.sia-navbar .navbar-toggler {
+    padding: 10px 18px;
+    color: var(--chocolate-brown);
+    border: 1px solid var(--caramel-brown);
+    border-radius: 8px;
+    font-family: var(--body-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sia-navbar .navbar-toggler:hover {
+    background-color: var(--soft-beige);
+}
+
+.sia-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(112, 69, 45, 0.15);
+}
+
+
+/* ---------- Header search ---------- */
+
+.sia-header-search .form-control {
+    min-height: 46px;
+    padding: 12px 16px;
+    background-color: var(--pure-white);
+    color: var(--soft-black);
+    border: 1px solid var(--caramel-brown);
+    border-radius: 8px 0 0 8px;
+    font-family: var(--body-font);
+    font-size: 0.9rem;
+}
+
+.sia-header-search .form-control::placeholder {
+    color: var(--chocolate-brown);
+    opacity: 0.75;
+}
+
+.sia-header-search .form-control:focus {
+    border-color: var(--chocolate-brown);
+    box-shadow: 0 0 0 0.2rem rgba(112, 69, 45, 0.15);
+}
+
+.sia-header-search .btn {
+    min-width: 52px;
+    border-radius: 0 8px 8px 0;
+}
+
+#header-search {
+    scroll-margin-top: 20px;
+}
+
+
+/* ---------- Keyboard accessibility ---------- */
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+    outline: 2px solid var(--chocolate-brown);
+    outline-offset: 4px;
+}
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+
+
+/* ---------- Footer background ---------- */
+
+.site-footer {
+    background-color: var(--warm-cream);
+    color: var(--chocolate-brown);
+    border-top: 1px solid var(--soft-beige);
+}
+
+
+/* ---------- Footer introduction ---------- */
+
+.site-footer .footer-intro {
+    border-bottom: 1px solid var(--soft-beige);
+}
+
+.site-footer .footer-intro h2 {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-weight: 500;
+}
+
+.site-footer .footer-intro p {
+    color: var(--chocolate-brown);
+    font-size: 1rem;
+}
+
+
+/* ---------- Footer columns ---------- */
+
+.sia-footer-column h3 {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-weight: 600;
+}
+
+.footer-brand {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.footer-brand:hover {
+    color: var(--terracotta-orange);
+}
+
+.footer-description {
+    color: var(--chocolate-brown);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+
+/* ---------- Footer navigation ---------- */
+
+.sia-footer-column .nav-link {
+    color: var(--chocolate-brown);
+    font-family: var(--body-font);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.sia-footer-column .nav-link:hover {
+    color: var(--terracotta-orange);
+    text-decoration: underline;
+}
+
+.sia-footer-column .footer-sale-link {
+    color: var(--terracotta-orange);
+}
+
+
+/* ---------- Footer bottom ---------- */
+
+.site-footer .footer-bottom {
+    border-top: 1px solid var(--soft-beige);
+}
+
+.site-footer .footer-bottom p {
+    color: var(--chocolate-brown);
+}
+
+
+/* ---------- Payment information ---------- */
+
+.footer-payment {
+    color: var(--chocolate-brown);
+}
+
+.footer-payment-icons {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.footer-payment-icons i {
+    color: var(--chocolate-brown);
+}
+
+
+/* ---------- Keyboard accessibility ---------- */
+
+.site-footer a:focus-visible {
+    outline: 2px solid var(--chocolate-brown);
+    outline-offset: 4px;
 }
 
 
@@ -1486,6 +1938,42 @@ th {
     }
 }
 
+@media (max-width: 767.98px) {
+
+    .site-header .header-top {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+
+    .site-header .brand-logo {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+
+    .site-header .header-actions {
+        gap: 4px !important;
+    }
+
+    .site-header .header-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .sia-navbar .navbar-collapse {
+        padding-top: 16px;
+    }
+
+    .sia-navbar .navbar-nav {
+        gap: 6px;
+    }
+
+    .sia-navbar .nav-link {
+        padding: 12px 20px;
+    }
+}
+
 @media (max-width: 480px) {
 
     .brand-logo {
@@ -1515,6 +2003,20 @@ th {
     }
 }
 
+@media (max-width: 375px) {
+
+    .site-header .brand-logo {
+        font-size: 1.25rem;
+        letter-spacing: 1px;
+    }
+
+    .site-header .header-icon {
+        width: 32px;
+        height: 36px;
+        font-size: 1rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
     html {
@@ -1523,7 +2025,22 @@ th {
 
     *,
     *::before,
-    *::after {
-        transition: none !important;
+    *::after,
+    .collection-visual,
+    .collection-link,
+    .collection-link i,
+    .site-header .header-icon,
+    .sia-navbar .nav-link,
+    .sia-footer-column .nav-link {
+        transition: none;
+    }
+
+    .product-card:hover,
+    .product-card:hover .product-image,
+    .profile-navigation .nav-link,
+    .order-product-link
+    .collection-image-link:hover .collection-visual,
+    .collection-link:hover i {
+        transform: none;
     }
 }

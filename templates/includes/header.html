@@ -1,26 +1,38 @@
 <header class="site-header">
     <div class="container">
-        <div class="header-top">
 
-            <!-- Brand -->
-            <a href="{% url 'products' %}" class="brand-logo">SIA SHOP</a>
+        <!-- Header top section -->
+        <div class="header-top d-flex justify-content-between align-items-center py-4">
 
-            <!-- Header icons -->
-            <div class="header-actions">
+            <!-- Brand logo -->
+            <a href="{% url 'home' %}" class="brand-logo">
+                SIA SHOP
+            </a>
+
+            <!-- Header actions -->
+            <div class="header-actions d-flex align-items-center gap-3">
+
+                <!-- Search -->
                 <a href="#header-search" class="header-icon" aria-label="Search products" title="Search">
                     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                 </a>
 
+                <!-- Customer account -->
                 {% if request.user.is_authenticated %}
+
                     <a href="{% url 'profile' %}" class="header-icon" aria-label="My profile" title="My Profile">
                         <i class="fa-regular fa-user" aria-hidden="true"></i>
                     </a>
+
                 {% else %}
+
                     <a href="{% url 'account_login' %}" class="header-icon" aria-label="Login" title="Login">
                         <i class="fa-regular fa-user" aria-hidden="true"></i>
                     </a>
+
                 {% endif %}
 
+                <!-- Shopping bag -->
                 <a href="{% url 'view_bag' %}" class="header-icon" aria-label="Shopping bag" title="Shopping Bag">
                     <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
                 </a>
@@ -28,30 +40,72 @@
         </div>
 
         <!-- Main navigation -->
-        <nav class="main-navigation" aria-label="Main navigation">
-            <ul class="navigation-links">
-                <li>
-                    <a href="{% url 'products' %}">Shop</a>
-                </li>
-                <li>
-                    <a href="{% url 'products' %}?category=clothing">Clothing</a>
-                </li>
-                <li>
-                    <a href="{% url 'products' %}?category=accessories">Accessories</a>
-                </li>
-                <li>
-                    <a href="{% url 'products' %}?sale=true" class="sale-link">Sale</a>
-                </li>
-            </ul>
+        <nav class="navbar navbar-expand-md sia-navbar py-3" aria-label="Main navigation">
+
+            <!-- Mobile navigation button -->
+            <button class="navbar-toggler mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars me-2" aria-hidden="true"></i>
+                <span>Menu</span>
+            </button>
+
+            <!-- Navigation links -->
+            <div class="collapse navbar-collapse" id="mainNavigation">
+                <ul class="navbar-nav mx-auto align-items-center gap-md-4">
+
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                           {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>
+                            Home
+                        </a>
+                    </li>
+
+                    <!-- Shop -->
+                    <li class="nav-item">
+                        <a href="{% url 'products' %}" class="nav-link {% if request.resolver_match.url_name == 'products' and not request.GET.category and not request.GET.sale %}active{% endif %}">
+                            Shop
+                        </a>
+                    </li>
+
+                    <!-- Clothing -->
+                    <li class="nav-item">
+                        <a href="{% url 'products' %}?category=clothing" class="nav-link {% if request.resolver_match.url_name == 'products' and request.GET.category == 'clothing' and not request.GET.sale %}active{% endif %}">
+                            Clothing
+                        </a>
+                    </li>
+
+                    <!-- Accessories -->
+                    <li class="nav-item">
+                        <a href="{% url 'products' %}?category=accessories" class="nav-link {% if request.resolver_match.url_name == 'products' and request.GET.category == 'accessories' and not request.GET.sale %}active{% endif %}">
+                            Accessories
+                        </a>
+                    </li>
+
+                    <!-- Sale -->
+                    <li class="nav-item">
+                        <a href="{% url 'products' %}?sale=true" class="nav-link sale-link {% if request.resolver_match.url_name == 'products' and request.GET.sale == 'true' %}active{% endif %}">
+                            Sale
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </nav>
 
         <!-- Product search -->
-        <form method="GET" action="{% url 'products' %}" class="header-search" role="search">
-            <label for="header-search" class="visually-hidden">Search products</label>
-            <input type="search" id="header-search" name="q" placeholder="Find something beautiful..." required>
-            <button type="submit" aria-label="Submit product search">
-                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            </button>
-        </form>
+        <div class="row justify-content-center pb-4">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+                <form method="GET" action="{% url 'products' %}" class="sia-header-search" role="search">
+                    <label for="header-search" class="visually-hidden">
+                        Search products
+                    </label>
+                    <div class="input-group">
+                        <input type="search" class="form-control" id="header-search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search products..." required>
+                        <button type="submit" class="btn btn-primary" aria-label="Submit product search">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 </header>

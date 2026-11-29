@@ -1,7 +1,130 @@
 {% extends "base.html" %}
-
 {% load static %}
 
+{% block title %}Home | Sia Shop{% endblock %}
+
 {% block content %}
-    <h1 class="display-4 text-success">Sia Shop</h1>
+
+<!-- Hero section -->
+<section class="home-hero py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8 text-center">
+                <p class="home-eyebrow text-uppercase mb-3">
+                    Discover Our Collection
+                </p>
+                <h1 class="home-hero-title mb-4">
+                    Everyday Style. Timeless Essentials.
+                </h1>
+                <p class="home-hero-description mb-4">
+                    Explore our range of clothing and accessories.
+                </p>
+                <a href="{% url 'products' %}" class="btn btn-primary home-shop-button px-5 py-3">
+                    Shop Now
+                    <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Collections section -->
+<section class="home-collections py-5" aria-labelledby="collections-heading">
+    <div class="container">
+
+        <!-- Section heading -->
+        <div class="text-center mb-5">
+            <p class="home-eyebrow text-uppercase mb-2">
+                Thoughtfully Selected
+            </p>
+            <h2 id="collections-heading" class="mb-3">
+                Explore Our Collections
+            </h2>
+            <p class="home-section-description mb-0">
+                Discover styles for every occasion.
+            </p>
+        </div>
+
+        <!-- Collection cards -->
+        <div class="row g-4 justify-content-center">
+
+            <!-- Collection One -->
+            <div class="col-12 col-md-6">
+                <article class="card home-collection-card border-0 h-100">
+                    <a href="{% url 'products' %}?category=clothing" class="collection-image-link" aria-label="Explore our clothing collection">
+                        <div class="collection-visual collection-one d-flex align-items-center justify-content-center">
+                            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                        </div>
+                    </a>
+
+                    <div class="card-body text-center p-4">
+                        <p class="home-eyebrow small text-uppercase mb-2">
+                            Clothing
+                        </p>
+                        <h3 class="h4 mb-3">
+                            Collection One
+                        </h3>
+                        <p class="collection-description mb-3">
+                            Explore our range of clothing and accessories.
+                        </p>
+                        <a href="{% url 'products' %}?category=clothing" class="collection-link">
+                            Explore Now
+                            <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Collection Two -->
+            <div class="col-12 col-md-6">
+                <article class="card home-collection-card border-0 h-100">
+                    <a href="{% url 'products' %}?category=accessories" class="collection-image-link" aria-label="Explore our accessories collection">
+                        <div class="collection-visual collection-two d-flex align-items-center justify-content-center">
+                            <i class="fa-solid fa-gift" aria-hidden="true"></i>
+                        </div>
+                    </a>
+
+                    <div class="card-body text-center p-4">
+                        <p class="home-eyebrow small text-uppercase mb-2">
+                            Accessories
+                        </p>
+                        <h3 class="h4 mb-3">
+                            Collection Two
+                        </h3>
+                        <p class="collection-description mb-3">
+                            Little details that make every day special.
+                        </p>
+                        <a href="{% url 'products' %}?category=accessories" class="collection-link">
+                            Explore Now
+                            <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Brand introduction -->
+<section class="home-brand-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-7 text-center">
+                <div class="home-brand-icon mb-4">
+                    <i class="fa-solid fa-store" aria-hidden="true"></i>
+                </div>
+                <h2 class="mb-3">
+                    Style for Every Day.
+                </h2>
+                <p class="home-brand-tagline mb-3">
+                    Quality, comfort and versatility.
+                </p>
+                <p class="home-brand-description mb-0">
+                    Excellence in the little things is the essence at Sia Shop. Our designs combine simplicity, charm and carefully chosen details to add a little more to the everyday.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
 {% endblock %}
