@@ -2,20 +2,52 @@
 
 {% load i18n %}
 
-{% block head_title %}{% trans "Sign Out" %}{% endblock %}
+{% block head_title %}Logout{% endblock %}
 
-{% block content %}
-<h1>{% trans "Sign Out" %}</h1>
+{% block account_content %}
 
-<p>{% trans 'Are you sure you want to sign out?' %}</p>
+    <!-- Logout heading -->
+    <div class="text-center mb-4">
+        <i class="fa-solid fa-right-from-bracket auth-icon mb-3" aria-hidden="true"></i>
+        <h1 class="auth-title h2 mb-3">
+            Logout
+        </h1>
+        <p class="auth-description mb-0">
+            Are you sure you want to log out of your account?
+        </p>
+    </div>
 
-<form method="post" action="{% url 'account_logout' %}">
-  {% csrf_token %}
-  {% if redirect_field_value %}
-  <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}"/>
-  {% endif %}
-  <button type="submit">{% trans 'Sign Out' %}</button>
-</form>
+    <!-- Logout form -->
+    <form method="POST" action="{% url 'account_logout' %}">
 
+        {% csrf_token %}
+
+        {% if redirect_field_value %}
+
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+
+        {% endif %}
+
+        <!-- Confirm logout -->
+        <div class="d-grid gap-3">
+            <button type="submit" class="btn btn-primary py-3">
+                <i class="fa-solid fa-right-from-bracket me-2" aria-hidden="true"></i>
+                Confirm Logout
+            </button>
+            <a href="{% url 'profile' %}" class="btn btn-outline py-3">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+    <hr class="auth-divider my-4">
+
+    <!-- Return to homepage -->
+    <div class="text-center">
+        <a href="{% url 'home' %}" class="auth-link small">
+            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+            Back to Home
+        </a>
+    </div>
 
 {% endblock %}

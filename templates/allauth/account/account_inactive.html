@@ -2,10 +2,51 @@
 
 {% load i18n %}
 
-{% block head_title %}{% trans "Account Inactive" %}{% endblock %}
+{% block head_title %}Account Inactive{% endblock %}
 
-{% block content %}
-<h1>{% trans "Account Inactive" %}</h1>
+{% block account_content %}
 
-<p>{% trans "This account is inactive." %}</p>
+    <!-- Inactive account heading -->
+    <div class="text-center mb-4">
+        <i class="fa-solid fa-user-lock auth-icon mb-3" aria-hidden="true"></i>
+        <h1 class="auth-title h2 mb-3">
+            Account Inactive
+        </h1>
+        <p class="auth-description mb-0">
+            Your account is currently inactive.
+        </p>
+    </div>
+
+    <!-- Account status notification -->
+    <div class="alert alert-warning mb-4">
+        <h2 class="h6 fw-bold mb-2">
+            <i class="fa-solid fa-circle-exclamation me-2" aria-hidden="true"></i>
+            Account Access Unavailable
+        </h2>
+        <p class="mb-0">
+            You cannot sign in or access your account
+            while it is inactive.
+        </p>
+    </div>
+
+    <!-- Shopping navigation -->
+    <div class="d-grid gap-3">
+        <a href="{% url 'products' %}" class="btn btn-primary py-3">
+            Continue Shopping
+        </a>
+        <a href="{% url 'account_login' %}" class="btn btn-outline py-3">
+            Back to Login
+        </a>
+    </div>
+
+    <hr class="auth-divider my-4">
+
+    <!-- Return to homepage -->
+    <div class="text-center">
+        <a href="{% url 'home' %}" class="auth-link small">
+            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+            Back to Home
+        </a>
+    </div>
+
 {% endblock %}

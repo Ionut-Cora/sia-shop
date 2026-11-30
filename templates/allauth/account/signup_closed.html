@@ -2,10 +2,53 @@
 
 {% load i18n %}
 
-{% block head_title %}{% trans "Sign Up Closed" %}{% endblock %}
+{% block head_title %}Registration Unavailable{% endblock %}
 
-{% block content %}
-<h1>{% trans "Sign Up Closed" %}</h1>
+{% block account_content %}
 
-<p>{% trans "We are sorry, but the sign up is currently closed." %}</p>
+    <!-- Registration unavailable heading -->
+    <div class="text-center mb-4">
+        <i class="fa-solid fa-user-slash auth-icon mb-3" aria-hidden="true"></i>
+        <h1 class="auth-title h2 mb-3">
+            Registration Unavailable
+        </h1>
+        <p class="auth-description mb-0">
+            New account registration is currently unavailable.
+        </p>
+    </div>
+
+    <!-- Registration status notification -->
+    <div class="alert alert-info mb-4">
+        <h2 class="h6 fw-bold mb-2">
+            <i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>
+            Existing Customers
+        </h2>
+        <p class="mb-0">
+            If you already have an active account,
+            you can still sign in using your existing
+            login details.
+        </p>
+    </div>
+
+    <!-- Account navigation -->
+    <div class="d-grid gap-3">
+        <a href="{% url 'account_login' %}" class="btn btn-primary py-3">
+            <i class="fa-solid fa-right-to-bracket me-2" aria-hidden="true"></i>
+            Login
+        </a>
+        <a href="{% url 'products' %}" class="btn btn-outline py-3">
+            Continue Shopping
+        </a>
+    </div>
+
+    <hr class="auth-divider my-4">
+
+    <!-- Return to homepage -->
+    <div class="text-center">
+        <a href="{% url 'home' %}" class="auth-link small">
+            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+            Back to Home
+        </a>
+    </div>
+
 {% endblock %}

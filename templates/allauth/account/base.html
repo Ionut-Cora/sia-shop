@@ -1,40 +1,42 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>{% block head_title %}{% endblock %}</title>
+{% extends "base.html" %}
+
+{% block title %}
+    {% block head_title %}My Account{% endblock %} | Sia Shop
+{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
     {% block extra_head %}
     {% endblock %}
-  </head>
-  <body>
+{% endblock %}
+
+{% block content %}
+
     {% block body %}
 
-    {% if messages %}
-    <div>
-      <strong>Messages:</strong>
-      <ul>
-        {% for message in messages %}
-        <li>{{message}}</li>
-        {% endfor %}
-      </ul>
-    </div>
-    {% endif %}
+        <section class="auth-section py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+                        <div class="card auth-card border-0 shadow-sm">
+                            <div class="card-body p-4 p-md-5">
 
-    <div>
-      <strong>Menu:</strong>
-      <ul>
-        {% if user.is_authenticated %}
-        <li><a href="{% url 'account_email' %}">Change E-mail</a></li>
-        <li><a href="{% url 'account_logout' %}">Sign Out</a></li>
-        {% else %}
-        <li><a href="{% url 'account_login' %}">Sign In</a></li>
-        <li><a href="{% url 'account_signup' %}">Sign Up</a></li>
-        {% endif %}
-      </ul>
-    </div>
-    {% block content %}
+                                {% block account_content %}
+                                {% endblock %}
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     {% endblock %}
-    {% endblock %}
+
+{% endblock %}
+
+{% block postloadjs %}
+    {{ block.super }}
     {% block extra_body %}
     {% endblock %}
-  </body>
-</html>
+{% endblock %}

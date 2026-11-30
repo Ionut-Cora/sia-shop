@@ -1,21 +1,66 @@
 {% extends "account/base.html" %}
 
 {% load i18n %}
+{% load crispy_forms_tags %}
 
-{% block head_title %}{% trans "Signup" %}{% endblock %}
+{% block head_title %}Register{% endblock %}
 
-{% block content %}
-<h1>{% trans "Sign Up" %}</h1>
+{% block account_content %}
 
-<p>{% blocktrans %}Already have an account? Then please <a href="{{ login_url }}">sign in</a>.{% endblocktrans %}</p>
+    <!-- Registration heading -->
+    <div class="text-center mb-4">
+        <i class="fa-solid fa-user-plus auth-icon mb-3" aria-hidden="true"></i>
+        <h1 class="auth-title h2 mb-3">
+            Create an Account
+        </h1>
+        <p class="auth-description mb-0">
+            Register to manage your account, save delivery
+            details and view your order history.
+        </p>
+    </div>
 
-<form class="signup" id="signup_form" method="post" action="{% url 'account_signup' %}">
-  {% csrf_token %}
-  {{ form.as_p }}
-  {% if redirect_field_value %}
-  <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
-  {% endif %}
-  <button type="submit">{% trans "Sign Up" %} &raquo;</button>
-</form>
+    <!-- Registration form -->
+    <form class="signup" id="signup_form" method="POST" action="{% url 'account_signup' %}">
+
+        {% csrf_token %}
+
+        {{ form|crispy }}
+
+        {% if redirect_field_value %}
+
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+
+        {% endif %}
+
+        <!-- Registration button -->
+        <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary py-3">
+                <i class="fa-solid fa-user-plus me-2" aria-hidden="true"></i>
+                Create Account
+            </button>
+        </div>
+    </form>
+
+    <hr class="auth-divider my-4">
+
+    <!-- Existing customer login -->
+    <div class="text-center">
+        <p class="auth-description mb-3">
+            Already have an account?
+        </p>
+        <div class="d-grid">
+            <a href="{{ login_url }}" class="btn btn-outline py-3">
+                Login
+            </a>
+        </div>
+    </div>
+
+    <!-- Return to homepage -->
+    <div class="text-center mt-4">
+        <a href="{% url 'home' %}" class="auth-link small">
+            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+            Back to Home
+        </a>
+    </div>
 
 {% endblock %}

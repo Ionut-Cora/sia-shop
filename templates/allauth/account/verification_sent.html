@@ -2,11 +2,87 @@
 
 {% load i18n %}
 
-{% block head_title %}{% trans "Verify Your E-mail Address" %}{% endblock %}
+{% block head_title %}Verify Your Email Address{% endblock %}
 
-{% block content %}
-    <h1>{% trans "Verify Your E-mail Address" %}</h1>
+{% block account_content %}
 
-    <p>{% blocktrans %}We have sent an e-mail to you for verification. Follow the link provided to finalize the signup process. If you do not see the verification e-mail in your main inbox, check your spam folder. Please contact us if you do not receive the verification e-mail within a few minutes.{% endblocktrans %}</p>
+    <!-- Email verification heading -->
+    <div class="text-center mb-4">
+        <i class="fa-regular fa-envelope auth-icon mb-3" aria-hidden="true"></i>
+        <h1 class="auth-title h2 mb-3">
+            Verify Your Email Address
+        </h1>
+        <p class="auth-description mb-0">
+            A verification email has been sent to your
+            email address.
+        </p>
+    </div>
+
+    <!-- Verification instructions -->
+    <div class="alert alert-info mb-4">
+        <h2 class="h6 fw-bold mb-3">
+            <i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>
+            Next Steps
+        </h2>
+        <ol class="ps-3 mb-0">
+            <li class="mb-2">
+                Check your email inbox.
+            </li>
+            <li class="mb-2">
+                Open the verification email from Sia Shop.
+            </li>
+            <li>
+                Follow the verification link to confirm
+                your email address.
+            </li>
+        </ol>
+    </div>
+
+    <!-- Email delivery assistance -->
+    <div class="mb-4">
+        <h2 class="auth-title h6 mb-2">
+            Didn't Receive the Email?
+        </h2>
+        <p class="auth-description mb-2">
+            Check your spam or junk folder if the
+            verification email does not appear in your inbox.
+        </p>
+        <p class="auth-description mb-0">
+            Please allow a few minutes for the email
+            to arrive.
+        </p>
+    </div>
+
+    <!-- Account navigation -->
+    <div class="d-grid gap-3">
+
+        {% if request.user.is_authenticated %}
+
+            <a href="{% url 'account_email' %}" class="btn btn-primary py-3">
+                Manage Email Addresses
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'account_login' %}" class="btn btn-primary py-3">
+                Back to Login
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'products' %}" class="btn btn-outline py-3">
+            Continue Shopping
+        </a>
+    </div>
+
+    <hr class="auth-divider my-4">
+
+    <!-- Return to homepage -->
+    <div class="text-center">
+        <a href="{% url 'home' %}" class="auth-link small">
+            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+            Back to Home
+        </a>
+    </div>
 
 {% endblock %}

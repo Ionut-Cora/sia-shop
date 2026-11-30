@@ -1,22 +1,80 @@
 {% extends "socialaccount/base.html" %}
 
 {% load i18n %}
+{% load crispy_forms_tags %}
 
-{% block head_title %}{% trans "Signup" %}{% endblock %}
+{% block head_title %}Complete Registration{% endblock %}
 
-{% block content %}
-    <h1>{% trans "Sign Up" %}</h1>
+{% block socialaccount_content %}
 
-<p>{% blocktrans with provider_name=account.get_provider.name site_name=site.name %}You are about to use your {{provider_name}} account to login to
-{{site_name}}. As a final step, please complete the following form:{% endblocktrans %}</p>
+    <!-- Registration heading -->
+    <div class="text-center mb-4">
+        <i class="fa-solid fa-user-plus auth-icon mb-3" aria-hidden="true"></i>
+        <h1 class="auth-title h2 mb-3">
+            Complete Registration
+        </h1>
+        <p class="auth-description mb-0">
+            Complete your account details to register
+            with Sia Shop using your
+            {{ account.get_provider.name }} account.
+        </p>
+    </div>
 
-<form class="signup" id="signup_form" method="post" action="{% url 'socialaccount_signup' %}">
-  {% csrf_token %}
-  {{ form.as_p }}
-  {% if redirect_field_value %}
-  <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
-  {% endif %}
-  <button type="submit">{% trans "Sign Up" %} &raquo;</button>
-</form>
+    <!-- External account information -->
+    <div class="alert alert-info mb-4">
+        <h2 class="h6 fw-bold mb-2">
+            <i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>
+            Account Registration
+        </h2>
+        <p class="mb-0">
+            Review your information and complete the form
+            below to finish creating your Sia Shop account.
+        </p>
+    </div>
+
+    <!-- Social account registration form -->
+    <form class="signup" id="signup_form" method="POST" action="{% url 'socialaccount_signup' %}">
+
+        {% csrf_token %}
+
+        {{ form|crispy }}
+
+        {% if redirect_field_value %}
+
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+
+        {% endif %}
+
+        <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary py-3">
+                <i class="fa-solid fa-user-plus me-2" aria-hidden="true"></i>
+                Create Account
+            </button>
+        </div>
+    </form>
+
+    <hr class="auth-divider my-4">
+
+    <!-- Existing account navigation -->
+    <div class="text-center">
+        <p class="auth-description mb-3">
+            Already have an account?
+        </p>
+        <div class="d-grid">
+            <a href="{% url 'account_login' %}" class="btn btn-outline py-3">
+                Back to Login
+            </a>
+        </div>
+    </div>
+
+    <hr class="auth-divider my-4">
+
+    <!-- Return to homepage -->
+    <div class="text-center">
+        <a href="{% url 'home' %}" class="auth-link small">
+            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+            Back to Home
+        </a>
+    </div>
 
 {% endblock %}

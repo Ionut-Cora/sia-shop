@@ -2,10 +2,54 @@
 
 {% load i18n %}
 
-{% block head_title %}{% trans "Social Network Login Failure" %}{% endblock %}
+{% block head_title %}Social Login Error{% endblock %}
 
-{% block content %}
-<h1>{% trans "Social Network Login Failure" %}</h1>
+{% block socialaccount_content %}
 
-<p>{% trans "An error occurred while attempting to login via your social network account." %}</p>
+    <!-- Authentication error heading -->
+    <div class="text-center mb-4">
+        <i class="fa-solid fa-circle-exclamation auth-icon mb-3" aria-hidden="true"></i>
+        <h1 class="auth-title h2 mb-3">
+            Social Login Error
+        </h1>
+        <p class="auth-description mb-0">
+            We were unable to sign you in using
+            your external account.
+        </p>
+    </div>
+
+    <!-- Authentication error notification -->
+    <div class="alert alert-warning mb-4">
+        <h2 class="h6 fw-bold mb-2">
+            <i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i>
+            Authentication Unsuccessful
+        </h2>
+        <p class="mb-0">
+            An error occurred during the authentication process.
+            Return to the login page to try again or use
+            another available login method.
+        </p>
+    </div>
+
+    <!-- Account navigation -->
+    <div class="d-grid gap-3">
+        <a href="{% url 'account_login' %}" class="btn btn-primary py-3">
+            <i class="fa-solid fa-right-to-bracket me-2" aria-hidden="true"></i>
+            Back to Login
+        </a>
+        <a href="{% url 'products' %}" class="btn btn-outline py-3">
+            Continue Shopping
+        </a>
+    </div>
+
+    <hr class="auth-divider my-4">
+
+    <!-- Return to homepage -->
+    <div class="text-center">
+        <a href="{% url 'home' %}" class="auth-link small">
+            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+            Back to Home
+        </a>
+    </div>
+
 {% endblock %}

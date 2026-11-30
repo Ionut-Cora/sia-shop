@@ -11,7 +11,9 @@
     <div class="container text-center">
         <p class="shop-subtitle text-uppercase mb-2">My Account</p>
         <h1 class="mb-3">My Profile</h1>
-        <p class="mb-0">Manage your personal details and discover your past orders.</p>
+        <p class="mb-0">
+            Manage your account, delivery details and order history.
+        </p>
     </div>
 </section>
 
@@ -30,9 +32,11 @@
                             <div class="profile-avatar d-flex align-items-center justify-content-center mx-auto mb-3">
                                 <i class="fa-regular fa-user" aria-hidden="true"></i>
                             </div>
+
                             <h2 class="h5 mb-2">
                                 {{ request.user.username }}
                             </h2>
+
                             <p class="profile-email small mb-0">
                                 {{ request.user.email }}
                             </p>
@@ -43,22 +47,44 @@
                         <!-- Account navigation -->
                         <nav aria-label="Account navigation">
                             <div class="nav flex-column profile-navigation gap-2">
+
                                 <a href="#account-information" class="nav-link">
                                     <i class="fa-regular fa-user me-2" aria-hidden="true"></i>
                                     Account Information
                                 </a>
+
                                 <a href="#delivery-information" class="nav-link">
                                     <i class="fa-solid fa-location-dot me-2" aria-hidden="true"></i>
                                     Delivery Information
                                 </a>
+
                                 <a href="#order-history" class="nav-link">
                                     <i class="fa-solid fa-clock-rotate-left me-2" aria-hidden="true"></i>
                                     Order History
                                 </a>
+
+                                <a href="{% url 'account_email' %}" class="nav-link">
+                                    <i class="fa-regular fa-envelope me-2" aria-hidden="true"></i>
+                                    Manage Email Addresses
+                                </a>
+
+                                {% if request.user.has_usable_password %}
+                                    <a href="{% url 'account_change_password' %}" class="nav-link">
+                                        <i class="fa-solid fa-key me-2" aria-hidden="true"></i>
+                                        Change Password
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'account_set_password' %}" class="nav-link">
+                                        <i class="fa-solid fa-key me-2" aria-hidden="true"></i>
+                                        Set Password
+                                    </a>
+                                {% endif %}
+
                                 <a href="{% url 'products' %}" class="nav-link">
                                     <i class="fa-solid fa-bag-shopping me-2" aria-hidden="true"></i>
                                     Continue Shopping
                                 </a>
+
                             </div>
                         </nav>
 
@@ -69,6 +95,7 @@
                             <i class="fa-solid fa-right-from-bracket me-2" aria-hidden="true"></i>
                             Logout
                         </a>
+
                     </div>
                 </aside>
             </div>
@@ -79,49 +106,99 @@
                 <!-- Account information -->
                 <div class="card profile-card border-0 shadow-sm mb-4" id="account-information">
                     <div class="card-body p-4 p-md-5">
+
                         <h2 class="h4 mb-3">
                             <i class="fa-regular fa-user me-2" aria-hidden="true"></i>
                             Account Information
                         </h2>
+
                         <p class="profile-help-text small mb-4">
                             Your registered Sia Shop account details.
                         </p>
+
                         <div class="row g-4">
+
                             <div class="col-12 col-md-6">
                                 <div class="profile-information-box p-3">
+
                                     <p class="profile-label small mb-2">
                                         Username
                                     </p>
+
                                     <p class="fw-bold mb-0">
                                         {{ request.user.username }}
                                     </p>
+
                                 </div>
                             </div>
+
                             <div class="col-12 col-md-6">
                                 <div class="profile-information-box p-3">
+
                                     <p class="profile-label small mb-2">
                                         Email Address
                                     </p>
+
                                     <p class="fw-bold mb-0">
                                         {{ request.user.email }}
                                     </p>
+
                                 </div>
                             </div>
+
                         </div>
+
+                        <hr class="product-divider my-4">
+
+                        <!-- Account security -->
+                        <h3 class="h5 mb-3">
+                            <i class="fa-solid fa-shield-halved me-2" aria-hidden="true"></i>
+                            Account Security
+                        </h3>
+
+                        <p class="profile-help-text small mb-4">
+                            Manage your registered email addresses and
+                            update your account password.
+                        </p>
+
+                        <div class="d-grid d-md-flex flex-wrap gap-3">
+
+                            <a href="{% url 'account_email' %}" class="btn btn-outline">
+                                <i class="fa-regular fa-envelope me-2" aria-hidden="true"></i>
+                                Manage Email Addresses
+                            </a>
+
+                            {% if request.user.has_usable_password %}
+                                <a href="{% url 'account_change_password' %}" class="btn btn-outline">
+                                    <i class="fa-solid fa-key me-2" aria-hidden="true"></i>
+                                    Change Password
+                                </a>
+                            {% else %}
+                                <a href="{% url 'account_set_password' %}" class="btn btn-outline">
+                                    <i class="fa-solid fa-key me-2" aria-hidden="true"></i>
+                                    Set Password
+                                </a>
+                            {% endif %}
+
+                        </div>
+
                     </div>
                 </div>
 
                 <!-- Default delivery information -->
                 <div class="card profile-card border-0 shadow-sm mb-4" id="delivery-information">
                     <div class="card-body p-4 p-md-5">
+
                         <h2 class="h4 mb-3">
                             <i class="fa-solid fa-location-dot me-2" aria-hidden="true"></i>
                             Default Delivery Information
                         </h2>
+
                         <p class="profile-help-text small mb-4">
                             Save your delivery details for a faster
                             and easier checkout experience.
                         </p>
+
                         <form method="POST" action="{% url 'profile' %}">
 
                             {% csrf_token %}
@@ -134,65 +211,85 @@
 
                             <!-- Contact details -->
                             <h3 class="h6 mb-3">Contact Details</h3>
+
                             <div class="row g-3">
+
                                 <div class="col-12 col-md-6">
                                     {{ form.default_full_name|as_crispy_field }}
                                 </div>
+
                                 <div class="col-12 col-md-6">
                                     {{ form.default_phone_number|as_crispy_field }}
                                 </div>
+
                             </div>
 
                             <hr class="product-divider my-4">
 
                             <!-- Delivery address -->
                             <h3 class="h6 mb-3">Delivery Address</h3>
+
                             <div class="row g-3">
+
                                 <div class="col-12">
                                     {{ form.default_street_address1|as_crispy_field }}
                                 </div>
+
                                 <div class="col-12">
                                     {{ form.default_street_address2|as_crispy_field }}
                                 </div>
+
                                 <div class="col-12 col-md-6">
                                     {{ form.default_town_or_city|as_crispy_field }}
                                 </div>
+
                                 <div class="col-12 col-md-6">
                                     {{ form.default_county|as_crispy_field }}
                                 </div>
+
                                 <div class="col-12 col-md-6">
                                     {{ form.default_postcode|as_crispy_field }}
                                 </div>
+
                                 <div class="col-12 col-md-6">
                                     {{ form.default_country|as_crispy_field }}
                                 </div>
+
                             </div>
 
                             <!-- Save profile button -->
                             <div class="d-grid d-sm-flex justify-content-sm-end mt-4">
+
                                 <button type="submit" class="btn btn-primary px-4 py-3">
                                     <i class="fa-regular fa-floppy-disk me-2" aria-hidden="true"></i>
                                     Update Profile
                                 </button>
+
                             </div>
+
                         </form>
+
                     </div>
                 </div>
 
                 <!-- Order history -->
                 <div class="card profile-card border-0 shadow-sm" id="order-history">
                     <div class="card-body p-4 p-md-5">
+
                         <h2 class="h4 mb-3">
                             <i class="fa-solid fa-clock-rotate-left me-2" aria-hidden="true"></i>
                             Order History
                         </h2>
+
                         <p class="profile-help-text small mb-4">
                             View your previous orders and purchase details.
                         </p>
 
                         {% if orders %}
+
                             <div class="table-responsive">
                                 <table class="table profile-order-table align-middle mb-0">
+
                                     <thead>
                                         <tr>
                                             <th scope="col">Order Number</th>
@@ -202,8 +299,11 @@
                                             <th scope="col">Details</th>
                                         </tr>
                                     </thead>
+
                                     <tbody>
+
                                         {% for order in orders %}
+
                                             <tr>
 
                                                 <!-- Order reference -->
@@ -225,19 +325,27 @@
 
                                                 <!-- Payment status -->
                                                 <td>
+
                                                     {% if order.payment_status == 'paid' %}
+
                                                         <span class="badge order-status-paid">
                                                             {{ order.get_payment_status_display }}
                                                         </span>
+
                                                     {% elif order.payment_status == 'failed' %}
+
                                                         <span class="badge order-status-failed">
                                                             {{ order.get_payment_status_display }}
                                                         </span>
+
                                                     {% else %}
+
                                                         <span class="badge order-status-pending">
                                                             {{ order.get_payment_status_display }}
                                                         </span>
+
                                                     {% endif %}
+
                                                 </td>
 
                                                 <!-- Order details -->
@@ -247,29 +355,43 @@
                                                         <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
                                                     </a>
                                                 </td>
+
                                             </tr>
+
                                         {% endfor %}
+
                                     </tbody>
+
                                 </table>
                             </div>
+
                         {% else %}
 
                             <!-- Empty order history -->
                             <div class="empty-order-history text-center p-4 p-md-5">
+
                                 <i class="fa-solid fa-bag-shopping fa-3x mb-4" aria-hidden="true"></i>
+
                                 <h3 class="h5 mb-3">No Orders Yet</h3>
+
                                 <p class="mb-4">
                                     You have not placed any orders yet.
-                                    Discover something special in our collection.
+                                    Browse our range of clothing and accessories.
                                 </p>
+
                                 <a href="{% url 'products' %}" class="btn btn-primary px-4">
-                                    Explore Our Collection
+                                    Browse Products
                                 </a>
+
                             </div>
+
                         {% endif %}
+
                     </div>
                 </div>
+
             </div>
+
         </div>
     </div>
 </section>

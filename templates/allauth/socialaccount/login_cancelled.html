@@ -2,14 +2,53 @@
 
 {% load i18n %}
 
-{% block head_title %}{% trans "Login Cancelled" %}{% endblock %}
+{% block head_title %}Login Cancelled{% endblock %}
 
-{% block content %}
+{% block socialaccount_content %}
 
-<h1>{% trans "Login Cancelled" %}</h1>
+    <!-- Login cancelled heading -->
+    <div class="text-center mb-4">
+        <i class="fa-regular fa-circle-xmark auth-icon mb-3" aria-hidden="true"></i>
+        <h1 class="auth-title h2 mb-3">
+            Login Cancelled
+        </h1>
+        <p class="auth-description mb-0">
+            The external account sign-in process
+            has been cancelled.
+        </p>
+    </div>
 
-{% url 'account_login' as login_url %}
+    <!-- Cancellation information -->
+    <div class="alert alert-info mb-4">
+        <h2 class="h6 fw-bold mb-2">
+            <i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>
+            Sign-In Not Completed
+        </h2>
+        <p class="mb-0">
+            You can return to the login page to try again
+            or use another available sign-in method.
+        </p>
+    </div>
 
-<p>{% blocktrans %}You decided to cancel logging in to our site using one of your existing accounts. If this was a mistake, please proceed to <a href="{{login_url}}">sign in</a>.{% endblocktrans %}</p>
+    <!-- Account navigation -->
+    <div class="d-grid gap-3">
+        <a href="{% url 'account_login' %}" class="btn btn-primary py-3">
+            <i class="fa-solid fa-right-to-bracket me-2" aria-hidden="true"></i>
+            Back to Login
+        </a>
+        <a href="{% url 'products' %}" class="btn btn-outline py-3">
+            Continue Shopping
+        </a>
+    </div>
+
+    <hr class="auth-divider my-4">
+
+    <!-- Return to homepage -->
+    <div class="text-center">
+        <a href="{% url 'home' %}" class="auth-link small">
+            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+            Back to Home
+        </a>
+    </div>
 
 {% endblock %}

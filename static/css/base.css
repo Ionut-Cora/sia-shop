@@ -1876,6 +1876,167 @@ th {
     outline-offset: 4px;
 }
 
+/* ==================================================
+   AUTHENTICATION PAGES
+   ================================================== */
+
+
+/* ---------- Authentication section ---------- */
+
+.auth-section {
+    background-color: var(--warm-cream);
+}
+
+
+/* ---------- Authentication card ---------- */
+
+.auth-card {
+    background-color: var(--pure-white);
+    border-radius: var(--border-radius);
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------- Authentication typography ---------- */
+
+.auth-title {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-weight: 600;
+}
+
+.auth-description {
+    color: var(--chocolate-brown);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+
+/* ---------- Authentication icons ---------- */
+
+.auth-icon {
+    color: var(--chocolate-brown);
+    font-size: 2.5rem;
+}
+
+
+/* ---------- Authentication forms ---------- */
+
+.auth-card .form-label {
+    color: var(--chocolate-brown);
+    font-weight: 700;
+}
+
+.auth-card .form-control,
+.auth-card .form-select {
+    min-height: 46px;
+    border-color: var(--caramel-brown);
+    border-radius: 8px;
+}
+
+.auth-card .form-control:focus,
+.auth-card .form-select:focus {
+    border-color: var(--chocolate-brown);
+    box-shadow: 0 0 0 0.2rem rgba(112, 69, 45, 0.15);
+}
+
+
+/* ---------- Checkbox and radio controls ---------- */
+
+.auth-card .form-check-input:checked {
+    background-color: var(--chocolate-brown);
+    border-color: var(--chocolate-brown);
+}
+
+.auth-card .form-check-input:focus {
+    border-color: var(--chocolate-brown);
+    box-shadow: 0 0 0 0.2rem rgba(112, 69, 45, 0.15);
+}
+
+
+/* ---------- Form help text ---------- */
+
+.auth-card .form-text {
+    color: var(--chocolate-brown);
+    font-size: 0.85rem;
+}
+
+.auth-card .asteriskField {
+    color: var(--terracotta-orange);
+}
+
+
+/* ---------- Form validation ---------- */
+
+.auth-card .form-control.is-invalid,
+.auth-card .form-select.is-invalid,
+.auth-card .form-check-input.is-invalid {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.auth-card .form-control.is-invalid:focus,
+.auth-card .form-select.is-invalid:focus,
+.auth-card .form-check-input.is-invalid:focus {
+    border-color: var(--bs-form-invalid-border-color);
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+}
+
+.auth-card .invalid-feedback {
+    font-size: 0.85rem;
+}
+
+
+/* ---------- Authentication links ---------- */
+
+.auth-link {
+    color: var(--chocolate-brown);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    color: var(--terracotta-orange);
+    text-decoration: underline;
+}
+
+
+/* ---------- Authentication divider ---------- */
+
+.auth-divider {
+    border-color: var(--caramel-brown);
+    opacity: 0.5;
+}
+
+
+/* ---------- Email management ---------- */
+
+.auth-email-item {
+    --bs-border-color: var(--soft-beige);
+
+    background-color: var(--warm-cream);
+}
+
+.auth-email-item .form-check-label {
+    color: var(--soft-black);
+}
+
+.auth-email-item .form-check-label,
+.auth-email-item .form-check-input {
+    cursor: pointer;
+}
+
+.auth-primary-badge {
+    background-color: var(--chocolate-brown);
+    color: var(--pure-white);
+}
+
+
+/* ---------- Destructive account actions ---------- */
+
+.auth-card .btn-outline-danger {
+    border-color: var(--bs-btn-border-color);
+}
+
 
 /* ---------- Responsive layout ---------- */
 
@@ -2017,6 +2178,8 @@ th {
     }
 }
 
+/* ---------- Reduced motion accessibility ---------- */
+
 @media (prefers-reduced-motion: reduce) {
 
     html {
@@ -2025,20 +2188,12 @@ th {
 
     *,
     *::before,
-    *::after,
-    .collection-visual,
-    .collection-link,
-    .collection-link i,
-    .site-header .header-icon,
-    .sia-navbar .nav-link,
-    .sia-footer-column .nav-link {
-        transition: none;
+    *::after {
+        transition: none !important;
     }
 
     .product-card:hover,
     .product-card:hover .product-image,
-    .profile-navigation .nav-link,
-    .order-product-link
     .collection-image-link:hover .collection-visual,
     .collection-link:hover i {
         transform: none;

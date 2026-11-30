@@ -1,19 +1,107 @@
 {% extends "socialaccount/base.html" %}
+
 {% load i18n %}
 
-{% block content %}
-{% if process == "connect" %}
-<h1>{% blocktrans with provider.name as provider %}Connect {{ provider }}{% endblocktrans %}</h1>
+{% block head_title %}
+    {% if process == "connect" %}
+        Connect External Account
+    {% else %}
+        Sign In with {{ provider.name }}
+    {% endif %}
+{% endblock %}
 
-<p>{% blocktrans with provider.name as provider %}You are about to connect a new third party account from {{ provider }}.{% endblocktrans %}</p>
-{% else %}
-<h1>{% blocktrans with provider.name as provider %}Sign In Via {{ provider }}{% endblocktrans %}</h1>
+{% block socialaccount_content %}
 
-<p>{% blocktrans with provider.name as provider %}You are about to sign in using a third party account from {{ provider }}.{% endblocktrans %}</p>
-{% endif %}
+    <!-- Social authentication heading -->
+    <div class="text-center mb-4">
 
-<form method="post">
-  {% csrf_token %}
-  <button type="submit">{% trans "Continue" %}</button>
-</form>
+        {% if process == "connect" %}
+
+            <i class="fa-solid fa-link auth-icon mb-3" aria-hidden="true"></i>
+            <h1 class="auth-title h2 mb-3">
+                Connect {{ provider.name }}
+            </h1>
+            <p class="auth-description mb-0">
+                Connect your {{ provider.name }} account
+                to your existing Sia Shop account.
+            </p>
+
+        {% else %}
+
+            <i class="fa-solid fa-right-to-bracket auth-icon mb-3" aria-hidden="true"></i>
+            <h1 class="auth-title h2 mb-3">
+                Sign In with {{ provider.name }}
+            </h1>
+            <p class="auth-description mb-0">
+                Continue to sign in to Sia Shop using
+                your {{ provider.name }} account.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Authentication information -->
+    <div class="alert alert-info mb-4">
+        <h2 class="h6 fw-bold mb-2">
+            <i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>
+            External Authentication
+        </h2>
+        <p class="mb-0">
+            You will be redirected to {{ provider.name }}
+            to continue the authentication process.
+        </p>
+    </div>
+
+    <!-- Social authentication form -->
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="d-grid gap-3">
+            <button type="submit" class="btn btn-primary py-3">
+                Continue with {{ provider.name }}
+                <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+            </button>
+
+            {% if process == "connect" %}
+
+                <a href="{% url 'socialaccount_connections' %}" class="btn btn-outline py-3">
+                    Cancel
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'account_login' %}" class="btn btn-outline py-3">
+                    Back to Login
+                </a>
+
+            {% endif %}
+
+        </div>
+    </form>
+
+    <hr class="auth-divider my-4">
+
+    <!-- Return navigation -->
+    <div class="text-center">
+
+        {% if process == "connect" %}
+
+            <a href="{% url 'profile' %}" class="auth-link small">
+                <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+                Back to My Profile
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'home' %}" class="auth-link small">
+                <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+                Back to Home
+            </a>
+
+        {% endif %}
+
+    </div>
+
 {% endblock %}
