@@ -3,9 +3,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+    <!-- Document metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover beautiful finds, thoughtfully selected for you at Sia Shop.">
+    <meta name="description" content="{% block meta_description %}Shop clothing and accessories for men and women at Sia Shop. Explore everyday essentials and versatile styles.{% endblock %}">
     <title>{% block title %}Sia Shop{% endblock %}</title>
 
     <!-- Google Fonts -->
@@ -22,49 +24,44 @@
     <!-- Global stylesheet -->
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
 
+    <!-- Page-specific stylesheets -->
     {% block extra_css %}
     {% endblock %}
 
+    <!-- Page-specific JavaScript dependencies -->
     {% block extra_js %}
     {% endblock %}
+
 </head>
 
 <body>
 
+    <!-- Accessibility skip link -->
     <a class="skip-link" href="#main-content">
         Skip to main content
     </a>
 
+    <!-- Website header -->
     {% include 'includes/header.html' %}
 
-    {% if messages %}
-        <div class="messages-container container"
-             aria-live="polite">
+    <!-- Django notification messages -->
+    {% include 'includes/messages.html' %}
 
-            {% for message in messages %}
-                <div class="message {{ message.tags }}"
-                     role="status">
-
-                    {{ message }}
-
-                </div>
-            {% endfor %}
-
-        </div>
-    {% endif %}
-
-    <main id="main-content">
+    <!-- Main page content -->
+    <main id="main-content" tabindex="-1">
 
         {% block content %}
         {% endblock %}
 
     </main>
 
+    <!-- Website footer -->
     {% include 'includes/footer.html' %}
 
-    <!-- Bootstrap JavaScript -->
+    <!-- Bootstrap JavaScript bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- Page-specific JavaScript -->
     {% block postloadjs %}
     {% endblock %}
 

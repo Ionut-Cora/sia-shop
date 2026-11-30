@@ -8,35 +8,55 @@
 <!-- Order confirmation heading -->
 <section class="shop-heading py-5">
     <div class="container text-center">
+
         {% if order.payment_status == 'paid' %}
+
             <div class="confirmation-icon confirmation-success mb-4">
                 <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
             </div>
-            <p class="shop-subtitle text-uppercase mb-2">Order Confirmed</p>
+            <p class="shop-subtitle text-uppercase mb-2">
+                Order Confirmed
+            </p>
             <h1 class="mb-3">Thank You for Your Order!</h1>
-            <p class="mb-2">Your payment has been received successfully.</p>
-            <p class="mb-0">Thank you for shopping with Sia Shop.</p>
+            <p class="mb-2">
+                Your payment has been received successfully.
+            </p>
+            <p class="mb-0">
+                Thank you for shopping with Sia Shop.
+            </p>
+
         {% elif order.payment_status == 'failed' %}
+
             <div class="confirmation-icon confirmation-failed mb-4">
                 <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
             </div>
             <h1 class="mb-3">Payment Unsuccessful</h1>
-            <p class="mb-4">Your payment could not be completed.</p>
-            <a href="{% url 'checkout' %}" class="btn btn-primary px-4">
+            <p class="mb-4">
+                Your payment could not be completed.
+            </p>
+            <a href="{% url 'checkout' %}" class="btn btn-primary">
                 Return to Checkout
             </a>
+
         {% else %}
+
             <div class="confirmation-icon confirmation-pending mb-4">
                 <i class="fa-regular fa-clock" aria-hidden="true"></i>
             </div>
             <h1 class="mb-3">Payment Confirmation Pending</h1>
-            <p class="mb-2">We are waiting for confirmation of your payment.</p>
-            <p class="mb-4">Please refresh this page to check your payment status.</p>
-            <a href="{{ request.path }}" class="btn btn-primary px-4">
-                <i class="fa-solid fa-arrows-rotate me-2" aria-hidden="true"></i>
+            <p class="mb-2">
+                We are waiting for confirmation of your payment.
+            </p>
+            <p class="mb-4">
+                Please refresh this page to check your payment status.
+            </p>
+            <a href="{{ request.path }}" class="btn btn-primary">
+                <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
                 Refresh Payment Status
             </a>
+
         {% endif %}
+
     </div>
 </section>
 
@@ -48,31 +68,39 @@
 
                 <!-- Confirmation notification -->
                 {% if order.payment_status == 'paid' %}
+
                     <div class="alert confirmation-alert mb-4" role="status">
                         <div class="d-flex align-items-center gap-3">
                             <i class="fa-solid fa-envelope fa-xl" aria-hidden="true"></i>
                             <div>
                                 <strong>Order Confirmation</strong>
+
                                 {% if order.confirmation_email_sent %}
+
                                     <p class="mb-0 small">
                                         An order confirmation email has
                                         been sent to {{ order.email }}.
                                     </p>
+
                                 {% else %}
+
                                     <p class="mb-0 small">
                                         Your order is confirmed.
                                         Your confirmation email is
                                         awaiting delivery.
                                     </p>
+
                                 {% endif %}
+
                             </div>
                         </div>
                     </div>
+
                 {% endif %}
 
                 <!-- Order information -->
                 <div class="card confirmation-card border-0 shadow-sm mb-4">
-                    <div class="card-body p-4 p-md-5">
+                    <div class="card-body p-3 p-sm-4 p-lg-5">
                         <h2 class="h4 mb-4">
                             <i class="fa-solid fa-receipt me-2" aria-hidden="true"></i>
                             Order Information
@@ -81,7 +109,9 @@
 
                             <!-- Order number -->
                             <div class="col-12">
-                                <p class="confirmation-label small mb-2">Order Number</p>
+                                <p class="confirmation-label small mb-2">
+                                    Order Number
+                                </p>
                                 <p class="order-reference fw-bold mb-0">
                                     {{ order.order_number }}
                                 </p>
@@ -89,7 +119,9 @@
 
                             <!-- Order date -->
                             <div class="col-12 col-md-6">
-                                <p class="confirmation-label small mb-2">Order Date</p>
+                                <p class="confirmation-label small mb-2">
+                                    Order Date
+                                </p>
                                 <p class="mb-0">
                                     {{ order.date|date:"d F Y, H:i" }}
                                 </p>
@@ -97,31 +129,47 @@
 
                             <!-- Payment status -->
                             <div class="col-12 col-md-6">
-                                <p class="confirmation-label small mb-2">Payment Status</p>
+                                <p class="confirmation-label small mb-2">
+                                    Payment Status
+                                </p>
+
                                 {% if order.payment_status == 'paid' %}
+
                                     <span class="badge order-status-paid">
                                         <i class="fa-solid fa-check me-1" aria-hidden="true"></i>
+
                                         {{ order.get_payment_status_display }}
+
                                     </span>
+
                                 {% elif order.payment_status == 'failed' %}
+
                                     <span class="badge order-status-failed">
                                         <i class="fa-solid fa-xmark me-1" aria-hidden="true"></i>
+
                                         {{ order.get_payment_status_display }}
+
                                     </span>
+
                                 {% else %}
+
                                     <span class="badge order-status-pending">
                                         <i class="fa-regular fa-clock me-1" aria-hidden="true"></i>
+
                                         {{ order.get_payment_status_display }}
+
                                     </span>
+
                                 {% endif %}
+
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Purchased products -->
+                <!-- Order products -->
                 <div class="card confirmation-card border-0 shadow-sm mb-4">
-                    <div class="card-body p-4 p-md-5">
+                    <div class="card-body p-3 p-sm-4 p-lg-5">
                         <h2 class="h4 mb-4">
                             <i class="fa-solid fa-bag-shopping me-2" aria-hidden="true"></i>
                             Order Details
@@ -130,8 +178,12 @@
                             <table class="table confirmation-table align-middle mb-0">
                                 <thead>
                                     <tr>
-                                        <th scope="col">Product</th>
-                                        <th scope="col">Size</th>
+                                        <th scope="col">
+                                            Product
+                                        </th>
+                                        <th scope="col">
+                                            Size
+                                        </th>
                                         <th scope="col" class="text-center">
                                             Quantity
                                         </th>
@@ -140,8 +192,11 @@
                                         </th>
                                     </tr>
                                 </thead>
+
                                 <tbody>
+
                                     {% for item in order.lineitems.all %}
+
                                         <tr>
                                             <td class="fw-bold">
                                                 {{ item.product_name }}
@@ -156,15 +211,19 @@
                                                 £{{ item.lineitem_total|floatformat:2 }}
                                             </td>
                                         </tr>
+
                                     {% endfor %}
+
                                 </tbody>
                             </table>
                         </div>
 
                         <hr class="product-divider my-4">
 
-                        <div class="d-flex justify-content-between align-items-center gap-3">
-                            <h3 class="h5 mb-0">Order Total</h3>
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <h3 class="h5 mb-0">
+                                Order Total
+                            </h3>
                             <span class="confirmation-order-total fw-bold">
                                 £{{ order.order_total|floatformat:2 }}
                             </span>
@@ -174,18 +233,22 @@
 
                 <!-- Delivery information -->
                 <div class="card confirmation-card border-0 shadow-sm mb-4">
-                    <div class="card-body p-4 p-md-5">
+                    <div class="card-body p-3 p-sm-4 p-lg-5">
                         <h2 class="h4 mb-4">
                             <i class="fa-solid fa-truck me-2" aria-hidden="true"></i>
                             Delivery Information
                         </h2>
+
                         <div class="row g-4">
 
                             <!-- Delivery address -->
                             <div class="col-12 col-md-6">
-                                <h3 class="h6 mb-3">Delivery Address</h3>
+                                <h3 class="h6 mb-3">
+                                    Delivery Address
+                                </h3>
                                 <address class="mb-0">
                                     <strong>{{ order.full_name }}</strong><br>
+
                                     {{ order.street_address1 }}<br>
 
                                     {% if order.street_address2 %}
@@ -201,21 +264,34 @@
                                     {{ order.postcode }}<br>
 
                                     {{ order.country }}
+
                                 </address>
                             </div>
 
                             <!-- Contact details -->
                             <div class="col-12 col-md-6">
-                                <h3 class="h6 mb-3">Contact Details</h3>
+                                <h3 class="h6 mb-3">
+                                    Contact Details
+                                </h3>
                                 <p class="mb-3">
-                                    <span class="confirmation-label small">Email Address</span>
+                                    <span class="confirmation-label small">
+                                        Email Address
+                                    </span>
+
                                     <br>
+
                                     {{ order.email }}
+
                                 </p>
                                 <p class="mb-0">
-                                    <span class="confirmation-label small">Phone Number</span>
+                                    <span class="confirmation-label small">
+                                        Phone Number
+                                    </span>
+
                                     <br>
+
                                     {{ order.phone_number }}
+
                                 </p>
                             </div>
                         </div>
@@ -223,26 +299,22 @@
                 </div>
 
                 <!-- Navigation buttons -->
-                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-5">
-                    <a href="{% url 'products' %}" class="btn btn-primary px-4 py-3">
-                        <i class="fa-solid fa-bag-shopping me-2" aria-hidden="true"></i>
+                <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-center gap-3 mt-4">
+                    <a href="{% url 'products' %}" class="btn btn-primary">
+                        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
                         Continue Shopping
                     </a>
+
                     {% if request.user.is_authenticated and order.payment_status == 'paid' %}
-                        <a href="{% url 'profile' %}#order-history" class="btn btn-outline px-4 py-3">
-                            <i class="fa-solid fa-clock-rotate-left me-2" aria-hidden="true"></i>
+
+                        <a href="{% url 'profile' %}#order-history" class="btn btn-outline">
+                            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
                             View Order History
                         </a>
-                    {% endif %}
-                </div>
 
-                {% if order.payment_status == 'paid' %}
-                    <div class="confirmation-thank-you text-center mt-5">
-                        <i class="fa-regular fa-heart fa-2x mb-3" aria-hidden="true"></i>
-                        <h2 class="h4">Made with passion.</h2>
-                        <p class="mb-0">A little something special, just for you.</p>
-                    </div>
-                {% endif %}
+                    {% endif %}
+
+                </div>
             </div>
         </div>
     </div>

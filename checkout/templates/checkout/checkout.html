@@ -4,7 +4,10 @@
 
 {% block title %}Checkout | Sia Shop{% endblock %}
 
+{% block meta_description %}Complete your order at Sia Shop using our secure checkout.{% endblock %}
+
 {% block extra_js %}
+    {{ block.super }}
     <script src="https://js.stripe.com/v3/"></script>
 {% endblock %}
 
@@ -13,9 +16,13 @@
 <!-- Checkout heading -->
 <section class="shop-heading py-5">
     <div class="container text-center">
-        <p class="shop-subtitle text-uppercase mb-2">The Final Step</p>
+        <p class="shop-subtitle text-uppercase mb-2">
+            Order and Payment
+        </p>
         <h1 class="mb-3">Secure Checkout</h1>
-        <p class="mb-0">Review your order and complete your purchase.</p>
+        <p class="mb-0">
+            Review your order and complete your purchase.
+        </p>
     </div>
 </section>
 
@@ -26,26 +33,31 @@
 
             <!-- Order summary -->
             <div class="col-12 col-lg-5 order-lg-2">
-                <aside class="card checkout-summary-card border-0 shadow-sm">
-                    <div class="card-body p-4">
-                        <h2 class="h4 mb-4">
+                <aside class="card checkout-summary-card border-0 shadow-sm" aria-labelledby="checkout-summary-heading">
+                    <div class="card-body p-3 p-sm-4">
+                        <h2 id="checkout-summary-heading" class="h4 mb-4">
                             <i class="fa-solid fa-bag-shopping me-2" aria-hidden="true"></i>
                             Order Summary
                         </h2>
 
                         <!-- Order items -->
                         {% for item in order_items %}
-                            <div class="checkout-order-item py-3">
-                                <div class="d-flex justify-content-between align-items-start gap-3">
-                                    <div>
+
+                            <article class="checkout-order-item py-3">
+                                <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                                    <div class="checkout-item-details">
                                         <h3 class="h6 mb-2">
                                             {{ item.product_name }}
                                         </h3>
+
                                         {% if item.product_size %}
+
                                             <p class="small mb-1">
                                                 Size: {{ item.product_size }}
                                             </p>
+
                                         {% endif %}
+
                                         <p class="small mb-1">
                                             Quantity: {{ item.quantity }}
                                         </p>
@@ -54,16 +66,23 @@
                                             £{{ item.price|floatformat:2 }}
                                         </p>
                                     </div>
+
                                     <span class="checkout-item-price fw-bold">
+                                        <span class="visually-hidden">
+                                            Item subtotal:
+                                        </span>
+
                                         £{{ item.subtotal|floatformat:2 }}
+
                                     </span>
                                 </div>
-                            </div>
+                            </article>
+
                         {% endfor %}
 
                         <!-- Order totals -->
                         <hr class="product-divider my-4">
-                        <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                             <span>Subtotal</span>
                             <span class="fw-bold">
                                 £{{ total|floatformat:2 }}
@@ -72,8 +91,10 @@
 
                         <hr class="product-divider my-4">
 
-                        <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
-                            <h3 class="h5 mb-0">Order Total</h3>
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                            <h3 class="h5 mb-0">
+                                Order Total
+                            </h3>
                             <span class="checkout-order-total fw-bold">
                                 £{{ total|floatformat:2 }}
                             </span>
@@ -81,7 +102,7 @@
 
                         <!-- Return to bag -->
                         <a href="{% url 'view_bag' %}" class="btn btn-outline w-100">
-                            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                             Return to Shopping Bag
                         </a>
                     </div>
@@ -99,87 +120,103 @@
 
                     <!-- Delivery information -->
                     <div class="card checkout-form-card border-0 shadow-sm mb-4">
-                        <div class="card-body p-4 p-md-5">
+                        <div class="card-body p-3 p-sm-4 p-xl-5">
                             <h2 class="h4 mb-3">
                                 <i class="fa-solid fa-truck me-2" aria-hidden="true"></i>
                                 Delivery Information
                             </h2>
                             <p class="checkout-help-text small mb-4">
-                                Please enter your contact details and
-                                delivery address.
+                                Enter your contact details and delivery address.
                             </p>
 
                             <!-- Customer account information -->
                             {% if not request.user.is_authenticated %}
+
                                 <div class="checkout-account-notice p-3 mb-4">
-                                    <p class="small mb-2">Already have an account?</p>
+                                    <p class="small mb-2">
+                                        Already have an account?
+                                    </p>
                                     <a href="{% url 'account_login' %}?next={{ request.path|urlencode }}" class="fw-bold">
                                         Sign in to your account
                                     </a>
                                 </div>
+
                             {% endif %}
 
                             <!-- Form validation errors -->
                             {% if form.non_field_errors %}
-                                <div class="alert alert-danger" role="alert">
+
+                                <div class="alert alert-danger"
+                                     role="alert">
+
                                     {{ form.non_field_errors }}
+
                                 </div>
+
                             {% endif %}
 
+                            <p class="small checkout-help-text mb-4">
+                                Fields marked with an asterisk (*) are required.
+                            </p>
+
                             <!-- Contact information -->
-                            <h3 class="h6 mb-3">Contact Details</h3>
-                            <div class="row g-3">
-                                <div class="col-12">
-                                    {{ form.full_name|as_crispy_field }}
+                            <fieldset>
+                                <legend class="h6 mb-3">
+                                    Contact Details
+                                </legend>
+                                <div class="row gx-3">
+                                    <div class="col-12">
+                                        {{ form.full_name|as_crispy_field }}
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        {{ form.email|as_crispy_field }}
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        {{ form.phone_number|as_crispy_field }}
+                                    </div>
                                 </div>
-                                <div class="col-12 col-md-6">
-                                    {{ form.email|as_crispy_field }}
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    {{ form.phone_number|as_crispy_field }}
-                                </div>
-                            </div>
+                            </fieldset>
 
                             <hr class="product-divider my-4">
 
                             <!-- Delivery address -->
-                            <h3 class="h6 mb-3">Delivery Address</h3>
-                            <div class="row g-3">
-                                <div class="col-12">
-                                    {{ form.street_address1|as_crispy_field }}
+                            <fieldset>
+                                <legend class="h6 mb-3">
+                                    Delivery Address
+                                </legend>
+                                <div class="row gx-3">
+                                    <div class="col-12">
+                                        {{ form.street_address1|as_crispy_field }}
+                                    </div>
+                                    <div class="col-12">
+                                        {{ form.street_address2|as_crispy_field }}
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        {{ form.town_or_city|as_crispy_field }}
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        {{ form.county|as_crispy_field }}
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        {{ form.postcode|as_crispy_field }}
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        {{ form.country|as_crispy_field }}
+                                    </div>
                                 </div>
-                                <div class="col-12">
-                                    {{ form.street_address2|as_crispy_field }}
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    {{ form.town_or_city|as_crispy_field }}
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    {{ form.county|as_crispy_field }}
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    {{ form.postcode|as_crispy_field }}
-                                </div>
-                                <div class="col-12 col-md-6">
-                                    {{ form.country|as_crispy_field }}
-                                </div>
-                            </div>
-                            <p class="small checkout-help-text mt-3 mb-0">
-                                Fields marked with an asterisk (*) are required.
-                            </p>
+                            </fieldset>
                         </div>
                     </div>
 
                     <!-- Payment details -->
                     <div class="card checkout-payment-card border-0 shadow-sm">
-                        <div class="card-body p-4 p-md-5">
+                        <div class="card-body p-3 p-sm-4 p-xl-5">
                             <h2 class="h4 mb-3">
                                 <i class="fa-solid fa-credit-card me-2" aria-hidden="true"></i>
                                 Payment Details
                             </h2>
                             <p class="checkout-help-text small mb-4">
-                                Enter your payment details below to
-                                complete your order.
+                                Enter your payment details to complete your order.
                             </p>
 
                             <!-- Stripe Payment Element -->
@@ -191,16 +228,18 @@
                             <hr class="product-divider my-4">
 
                             <!-- Amount to pay -->
-                            <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
-                                <span class="fw-bold">Amount to Pay</span>
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                                <span class="fw-bold">
+                                    Amount to Pay
+                                </span>
                                 <span class="checkout-order-total fw-bold">
                                     £{{ total|floatformat:2 }}
                                 </span>
                             </div>
 
                             <!-- Submit payment -->
-                            <button type="submit" id="submit-button" class="btn btn-primary w-100 py-3">
-                                <i class="fa-solid fa-lock me-2" aria-hidden="true"></i>
+                            <button type="submit" id="submit-button" class="btn btn-primary btn-lg w-100">
+                                <i class="fa-solid fa-lock" aria-hidden="true"></i>
                                 Pay Now
                             </button>
 
@@ -210,10 +249,10 @@
                                     <i class="fa-solid fa-shield-halved me-1" aria-hidden="true"></i>
                                     Your payment is securely processed by Stripe.
                                 </p>
-                                <div class="payment-icons d-flex justify-content-center align-items-center gap-3">
-                                    <i class="fa-brands fa-cc-visa" aria-hidden="true"></i>
-                                    <i class="fa-brands fa-cc-mastercard" aria-hidden="true"></i>
-                                    <i class="fa-brands fa-cc-stripe" aria-hidden="true"></i>
+                                <div class="payment-icons d-flex flex-wrap justify-content-center align-items-center gap-3">
+                                    <i class="fa-brands fa-cc-visa" role="img" aria-label="Visa"></i>
+                                    <i class="fa-brands fa-cc-mastercard" role="img" aria-label="Mastercard"></i>
+                                    <i class="fa-brands fa-cc-stripe" role="img" aria-label="Stripe"></i>
                                 </div>
                             </div>
                         </div>
@@ -227,6 +266,8 @@
 {% endblock %}
 
 {% block postloadjs %}
+
+    {{ block.super }}
 
     {{ stripe_public_key|json_script:"stripe-public-key" }}
     {{ client_secret|json_script:"client-secret" }}

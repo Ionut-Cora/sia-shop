@@ -3,74 +3,102 @@
 
 {% block title %}Shopping Bag | Sia Shop{% endblock %}
 
+{% block meta_description %}Review your selected products, update quantities and proceed to secure checkout at Sia Shop.{% endblock %}
+
 {% block content %}
 
 <!-- Shopping bag heading -->
 <section class="shop-heading py-5">
     <div class="container text-center">
-        <p class="shop-subtitle text-uppercase mb-2">Your Finds</p>
+        <p class="shop-subtitle text-uppercase mb-2">
+            Shopping Bag
+        </p>
         <h1 class="mb-3">Your Shopping Bag</h1>
-        <p class="mb-0">A little something special, just for you.</p>
+        <p class="mb-0">
+            Review your selected products before proceeding to checkout.
+        </p>
     </div>
 </section>
 
 <section class="shopping-bag-section py-5">
     <div class="container">
+
         {% if bag_items %}
+
             <div class="row g-4 align-items-start">
 
                 <!-- Shopping bag items -->
                 <div class="col-12 col-lg-8">
                     <div class="card bag-card border-0 shadow-sm">
                         <div class="card-body p-3 p-md-4">
-                            <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
                                 <h2 class="h4 mb-0">Your Items</h2>
                                 <span class="bag-item-count">
                                     {{ bag_items|length }}
-                                    item{{ bag_items|length|pluralize }}
+                                    product selection{{ bag_items|length|pluralize }}
                                 </span>
                             </div>
 
                             {% for item in bag_items %}
+
                                 <article class="bag-item py-4">
                                     <div class="row g-3">
 
                                         <!-- Product image -->
                                         <div class="col-4 col-md-3">
-                                            <a href="{% url 'product_detail' item.product.id %}">
+                                            <a href="{% url 'product_detail' item.product.id %}" class="d-block" aria-label="View details for {{ item.product.name }}">
+
                                                 {% if item.product.image %}
-                                                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="img-fluid bag-product-image" loading="lazy">
+
+                                                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="img-fluid bag-product-image" loading="lazy" decoding="async">
+
                                                 {% elif item.product.image_url %}
-                                                    <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}" class="img-fluid bag-product-image" loading="lazy">
+
+                                                    <img src="{{ item.product.image_url }}" alt="{{ item.product.name }}" class="img-fluid bag-product-image" loading="lazy" decoding="async">
+
                                                 {% else %}
+
                                                     <div class="bag-image-placeholder d-flex flex-column align-items-center justify-content-center">
-                                                        <i class="fa-solid fa-bag-shopping fa-2x" aria-hidden="true"></i>
-                                                        <span class="small mt-2">No image</span>
+                                                        <i class="fa-solid fa-image fa-2x" aria-hidden="true"></i>
+                                                        <span class="small mt-2">
+                                                            Image unavailable
+                                                        </span>
                                                     </div>
+
                                                 {% endif %}
+
                                             </a>
                                         </div>
 
                                         <!-- Product information -->
                                         <div class="col-8 col-md-9">
                                             <div class="row g-3">
-                                                <div class="col-12 col-md-7">
+                                                <div class="col-12 col-xl-7">
+
                                                     {% if item.product.category %}
+
                                                         <p class="product-category small text-uppercase mb-1">
                                                             {{ item.product.category.friendly_name|default:item.product.category.name }}
                                                         </p>
+
                                                     {% endif %}
+
                                                     <h3 class="h5 mb-2">
                                                         <a href="{% url 'product_detail' item.product.id %}">
                                                             {{ item.product.name }}
                                                         </a>
+
                                                     </h3>
+
                                                     {% if item.size %}
+
                                                         <p class="small mb-2">
                                                             <strong>Size:</strong>
                                                             {{ item.size }}
                                                         </p>
+
                                                     {% endif %}
+
                                                     <p class="small mb-3">
                                                         Unit Price:
                                                         £{{ item.unit_price|floatformat:2 }}
@@ -82,15 +110,17 @@
                                                         {% csrf_token %}
 
                                                         {% if item.size %}
+
                                                             <input type="hidden" name="size" value="{{ item.size }}">
+
                                                         {% endif %}
 
                                                         <label for="quantity_{{ item.item_id }}_{{ item.size|default:'none' }}" class="form-label small">
                                                             Quantity
                                                         </label>
                                                         <div class="d-flex flex-wrap align-items-center gap-2">
-                                                            <input type="number" id="quantity_{{ item.item_id }}_{{ item.size|default:'none' }}" name="quantity" class="form-control bag-quantity-input" value="{{ item.quantity }}" min="1" max="99" required>
-                                                            <button type="submit" class="btn btn-secondary btn-sm">
+                                                            <input type="number" id="quantity_{{ item.item_id }}_{{ item.size|default:'none' }}" name="quantity" class="form-control bag-quantity-input" value="{{ item.quantity }}" min="1" max="99" step="1" required>
+                                                            <button type="submit" class="btn btn-secondary btn-sm" aria-label="Update quantity for {{ item.product.name }}{% if item.size %}, size {{ item.size }}{% endif %}">
                                                                 Update
                                                             </button>
                                                         </div>
@@ -98,8 +128,10 @@
                                                 </div>
 
                                                 <!-- Subtotal and remove -->
-                                                <div class="col-12 col-md-5 text-md-end">
-                                                    <p class="small mb-1">Subtotal</p>
+                                                <div class="col-12 col-xl-5 text-xl-end">
+                                                    <p class="small mb-1">
+                                                        Subtotal
+                                                    </p>
                                                     <p class="bag-line-total fw-bold mb-3">
                                                         £{{ item.line_total|floatformat:2 }}
                                                     </p>
@@ -110,11 +142,13 @@
                                                         {% csrf_token %}
 
                                                         {% if item.size %}
+
                                                             <input type="hidden" name="size" value="{{ item.size }}">
+
                                                         {% endif %}
 
-                                                        <button type="submit" class="btn btn-sm bag-remove-button">
-                                                            <i class="fa-regular fa-trash-can me-1" aria-hidden="true"></i>
+                                                        <button type="submit" class="btn btn-sm bag-remove-button" aria-label="Remove {{ item.product.name }}{% if item.size %}, size {{ item.size }}{% endif %} from shopping bag">
+                                                            <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
                                                             Remove
                                                         </button>
                                                     </form>
@@ -123,14 +157,16 @@
                                         </div>
                                     </div>
                                 </article>
+
                             {% endfor %}
+
                         </div>
                     </div>
 
                     <!-- Continue shopping -->
-                    <div class="mt-4">
-                        <a href="{% url 'products' %}" class="btn btn-outline px-4">
-                            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
+                    <div class="d-grid d-sm-block mt-4">
+                        <a href="{% url 'products' %}" class="btn btn-outline">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                             Continue Shopping
                         </a>
                     </div>
@@ -138,10 +174,12 @@
 
                 <!-- Order summary -->
                 <div class="col-12 col-lg-4">
-                    <aside class="card bag-summary-card border-0 shadow-sm">
-                        <div class="card-body p-4">
-                            <h2 class="h4 mb-4">Order Summary</h2>
-                            <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+                    <aside class="card bag-summary-card border-0 shadow-sm" aria-labelledby="bag-summary-heading">
+                        <div class="card-body p-3 p-sm-4">
+                            <h2 id="bag-summary-heading" class="h4 mb-4">
+                                Order Summary
+                            </h2>
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                                 <span>Subtotal</span>
                                 <span class="fw-bold">
                                     £{{ total|floatformat:2 }}
@@ -150,59 +188,66 @@
 
                             <hr class="product-divider my-4">
 
-                            <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
-                                <h3 class="h5 mb-0"> Order Total</h3>
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                                <h3 class="h5 mb-0">
+                                    Order Total
+                                </h3>
                                 <span class="bag-order-total fw-bold">
                                     £{{ total|floatformat:2 }}
                                 </span>
                             </div>
 
                             <!-- Checkout button -->
-                            <a href="{% url 'checkout' %}" class="btn btn-primary w-100 py-3">
-                                <i class="fa-solid fa-lock me-2" aria-hidden="true"></i>
+                            <a href="{% url 'checkout' %}" class="btn btn-primary btn-lg w-100">
+                                <i class="fa-solid fa-lock" aria-hidden="true"></i>
                                 Secure Checkout
                             </a>
 
                             <!-- Payment information -->
                             <div class="bag-payment-info text-center mt-4">
-                                <p class="small mb-2">
+                                <p class="small mb-3">
                                     <i class="fa-solid fa-shield-halved me-1" aria-hidden="true"></i>
                                     Secure payment powered by Stripe
                                 </p>
-                                <div class="payment-icons d-flex justify-content-center align-items-center gap-3">
-                                    <i class="fa-brands fa-cc-visa" aria-hidden="true"></i>
-                                    <i class="fa-brands fa-cc-mastercard" aria-hidden="true"></i>
-                                    <i class="fa-brands fa-cc-stripe" aria-hidden="true"></i>
+                                <div class="payment-icons d-flex flex-wrap justify-content-center align-items-center gap-3">
+                                    <i class="fa-brands fa-cc-visa" role="img" aria-label="Visa"></i>
+                                    <i class="fa-brands fa-cc-mastercard" role="img" aria-label="Mastercard"></i>
+                                    <i class="fa-brands fa-cc-stripe" role="img" aria-label="Stripe"></i>
                                 </div>
                             </div>
                         </div>
                     </aside>
                 </div>
             </div>
+
         {% else %}
 
             <!-- Empty shopping bag -->
             <div class="row justify-content-center">
                 <div class="col-12 col-md-8 col-lg-6">
                     <div class="card empty-bag-card border-0 shadow-sm">
-                        <div class="card-body text-center p-5">
+                        <div class="card-body text-center p-4 p-md-5">
                             <div class="empty-bag-icon mb-4">
                                 <i class="fa-solid fa-bag-shopping fa-4x" aria-hidden="true"></i>
                             </div>
-                            <h2 class="mb-3">Your Bag Is Empty</h2>
+                            <h2 class="mb-3">
+                                Your Bag Is Empty
+                            </h2>
                             <p class="mb-4">
-                                Discover our collection and find
-                                something beautiful to make your own.
+                                You have not added any products to your shopping bag.
+                                Browse our range of clothing and accessories.
                             </p>
-                            <a href="{% url 'products' %}" class="btn btn-primary px-4 py-3">
-                                Explore Our Collection
-                                <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+                            <a href="{% url 'products' %}" class="btn btn-primary btn-lg">
+                                Browse Products
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
+
         {% endif %}
+
     </div>
 </section>
 

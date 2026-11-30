@@ -1,0 +1,66 @@
+{% if messages %}
+
+    <div class="messages-container container pt-3">
+
+        {% for message in messages %}
+
+            <div class="alert
+                        {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+                            alert-danger
+                        {% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                            alert-success
+                        {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                            alert-warning
+                        {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+                            alert-info
+                        {% else %}
+                            alert-secondary
+                        {% endif %}
+                        alert-dismissible fade show shadow-sm"
+                 {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR or message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                     role="alert"
+                 {% else %}
+                     role="status"
+                 {% endif %}>
+
+                <div class="d-flex align-items-start gap-3">
+
+                    <!-- Notification icon -->
+                    {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+
+                        <i class="fa-solid fa-circle-check mt-1" aria-hidden="true"></i>
+
+                    {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+
+                        <i class="fa-solid fa-circle-exclamation mt-1" aria-hidden="true"></i>
+
+                    {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+
+                        <i class="fa-solid fa-triangle-exclamation mt-1" aria-hidden="true"></i>
+
+                    {% else %}
+
+                        <i class="fa-solid fa-circle-info mt-1" aria-hidden="true"></i>
+
+                    {% endif %}
+
+                    <!-- Notification content -->
+                    <div class="text-break">
+
+                        {{ message }}
+
+                    </div>
+
+                </div>
+
+                <!-- Dismiss notification -->
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss notification">
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
