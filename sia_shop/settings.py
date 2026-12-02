@@ -113,15 +113,11 @@ CRISPY_TEMPLATE_PACK = 'bootstrap5'
 
 # Database
 
-if os.environ.get('DATABASE_URL'):
+if 'DATABASE_URL' in os.environ:
     DATABASES = {
-        'default': dj_database_url.parse(
-            os.environ['DATABASE_URL'],
-            conn_max_age=600,
-            ssl_require=True,
-        )
+        'default': dj_database_url.parse(os.environ.get('DATABASE_URL'))
     }
-else:
+else: 
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
