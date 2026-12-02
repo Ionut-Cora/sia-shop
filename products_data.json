@@ -1,0 +1,69 @@
+[
+{
+    "model": "products.category",
+    "pk": 1,
+    "fields": {
+        "name": "clothing",
+        "friendly_name": "Clothing"
+    }
+},
+{
+    "model": "products.category",
+    "pk": 2,
+    "fields": {
+        "name": "accessories",
+        "friendly_name": "Accessories"
+    }
+},
+{
+    "model": "products.product",
+    "pk": 2,
+    "fields": {
+        "category": 1,
+        "sku": "TEST002",
+        "name": "Basic T-Shirt",
+        "description": "Comfortable everyday cotton T-shirt",
+        "price": "15.99",
+        "sale_price": null,
+        "has_sizes": true,
+        "available_sizes": "S,M,L",
+        "rating": "4.50",
+        "image_url": "https://placehold.co/400x400/png",
+        "image": "media/rubens-nguyen-Fy7RX0gHZRM-unsplash_ww0qes"
+    }
+},
+{
+    "model": "products.product",
+    "pk": 3,
+    "fields": {
+        "category": 1,
+        "sku": "TEST003",
+        "name": "Summer Dress",
+        "description": "Lightweight summer dress",
+        "price": "39.99",
+        "sale_price": "29.99",
+        "has_sizes": true,
+        "available_sizes": "XS,S,M,L",
+        "rating": "4.80",
+        "image_url": "https://placehold.co/400x400/png",
+        "image": ""
+    }
+},
+{
+    "model": "products.product",
+    "pk": 4,
+    "fields": {
+        "category": 2,
+        "sku": "TEST004",
+        "name": "Classic Handbag",
+        "description": "Stylish everyday handbag",
+        "price": "29.99",
+        "sale_price": null,
+        "has_sizes": false,
+        "available_sizes": "",
+        "rating": "4.20",
+        "image_url": "https://placehold.co/400x400/png",
+        "image": ""
+    }
+}
+]
