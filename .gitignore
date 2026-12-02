@@ -3,6 +3,7 @@
 
 # Environment variables
 .env
+env.py
 
 # Python
 *.pyc
@@ -10,3 +11,5 @@ __pycache__/
 
 # Database
 *.sqlite3
+
+staticfiles/
