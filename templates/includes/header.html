@@ -40,7 +40,7 @@
         </div>
 
         <!-- Main navigation -->
-        <nav class="navbar navbar-expand-md sia-navbar py-3" aria-label="Main navigation">
+        <nav class="navbar navbar-expand-lg sia-navbar py-3" aria-label="Main navigation">
 
             <!-- Mobile navigation button -->
             <button class="navbar-toggler mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
 
             <!-- Navigation links -->
             <div class="collapse navbar-collapse" id="mainNavigation">
-                <ul class="navbar-nav mx-auto align-items-center gap-md-4">
+                <ul class="navbar-nav mx-auto align-items-center gap-lg-4">
 
                     <!-- Home -->
                     <li class="nav-item">
@@ -60,25 +60,52 @@
                         </a>
                     </li>
 
-                    <!-- Shop -->
+                    <!-- Shop All -->
                     <li class="nav-item">
                         <a href="{% url 'products' %}" class="nav-link {% if request.resolver_match.url_name == 'products' and not request.GET.category and not request.GET.sale %}active{% endif %}">
-                            Shop
+                            Shop All
                         </a>
                     </li>
 
-                    <!-- Clothing -->
+                    <!-- Men's Clothing -->
                     <li class="nav-item">
-                        <a href="{% url 'products' %}?category=clothing" class="nav-link {% if request.resolver_match.url_name == 'products' and request.GET.category == 'clothing' and not request.GET.sale %}active{% endif %}">
-                            Clothing
+                        <a href="{% url 'products' %}?category=mens_clothing" class="nav-link {% if request.resolver_match.url_name == 'products' and request.GET.category == 'mens_clothing' and not request.GET.sale %}active{% endif %}">
+                            Men's Clothing
                         </a>
                     </li>
 
-                    <!-- Accessories -->
+                    <!-- Women's Clothing -->
                     <li class="nav-item">
-                        <a href="{% url 'products' %}?category=accessories" class="nav-link {% if request.resolver_match.url_name == 'products' and request.GET.category == 'accessories' and not request.GET.sale %}active{% endif %}">
+                        <a href="{% url 'products' %}?category=womens_clothing" class="nav-link {% if request.resolver_match.url_name == 'products' and request.GET.category == 'womens_clothing' and not request.GET.sale %}active{% endif %}">
+                            Women's Clothing
+                        </a>
+                    </li>
+
+                    <!-- Accessories dropdown -->
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'products' and not request.GET.sale %}{% if request.GET.category == 'mens_accessories' or request.GET.category == 'womens_accessories' or request.GET.category == 'mens_accessories,womens_accessories' %}active{% endif %}{% endif %}" id="accessoriesDropdown" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Accessories
-                        </a>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="accessoriesDropdown">
+                            <li>
+                                <a href="{% url 'products' %}?category=mens_accessories,womens_accessories" class="dropdown-item {% if request.GET.category == 'mens_accessories,womens_accessories' %}active{% endif %}">
+                                    All Accessories
+                                </a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a href="{% url 'products' %}?category=mens_accessories" class="dropdown-item {% if request.GET.category == 'mens_accessories' %}active{% endif %}">
+                                    Men's Accessories
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'products' %}?category=womens_accessories" class="dropdown-item {% if request.GET.category == 'womens_accessories' %}active{% endif %}">
+                                    Women's Accessories
+                                </a>
+                            </li>
+                        </ul>
                     </li>
 
                     <!-- Sale -->

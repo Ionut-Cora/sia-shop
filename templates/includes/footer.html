@@ -23,7 +23,9 @@
                         </a>
                     </h3>
                     <p class="footer-description mb-0">
-                        Clothing and accessories online. Browse our ranges of versatile, comfortable and out-fit fashion.
+                        Explore our range of clothing and accessories for
+                        men and women, with a focus on everyday style,
+                        comfort and versatility.
                     </p>
                 </div>
             </div>
@@ -47,13 +49,23 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="{% url 'products' %}?category=clothing" class="nav-link p-0">
-                                    Clothing
+                                <a href="{% url 'products' %}?category=mens_clothing" class="nav-link p-0">
+                                    Men's Clothing
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="{% url 'products' %}?category=accessories" class="nav-link p-0">
-                                    Accessories
+                                <a href="{% url 'products' %}?category=womens_clothing" class="nav-link p-0">
+                                    Women's Clothing
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{% url 'products' %}?category=mens_accessories" class="nav-link p-0">
+                                    Men's Accessories
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{% url 'products' %}?category=womens_accessories" class="nav-link p-0">
+                                    Women's Accessories
                                 </a>
                             </li>
                             <li class="nav-item">
@@ -96,7 +108,7 @@
                             {% else %}
 
                                 <li class="nav-item">
-                                    <a href="{% url 'account_login' %}"class="nav-link p-0">
+                                    <a href="{% url 'account_login' %}" class="nav-link p-0">
                                         Login
                                     </a>
                                 </li>

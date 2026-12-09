@@ -1,0 +1,34 @@
+[
+    {
+        "model": "products.category",
+        "pk": 3,
+        "fields": {
+            "name": "mens_clothing",
+            "friendly_name": "Men's Clothing"
+        }
+    },
+    {
+        "model": "products.category",
+        "pk": 4,
+        "fields": {
+            "name": "womens_clothing",
+            "friendly_name": "Women's Clothing"
+        }
+    },
+    {
+        "model": "products.category",
+        "pk": 5,
+        "fields": {
+            "name": "mens_accessories",
+            "friendly_name": "Men's Accessories"
+        }
+    },
+    {
+        "model": "products.category",
+        "pk": 6,
+        "fields": {
+            "name": "womens_accessories",
+            "friendly_name": "Women's Accessories"
+        }
+    }
+]

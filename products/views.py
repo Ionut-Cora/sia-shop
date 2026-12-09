@@ -1,10 +1,14 @@
 from django.db.models import Q, F
 from django.shortcuts import render, get_object_or_404
-from .models import Product
+from .models import Product, Category
 
 
 def all_products(request):
+    """Display products with search, category, sale and sorting filters."""
+
     products = Product.objects.all()
+    categories = Category.objects.all().order_by('friendly_name')
+
     sale_only = request.GET.get('sale')
 
     if sale_only == 'true':
@@ -17,13 +21,22 @@ def all_products(request):
 
     if query:
         products = products.filter(
-            Q(name__icontains=query) | Q(description__icontains=query)
+            Q(name__icontains=query) |
+            Q(description__icontains=query)
         )
 
     category = request.GET.get('category')
 
     if category:
-        products = products.filter(category__name=category)
+        selected_categories = [
+            name.strip()
+            for name in category.split(',')
+            if name.strip()
+        ]
+
+        products = products.filter(
+            category__name__in=selected_categories
+        )
 
     sort = request.GET.get('sort', 'price')
 
@@ -38,9 +51,11 @@ def all_products(request):
 
     context = {
         'products': products,
+        'categories': categories,
     }
 
     return render(request, 'products/products.html', context)
+
 
 def product_detail(request, product_id):
     """Display an individual product."""

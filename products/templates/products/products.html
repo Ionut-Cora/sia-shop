@@ -52,18 +52,35 @@
                             </label>
                             <select name="category" id="category" class="form-select">
                                 <option value="">All Categories</option>
-                                <option value="clothing"
-                                    {% if request.GET.category == 'clothing' %}
+
+                                <!-- Combined clothing categories -->
+                                <option value="mens_clothing,womens_clothing"
+                                    {% if request.GET.category == 'mens_clothing,womens_clothing' %}
                                         selected
                                     {% endif %}>
-                                    Clothing
+                                    All Clothing
                                 </option>
-                                <option value="accessories"
-                                    {% if request.GET.category == 'accessories' %}
+
+                                <!-- Combined accessories categories -->
+                                <option value="mens_accessories,womens_accessories"
+                                    {% if request.GET.category == 'mens_accessories,womens_accessories' %}
                                         selected
                                     {% endif %}>
-                                    Accessories
+                                    All Accessories
                                 </option>
+
+                                <!-- Individual categories -->
+                                {% for category in categories %}
+
+                                    <option value="{{ category.name }}"
+                                        {% if request.GET.category == category.name %}
+                                            selected
+                                        {% endif %}>
+                                        {{ category.friendly_name|default:category.name }}
+                                    </option>
+
+                                {% endfor %}
+
                             </select>
                         </div>
 

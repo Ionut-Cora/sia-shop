@@ -1,0 +1,512 @@
+[
+    {
+        "model": "products.product",
+        "pk": 101,
+        "fields": {
+            "category": 3,
+            "sku": "MC001",
+            "name": "Essential Crew Neck T-Shirt",
+            "description": "A versatile crew-neck T-shirt for everyday wear.",
+            "price": "14.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "S,M,L,XL,XXL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_clothing/mc001.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 102,
+        "fields": {
+            "category": 3,
+            "sku": "MC002",
+            "name": "Classic Regular Fit T-Shirt",
+            "description": "A classic T-shirt with a regular fit.",
+            "price": "17.99",
+            "sale_price": "12.99",
+            "has_sizes": true,
+            "available_sizes": "S,M,L,XL,XXL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_clothing/mc002.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 103,
+        "fields": {
+            "category": 3,
+            "sku": "MC003",
+            "name": "Signature Polo Shirt",
+            "description": "A short-sleeved polo shirt for casual and smart-casual outfits.",
+            "price": "24.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "S,M,L,XL,XXL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_clothing/mc003.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 104,
+        "fields": {
+            "category": 3,
+            "sku": "MC004",
+            "name": "Classic Oxford Shirt",
+            "description": "A long-sleeved button-down shirt for work and casual occasions.",
+            "price": "34.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "S,M,L,XL,XXL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_clothing/mc004.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 105,
+        "fields": {
+            "category": 3,
+            "sku": "MC005",
+            "name": "Essential Pullover Hoodie",
+            "description": "A casual pullover hoodie for everyday layering.",
+            "price": "39.99",
+            "sale_price": "29.99",
+            "has_sizes": true,
+            "available_sizes": "S,M,L,XL,XXL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_clothing/mc005.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 106,
+        "fields": {
+            "category": 3,
+            "sku": "MC006",
+            "name": "Casual Zip-Up Hoodie",
+            "description": "A full-zip hoodie for everyday layering.",
+            "price": "44.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "S,M,L,XL,XXL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_clothing/mc006.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 107,
+        "fields": {
+            "category": 3,
+            "sku": "MC007",
+            "name": "Slim Fit Denim Jeans",
+            "description": "Denim jeans with a slim-leg cut.",
+            "price": "39.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "28,30,32,34,36,38",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_clothing/mc007.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 108,
+        "fields": {
+            "category": 3,
+            "sku": "MC008",
+            "name": "Straight Leg Chino Trousers",
+            "description": "Versatile trousers with a straight-leg design.",
+            "price": "34.99",
+            "sale_price": "27.99",
+            "has_sizes": true,
+            "available_sizes": "28,30,32,34,36,38",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_clothing/mc008.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 109,
+        "fields": {
+            "category": 3,
+            "sku": "MC009",
+            "name": "Classic Bomber Jacket",
+            "description": "A casual bomber jacket for everyday layering.",
+            "price": "59.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "S,M,L,XL,XXL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_clothing/mc009.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 110,
+        "fields": {
+            "category": 3,
+            "sku": "MC010",
+            "name": "Quilted Jacket",
+            "description": "A quilted jacket for cooler weather.",
+            "price": "79.99",
+            "sale_price": "59.99",
+            "has_sizes": true,
+            "available_sizes": "S,M,L,XL,XXL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_clothing/mc010.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 111,
+        "fields": {
+            "category": 4,
+            "sku": "WC001",
+            "name": "Essential Crew Neck T-Shirt",
+            "description": "A crew-neck T-shirt for everyday outfits.",
+            "price": "14.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "XS,S,M,L,XL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_clothing/wc001.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 112,
+        "fields": {
+            "category": 4,
+            "sku": "WC002",
+            "name": "Classic Fitted T-Shirt",
+            "description": "A fitted short-sleeved T-shirt with a simple design.",
+            "price": "17.99",
+            "sale_price": "12.99",
+            "has_sizes": true,
+            "available_sizes": "XS,S,M,L,XL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_clothing/wc002.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 113,
+        "fields": {
+            "category": 4,
+            "sku": "WC003",
+            "name": "Relaxed Fit Knitted Jumper",
+            "description": "A relaxed-fit knitted jumper for everyday layering.",
+            "price": "34.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "XS,S,M,L,XL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_clothing/wc003.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 114,
+        "fields": {
+            "category": 4,
+            "sku": "WC004",
+            "name": "Button-Up Cardigan",
+            "description": "A button-front cardigan for versatile layering.",
+            "price": "39.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "XS,S,M,L,XL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_clothing/wc004.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 115,
+        "fields": {
+            "category": 4,
+            "sku": "WC005",
+            "name": "Classic Midi Dress",
+            "description": "A midi-length dress for a range of occasions.",
+            "price": "44.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "XS,S,M,L,XL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_clothing/wc005.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 116,
+        "fields": {
+            "category": 4,
+            "sku": "WC006",
+            "name": "Floral Summer Dress",
+            "description": "A summer dress with a floral print.",
+            "price": "39.99",
+            "sale_price": "29.99",
+            "has_sizes": true,
+            "available_sizes": "XS,S,M,L,XL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_clothing/wc006.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 117,
+        "fields": {
+            "category": 4,
+            "sku": "WC007",
+            "name": "High Waist Denim Jeans",
+            "description": "High-waisted denim jeans for everyday outfits.",
+            "price": "39.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "UK 6,UK 8,UK 10,UK 12,UK 14,UK 16",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_clothing/wc007.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 118,
+        "fields": {
+            "category": 4,
+            "sku": "WC008",
+            "name": "Wide Leg Trousers",
+            "description": "Wide-leg trousers for work and casual wear.",
+            "price": "34.99",
+            "sale_price": "24.99",
+            "has_sizes": true,
+            "available_sizes": "UK 6,UK 8,UK 10,UK 12,UK 14,UK 16",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_clothing/wc008.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 119,
+        "fields": {
+            "category": 4,
+            "sku": "WC009",
+            "name": "Classic Denim Jacket",
+            "description": "A classic denim jacket for casual layering.",
+            "price": "49.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "XS,S,M,L,XL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_clothing/wc009.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 120,
+        "fields": {
+            "category": 4,
+            "sku": "WC010",
+            "name": "Double-Breasted Trench Coat",
+            "description": "A trench coat with a double-breasted design.",
+            "price": "89.99",
+            "sale_price": "69.99",
+            "has_sizes": true,
+            "available_sizes": "XS,S,M,L,XL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_clothing/wc010.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 121,
+        "fields": {
+            "category": 5,
+            "sku": "MA001",
+            "name": "Classic Bifold Wallet",
+            "description": "A compact bifold wallet for everyday use.",
+            "price": "19.99",
+            "sale_price": null,
+            "has_sizes": false,
+            "available_sizes": "",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_accessories/ma001.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 122,
+        "fields": {
+            "category": 5,
+            "sku": "MA002",
+            "name": "Traditional Buckle Belt",
+            "description": "A versatile belt with a traditional buckle.",
+            "price": "17.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "S,M,L,XL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_accessories/ma002.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 123,
+        "fields": {
+            "category": 5,
+            "sku": "MA003",
+            "name": "Everyday Crossbody Bag",
+            "description": "A crossbody bag for everyday essentials.",
+            "price": "29.99",
+            "sale_price": "24.99",
+            "has_sizes": false,
+            "available_sizes": "",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_accessories/ma003.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 124,
+        "fields": {
+            "category": 5,
+            "sku": "MA004",
+            "name": "Classic Aviator Sunglasses",
+            "description": "Aviator-style sunglasses with a classic design.",
+            "price": "24.99",
+            "sale_price": null,
+            "has_sizes": false,
+            "available_sizes": "",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_accessories/ma004.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 125,
+        "fields": {
+            "category": 5,
+            "sku": "MA005",
+            "name": "Urban Backpack",
+            "description": "An everyday backpack for casual use.",
+            "price": "39.99",
+            "sale_price": null,
+            "has_sizes": false,
+            "available_sizes": "",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/mens_accessories/ma005.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 126,
+        "fields": {
+            "category": 6,
+            "sku": "WA001",
+            "name": "Structured Handbag",
+            "description": "A structured handbag for everyday outfits.",
+            "price": "44.99",
+            "sale_price": null,
+            "has_sizes": false,
+            "available_sizes": "",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_accessories/wa001.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 127,
+        "fields": {
+            "category": 6,
+            "sku": "WA002",
+            "name": "Compact Crossbody Bag",
+            "description": "A compact crossbody bag for everyday essentials.",
+            "price": "29.99",
+            "sale_price": "22.99",
+            "has_sizes": false,
+            "available_sizes": "",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_accessories/wa002.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 128,
+        "fields": {
+            "category": 6,
+            "sku": "WA003",
+            "name": "Classic Check Scarf",
+            "description": "A checked scarf for seasonal layering.",
+            "price": "19.99",
+            "sale_price": null,
+            "has_sizes": false,
+            "available_sizes": "",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_accessories/wa003.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 129,
+        "fields": {
+            "category": 6,
+            "sku": "WA004",
+            "name": "Signature Buckle Belt",
+            "description": "A versatile buckle belt for everyday styling.",
+            "price": "17.99",
+            "sale_price": null,
+            "has_sizes": true,
+            "available_sizes": "S,M,L,XL",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_accessories/wa004.webp",
+            "image": ""
+        }
+    },
+    {
+        "model": "products.product",
+        "pk": 130,
+        "fields": {
+            "category": 6,
+            "sku": "WA005",
+            "name": "Oversized Frame Sunglasses",
+            "description": "Sunglasses with an oversized frame for everyday styling.",
+            "price": "24.99",
+            "sale_price": null,
+            "has_sizes": false,
+            "available_sizes": "",
+            "rating": null,
+            "image_url": "https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/womens_accessories/wa005.webp",
+            "image": ""
+        }
+    }
+]

@@ -1934,6 +1934,24 @@ th {
 }
 
 
+/* Homepage collection images */
+.home-collection-card .collection-visual {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    padding: 0;
+}
+
+.collection-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
 /* ---------- Responsive layout ---------- */
 
 @media (min-width: 992px) {

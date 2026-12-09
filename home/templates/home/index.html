@@ -11,13 +11,13 @@
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-8 text-center">
                 <p class="home-eyebrow text-uppercase mb-3">
-                    Discover Our Collection
+                    Discover Our Collections
                 </p>
                 <h1 class="home-hero-title mb-4">
                     Everyday Style. Timeless Essentials.
                 </h1>
                 <p class="home-hero-description mb-4">
-                    Explore our range of clothing and accessories.
+                    Explore our range of clothing and accessories for men and women.
                 </p>
                 <a href="{% url 'products' %}" class="btn btn-primary home-shop-button px-5 py-3">
                     Shop Now
@@ -35,7 +35,7 @@
         <!-- Section heading -->
         <div class="text-center mb-5">
             <p class="home-eyebrow text-uppercase mb-2">
-                Thoughtfully Selected
+                Shop by Category
             </p>
             <h2 id="collections-heading" class="mb-3">
                 Explore Our Collections
@@ -48,54 +48,106 @@
         <!-- Collection cards -->
         <div class="row g-4 justify-content-center">
 
-            <!-- Collection One -->
+            <!-- Men's Clothing -->
             <div class="col-12 col-md-6">
                 <article class="card home-collection-card border-0 h-100">
-                    <a href="{% url 'products' %}?category=clothing" class="collection-image-link" aria-label="Explore our clothing collection">
-                        <div class="collection-visual collection-one d-flex align-items-center justify-content-center">
-                            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    <a href="{% url 'products' %}?category=mens_clothing" class="collection-image-link" aria-label="Explore men's clothing">
+
+                        <div class="collection-visual collection-one">
+                            <img src="https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/collections/mens_clothing.webp" class="collection-image" alt="Men's clothing collection" loading="lazy" decoding="async">
                         </div>
                     </a>
-
                     <div class="card-body text-center p-4">
                         <p class="home-eyebrow small text-uppercase mb-2">
                             Clothing
                         </p>
                         <h3 class="h4 mb-3">
-                            Collection One
+                            Men's Clothing
                         </h3>
                         <p class="collection-description mb-3">
-                            Explore our range of clothing and accessories.
+                            Discover versatile clothing for everyday wear.
                         </p>
-                        <a href="{% url 'products' %}?category=clothing" class="collection-link">
-                            Explore Now
+                        <a href="{% url 'products' %}?category=mens_clothing" class="collection-link">
+                            Shop Men's Clothing
                             <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
                         </a>
                     </div>
                 </article>
             </div>
 
-            <!-- Collection Two -->
+            <!-- Women's Clothing -->
             <div class="col-12 col-md-6">
                 <article class="card home-collection-card border-0 h-100">
-                    <a href="{% url 'products' %}?category=accessories" class="collection-image-link" aria-label="Explore our accessories collection">
-                        <div class="collection-visual collection-two d-flex align-items-center justify-content-center">
-                            <i class="fa-solid fa-gift" aria-hidden="true"></i>
+                    <a href="{% url 'products' %}?category=womens_clothing" class="collection-image-link" aria-label="Explore women's clothing">
+                        <div class="collection-visual collection-two">
+                            <img src="https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/collections/womens_clothing.webp" class="collection-image" alt="Women's clothing collection" loading="lazy" decoding="async">
                         </div>
                     </a>
+                    <div class="card-body text-center p-4">
+                        <p class="home-eyebrow small text-uppercase mb-2">
+                            Clothing
+                        </p>
+                        <h3 class="h4 mb-3">
+                            Women's Clothing
+                        </h3>
+                        <p class="collection-description mb-3">
+                            Explore everyday essentials and versatile styles.
+                        </p>
+                        <a href="{% url 'products' %}?category=womens_clothing" class="collection-link">
+                            Shop Women's Clothing
+                            <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
 
+            <!-- Men's Accessories -->
+            <div class="col-12 col-md-6">
+                <article class="card home-collection-card border-0 h-100">
+                    <a href="{% url 'products' %}?category=mens_accessories" class="collection-image-link" aria-label="Explore men's accessories">
+                        <div class="collection-visual collection-two">
+                            <img src="https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/collections/mens_accessories.webp" class="collection-image" alt="Men's accessories collection" loading="lazy" decoding="async">
+                        </div>
+                    </a>
                     <div class="card-body text-center p-4">
                         <p class="home-eyebrow small text-uppercase mb-2">
                             Accessories
                         </p>
                         <h3 class="h4 mb-3">
-                            Collection Two
+                            Men's Accessories
+                        </h3>
+                        <p class="collection-description mb-3">
+                            Discover practical accessories to complete your everyday style.
+                        </p>
+                        <a href="{% url 'products' %}?category=mens_accessories"
+                           class="collection-link">
+                            Shop Men's Accessories
+                            <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Women's Accessories -->
+            <div class="col-12 col-md-6">
+                <article class="card home-collection-card border-0 h-100">
+                    <a href="{% url 'products' %}?category=womens_accessories" class="collection-image-link" aria-label="Explore women's accessories">
+                        <div class="collection-visual collection-one">
+                            <img src="https://res.cloudinary.com/medmq5jr/image/upload/sia_shop/collections/womens_accessories.webp" class="collection-image" alt="Women's accessories collection" loading="lazy" decoding="async">
+                        </div>
+                    </a>
+                    <div class="card-body text-center p-4">
+                        <p class="home-eyebrow small text-uppercase mb-2">
+                            Accessories
+                        </p>
+                        <h3 class="h4 mb-3">
+                            Women's Accessories
                         </h3>
                         <p class="collection-description mb-3">
                             Complete your look with our range of accessories.
                         </p>
-                        <a href="{% url 'products' %}?category=accessories" class="collection-link">
-                            Explore Now
+                        <a href="{% url 'products' %}?category=womens_accessories" class="collection-link">
+                            Shop Women's Accessories
                             <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -114,13 +166,15 @@
                     <i class="fa-solid fa-store" aria-hidden="true"></i>
                 </div>
                 <h2 class="mb-3">
-                    Style for Every Day.
+                    About Sia Shop
                 </h2>
                 <p class="home-brand-tagline mb-3">
                     Quality, comfort and versatility.
                 </p>
                 <p class="home-brand-description mb-0">
-                    Excellence in the little things is the essence at Sia Shop. Our designs combine simplicity, charm and carefully chosen details to add a little more to the everyday.
+                    Sia Shop is an online destination for clothing and
+                    accessories for men and women. Our collections focus
+                    on everyday style, comfort and versatility.
                 </p>
             </div>
         </div>
