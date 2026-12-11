@@ -283,11 +283,16 @@ def checkout(request):
 
             # Safely reuse an existing order.
             if existing_order is not None:
-                if existing_order.payment_status in ('pending', 'failed'):
+                updated = Order.objects.filter(
+                    pk=existing_order.pk,
+                    payment_status__in=('pending', 'failed'),
+                ).update(payment_status='pending')
+
+                if updated:
                     return JsonResponse({
                         'success': True,
                         'order_number': existing_order.order_number,
-                        'payment_status': existing_order.payment_status,
+                        'payment_status': 'pending',
                         'success_url': request.build_absolute_uri(
                             reverse(
                                 'checkout_success',
