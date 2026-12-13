@@ -2160,6 +2160,52 @@ th {
 }
 
 
+/* ========================================
+   Homepage Latest Offers
+======================================== */
+
+.home-latest-offers {
+    background-color: #f7f1e8;
+}
+
+.home-latest-offers h2 {
+    color: #70452d;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 600;
+}
+
+/* Sale badge */
+
+.latest-offer-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 7px 16px;
+    border-radius: 30px;
+    background-color: #a65e32;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Product information */
+
+.home-latest-offers .new-arrival-name {
+    font-size: 1.15rem;
+}
+
+.home-latest-offers .new-arrival-sale-price {
+    color: #a65e32;
+}
+
+.home-latest-offers .new-arrival-arrow {
+    width: 44px;
+    height: 44px;
+}
+
+
 /* ---------- Responsive layout ---------- */
 
 @media (min-width: 992px) {
@@ -2287,6 +2333,15 @@ th {
 
     .new-arrival-price {
         font-size: 1rem;
+    }
+
+    .latest-offer-badge {
+        top: 12px;
+        left: 12px;
+    }
+
+    .home-latest-offers .new-arrival-name {
+        font-size: 1.1rem;
     }
 }
 

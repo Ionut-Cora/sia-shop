@@ -113,6 +113,96 @@
 </section>
 {% endif %}
 
+<!-- Latest Offers section -->
+{% if latest_offers %}
+<section class="home-latest-offers py-5" aria-labelledby="latest-offers-heading">
+    <div class="container">
+
+        <!-- Section heading -->
+        <div class="text-center mb-5">
+            <p class="home-eyebrow text-uppercase mb-2">
+                Selected Discounts
+            </p>
+            <h2 id="latest-offers-heading" class="mb-3">
+                Latest Offers
+            </h2>
+            <p class="home-section-description mb-0">
+                Explore our latest offers on clothing and accessories.
+            </p>
+        </div>
+
+        <!-- Sale products -->
+        <div class="row g-4 justify-content-center">
+
+            {% for product in latest_offers %}
+            <div class="col-12 col-sm-6 col-lg-3">
+                <article class="new-arrival-card h-100">
+
+                    <!-- Product image -->
+                    <a href="{% url 'product_detail' product.id %}" class="new-arrival-image-link" aria-label="View {{ product.name }}">
+                        <div class="new-arrival-image-wrapper">
+
+                            {% if product.image_url %}
+                                <img src="{{ product.image_url }}" class="new-arrival-image" alt="{{ product.name }}" loading="lazy" decoding="async">
+                            {% elif product.image %}
+                                <img src="{{ product.image.url }}" class="new-arrival-image" alt="{{ product.name }}" loading="lazy" decoding="async">
+                            {% else %}
+                                <div class="new-arrival-placeholder">
+                                    <i class="fa-solid fa-image" aria-hidden="true"></i>
+                                    <span>Image unavailable</span>
+                                </div>
+                            {% endif %}
+
+                            <span class="latest-offer-badge">
+                                Sale
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Product information -->
+                    <div class="new-arrival-info">
+                        <h3 class="new-arrival-name">
+                            <a href="{% url 'product_detail' product.id %}">
+                                {{ product.name }}
+                            </a>
+                        </h3>
+                        <div class="new-arrival-bottom">
+                            <div class="new-arrival-price">
+                                <del class="new-arrival-original-price">
+                                    <span class="visually-hidden">
+                                        Original price:
+                                    </span>
+                                    £{{ product.price|floatformat:2 }}
+                                </del>
+                                <span class="new-arrival-sale-price">
+                                    <span class="visually-hidden">
+                                        Sale price:
+                                    </span>
+                                    £{{ product.sale_price|floatformat:2 }}
+                                </span>
+                            </div>
+                            <a href="{% url 'product_detail' product.id %}" class="new-arrival-arrow" aria-label="View {{ product.name }}">
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- View all offers -->
+        <div class="text-center mt-5">
+            <a href="{% url 'products' %}?sale=true" class="btn btn-primary px-5 py-3">
+                View All Offers
+                <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
 <!-- Collections section -->
 <section class="home-collections py-5" aria-labelledby="collections-heading">
     <div class="container">
