@@ -3,13 +3,18 @@ from django.db import models
 
 class Category(models.Model):
     name = models.CharField(max_length=254)
-    friendly_name = models.CharField(max_length=254, null=True, blank=True)
+    friendly_name = models.CharField(
+        max_length=254,
+        null=True,
+        blank=True
+    )
 
     class Meta:
         verbose_name_plural = 'Categories'
 
     def __str__(self):
         return self.name
+
 
 class Product(models.Model):
     category = models.ForeignKey(
@@ -30,6 +35,7 @@ class Product(models.Model):
     )
     has_sizes = models.BooleanField(default=False)
     available_sizes = models.CharField(max_length=100, blank=True)
+    is_new_arrival = models.BooleanField(default=True)
 
     def get_available_sizes(self):
         if self.available_sizes:
@@ -46,7 +52,11 @@ class Product(models.Model):
         null=True,
         blank=True
     )
-    image_url = models.URLField(max_length=1024, null=True, blank=True)
+    image_url = models.URLField(
+        max_length=1024,
+        null=True,
+        blank=True
+    )
     image = models.ImageField(null=True, blank=True)
 
     def __str__(self):

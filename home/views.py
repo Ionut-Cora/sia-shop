@@ -1,8 +1,16 @@
 from django.shortcuts import render
+from products.models import Product
 
-# Create your views here.
 
 def index(request):
-    """ A view to return the index page """
-    
-    return render(request, 'home/index.html')
+    """ Return the homepage with selected new arrivals. """
+
+    new_arrivals = Product.objects.filter(
+        is_new_arrival=True
+    ).order_by('-id')[:3]
+
+    context = {
+        'new_arrivals': new_arrivals,
+    }
+
+    return render(request, 'home/index.html', context)

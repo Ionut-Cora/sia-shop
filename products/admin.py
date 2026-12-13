@@ -7,7 +7,25 @@ class CategoryAdmin(admin.ModelAdmin):
 
 
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'sku', 'price', 'sale_price', 'category')
+    list_display = (
+        'name',
+        'sku',
+        'price',
+        'sale_price',
+        'category',
+        'is_new_arrival',
+    )
+
+    list_filter = (
+        'category',
+        'is_new_arrival',
+    )
+
+    list_editable = ('is_new_arrival',)
+
+    search_fields = ('name', 'sku')
+
+    ordering = ('name',)
 
 
 admin.site.register(Category, CategoryAdmin)
