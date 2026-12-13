@@ -6,24 +6,31 @@
 {% block content %}
 
 <!-- Hero section -->
-<section class="home-hero py-5">
+<section class="home-hero-banner" aria-labelledby="hero-heading">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 col-md-10 col-lg-8 text-center">
-                <p class="home-eyebrow text-uppercase mb-3">
-                    Discover Our Collections
-                </p>
-                <h1 class="home-hero-title mb-4">
-                    Everyday Style. Timeless Essentials.
-                </h1>
-                <p class="home-hero-description mb-4">
-                    Explore our range of clothing and accessories for men and women.
-                </p>
-                <a href="{% url 'products' %}" class="btn btn-primary home-shop-button px-5 py-3">
-                    Shop Now
-                    <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
-                </a>
-            </div>
+        <div class="home-hero-content">
+
+            <p class="home-eyebrow text-uppercase mb-3">
+                Discover Our Collections
+            </p>
+
+            <h1 id="hero-heading" class="home-hero-title mb-4">
+                Everyday Style.<br>
+                Timeless Essentials.
+            </h1>
+
+            <p class="home-hero-description mb-4">
+                Explore our range of clothing and accessories
+                for men and women.
+            </p>
+
+            <a href="{% url 'products' %}"
+               class="btn btn-primary home-shop-button px-5 py-3">
+                Shop Now
+                <i class="fa-solid fa-arrow-right ms-2"
+                   aria-hidden="true"></i>
+            </a>
+
         </div>
     </div>
 </section>

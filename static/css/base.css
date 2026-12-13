@@ -1952,9 +1952,71 @@ th {
 }
 
 
+/* ========================================
+   Homepage Hero Banner
+======================================== */
+
+.home-hero-banner {
+    display: flex;
+    align-items: center;
+    min-height: 600px;
+    padding: 80px 0;
+    background-color: #f3f3f3;
+    background-image: linear-gradient(90deg, rgba(247, 241, 232, 0.98) 0%, rgba(247, 241, 232, 0.95) 30%, rgba(247, 241, 232, 0.80) 45%, rgba(247, 241, 232, 0.20) 65%, rgba(247, 241, 232, 0) 80%), url("https://res.cloudinary.com/medmq5jr/image/upload/f_auto,q_auto,w_1920/v1797118858/hero-banner.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.home-hero-content {
+    max-width: 520px;
+    text-align: left;
+}
+
+.home-hero-banner .home-eyebrow {
+    color: #70452d;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.home-hero-banner .home-hero-title {
+    color: #70452d;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.home-hero-banner .home-hero-description {
+    max-width: 380px;
+    color: #24211e;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.home-hero-banner .home-shop-button {
+    min-width: 180px;
+}
+
+
 /* ---------- Responsive layout ---------- */
 
 @media (min-width: 992px) {
+
+    .home-hero-banner {
+        min-height: 520px;
+        padding: 60px 0;
+        background-position: 60% center;
+    }
+
+    .home-hero-content {
+        max-width: 420px;
+    }
+
+    .home-hero-banner .home-hero-title {
+        font-size: 2.8rem;
+    }
 
     .bag-summary-card {
         position: sticky;
@@ -1976,6 +2038,35 @@ th {
     .header-top {
         min-height: 76px;
         gap: 12px;
+    }
+
+    .home-hero-banner {
+        min-height: 650px;
+        align-items: flex-end;
+        padding: 30px 0;
+        background-image: linear-gradient(0deg, rgba(247, 241, 232, 1) 0%, rgba(247, 241, 232, 0.98) 35%, rgba(247, 241, 232, 0.85) 45%, rgba(247, 241, 232, 0) 75%), url("https://res.cloudinary.com/medmq5jr/image/upload/f_auto,q_auto,w_800/v1797118858/hero-banner.jpg");
+        background-position: center top;
+    }
+
+    .home-hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .home-hero-banner .home-hero-title {
+        font-size: 2.2rem;
+    }
+
+    .home-hero-banner .home-hero-description {
+        max-width: 340px;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1rem;
+    }
+
+    .home-hero-banner .home-eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 1.5px;
     }
 
     .page-section {
