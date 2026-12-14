@@ -1964,7 +1964,7 @@ th {
     background-color: #f3f3f3;
     background-image: linear-gradient(90deg, rgba(247, 241, 232, 0.98) 0%, rgba(247, 241, 232, 0.95) 30%, rgba(247, 241, 232, 0.80) 45%, rgba(247, 241, 232, 0.20) 65%, rgba(247, 241, 232, 0) 80%), url("https://res.cloudinary.com/medmq5jr/image/upload/f_auto,q_auto,w_1920/v1797118858/hero-banner.jpg");
     background-size: cover;
-    background-position: center;
+    background-position: center top;
     background-repeat: no-repeat;
 }
 
@@ -2260,20 +2260,12 @@ th {
 
 /* ---------- Responsive layout ---------- */
 
+/* Desktop screens */
+
 @media (min-width: 992px) {
 
     .home-hero-banner {
-        min-height: 520px;
-        padding: 60px 0;
-        background-position: 60% center;
-    }
-
-    .home-hero-content {
-        max-width: 420px;
-    }
-
-    .home-hero-banner .home-hero-title {
-        font-size: 2.8rem;
+        background-position: center top;
     }
 
     .bag-summary-card {
@@ -2287,56 +2279,59 @@ th {
     }
 }
 
-@media (max-width: 768px) {
+/* Large desktop screens */
+
+@media (min-width: 1600px) {
+
+    .home-hero-banner {
+        min-height: 700px;
+        background-position: center top;
+    }
+}
+
+/* Extra-large desktop screens */
+
+@media (min-width: 1920px) {
+
+    .home-hero-banner {
+        min-height: 800px;
+        background-position: center top;
+    }
+}
+
+/* Tablet screens */
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+    .home-hero-banner {
+        min-height: 520px;
+        padding: 60px 0;
+        background-position: center top;
+    }
+
+    .home-hero-content {
+        max-width: 420px;
+    }
+
+    .home-hero-banner .home-hero-title {
+        font-size: 2.8rem;
+    }
+}
+
+/* Mobile screens */
+
+@media (max-width: 767.98px) {
 
     .container {
         width: calc(100% - 32px);
     }
 
+    /* Header and navigation */
+
     .header-top {
         min-height: 76px;
         gap: 12px;
     }
-
-    .home-hero-banner {
-        min-height: 650px;
-        align-items: flex-end;
-        padding: 30px 0;
-        background-image: linear-gradient(0deg, rgba(247, 241, 232, 1) 0%, rgba(247, 241, 232, 0.98) 35%, rgba(247, 241, 232, 0.85) 45%, rgba(247, 241, 232, 0) 75%), url("https://res.cloudinary.com/medmq5jr/image/upload/f_auto,q_auto,w_800/v1797118858/hero-banner.jpg");
-        background-position: center top;
-    }
-
-    .home-hero-content {
-        max-width: 100%;
-        text-align: center;
-    }
-
-    .home-hero-banner .home-hero-title {
-        font-size: 2.2rem;
-    }
-
-    .home-hero-banner .home-hero-description {
-        max-width: 340px;
-        margin-left: auto;
-        margin-right: auto;
-        font-size: 1rem;
-    }
-
-    .home-hero-banner .home-eyebrow {
-        font-size: 0.75rem;
-        letter-spacing: 1.5px;
-    }
-
-    .page-section {
-        padding-block: 32px;
-    }
-
-    .form-card {
-        padding: 20px;
-    }
-}
-
-@media (max-width: 767.98px) {
 
     .site-header .header-top {
         flex-direction: row;
@@ -2368,9 +2363,63 @@ th {
     .sia-navbar .nav-link {
         padding: 12px 20px;
     }
+
+    /* Homepage hero */
+
+    .home-hero-banner {
+        min-height: 650px;
+        align-items: flex-end;
+        padding: 30px 0;
+        background-image:
+            linear-gradient(
+                0deg,
+                rgba(247, 241, 232, 1) 0%,
+                rgba(247, 241, 232, 0.98) 35%,
+                rgba(247, 241, 232, 0.85) 45%,
+                rgba(247, 241, 232, 0) 75%
+            ),
+            url("https://res.cloudinary.com/medmq5jr/image/upload/f_auto,q_auto,w_800/v1797118858/hero-banner.jpg");
+        background-position: center top;
+    }
+
+    .home-hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .home-hero-banner .home-hero-title {
+        font-size: 2.2rem;
+    }
+
+    .home-hero-banner .home-hero-description {
+        max-width: 340px;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1rem;
+    }
+
+    .home-hero-banner .home-eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 1.5px;
+    }
+
+    /* General page layout */
+
+    .page-section {
+        padding-block: 32px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
 }
 
+/* Small mobile screens */
+
 @media (max-width: 575.98px) {
+
+    /* New arrivals */
+
     .new-arrival-image-wrapper {
         border-radius: 12px;
     }
@@ -2387,6 +2436,8 @@ th {
         font-size: 1rem;
     }
 
+    /* Latest offers */
+
     .latest-offer-badge {
         top: 12px;
         left: 12px;
@@ -2395,6 +2446,8 @@ th {
     .home-latest-offers .new-arrival-name {
         font-size: 1.1rem;
     }
+
+    /* Why shop with us */
 
     .home-benefit-card {
         padding: 20px 15px;
@@ -2408,6 +2461,8 @@ th {
     }
 }
 
+/* Smaller mobile screens */
+
 @media (max-width: 480px) {
 
     th,
@@ -2415,6 +2470,8 @@ th {
         padding: 10px 12px;
     }
 }
+
+/* Narrow mobile screens */
 
 @media (max-width: 375px) {
 
@@ -2445,16 +2502,7 @@ th {
     .product-card:hover,
     .product-card:hover .product-image,
     .collection-image-link:hover .collection-visual,
-    .collection-link:hover i {
-        transform: none;
-    }
-
-    .new-arrival-image,
-    .new-arrival-name a,
-    .new-arrival-arrow {
-        transition: none;
-    }
-
+    .collection-link:hover i,
     .new-arrival-image-link:hover .new-arrival-image {
         transform: none;
     }
