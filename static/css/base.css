@@ -81,6 +81,10 @@ h6,
     font-weight: 600;
 }
 
+h1 {
+    font-size: clamp(2rem, 3vw, 2.5rem);
+}
+
 
 /* ---------- Global links ---------- */
 
