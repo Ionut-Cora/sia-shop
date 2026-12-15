@@ -2264,6 +2264,89 @@ th {
 
 /* ---------- Responsive layout ---------- */
 
+/* Mobile and tablet navigation overlay */
+
+@media (max-width: 991.98px) {
+
+    .sia-navbar {
+        position: relative;
+        z-index: 1050;
+    }
+
+    .sia-navbar .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        padding: 20px;
+        background-color: #f7f1e8;
+        border: 1px solid #e8d8c3;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        max-height: 65vh;
+        overflow-y: auto;
+    }
+
+    .sia-navbar .navbar-nav {
+        width: 100%;
+        gap: 8px;
+        align-items: stretch !important;
+    }
+
+    .sia-navbar .nav-link {
+        width: 100%;
+        padding: 12px 20px;
+        text-align: left;
+    }
+
+    .sia-navbar .dropdown-menu {
+        position: static;
+        background-color: #ffffff;
+        border: 1px solid #e8d8c3;
+        box-shadow: none;
+    }
+
+    .sia-navbar .navbar-toggler {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        margin-left: auto;
+        margin-right: 0;
+        border: none;
+        border-radius: 8px;
+        background-color: transparent;
+        color: #70452d;
+        font-size: 1.5rem;
+        box-shadow: none;
+        transition: background-color 0.2s ease;
+    }
+
+    .sia-navbar .navbar-toggler:hover {
+        background-color: #e8d8c3;
+    }
+
+    .sia-navbar .navbar-toggler:focus-visible {
+        outline: 2px solid #70452d;
+        outline-offset: 3px;
+    }
+
+    .sia-navbar .menu-close-icon {
+        display: none;
+    }
+
+    .sia-navbar .navbar-toggler[aria-expanded="true"] .menu-open-icon {
+        display: none;
+    }
+
+    .sia-navbar .navbar-toggler[aria-expanded="true"] .menu-close-icon {
+        display: inline-block;
+    }
+}
+
 /* Desktop screens */
 
 @media (min-width: 992px) {
