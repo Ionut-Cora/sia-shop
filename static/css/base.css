@@ -10,6 +10,7 @@
     --soft-beige: #E8D8C3;
     --caramel-brown: #C49A6C;
     --terracotta-orange: #A65E32;
+    --terracotta-dark: #8B4A25;
     --chocolate-brown: #70452D;
     --pure-white: #FFFFFF;
     --soft-black: #24211E;
@@ -439,6 +440,297 @@ th {
     font-weight: 700;
 }
 
+
+/* ==================================================
+   HEADER AND NAVIGATION
+   ================================================== */
+
+
+/* ---------- Site header ---------- */
+
+.site-header {
+    background-color: var(--warm-cream);
+    border-bottom: 1px solid var(--soft-beige);
+}
+
+.site-header .header-top {
+    min-height: 88px;
+    gap: 24px;
+    border-bottom: 1px solid var(--soft-beige);
+}
+
+
+/* ---------- Brand logo ---------- */
+
+.site-header .brand-logo {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-header .brand-logo:hover {
+    color: var(--terracotta-orange);
+}
+
+
+/* ---------- Header action icons ---------- */
+
+.site-header .header-actions {
+    flex-shrink: 0;
+}
+
+.site-header .header-icon {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--chocolate-brown);
+    font-size: 1.2rem;
+    text-decoration: none;
+    border-radius: 50%;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.site-header .header-icon:hover {
+    background-color: var(--soft-beige);
+    color: var(--terracotta-orange);
+}
+
+
+/* ---------- Navbar ---------- */
+
+.sia-navbar {
+    background-color: var(--warm-cream);
+
+    --bs-navbar-color: var(--chocolate-brown);
+    --bs-navbar-hover-color: var(--chocolate-brown);
+    --bs-navbar-active-color: var(--terracotta-dark);
+}
+
+.sia-navbar .nav-link {
+    position: relative;
+    padding: 10px 14px;
+    color: var(--chocolate-brown);
+    font-family: var(--body-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.sia-navbar .nav-link.active {
+    color: var(--terracotta-dark);
+}
+
+.sia-navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 14px;
+    right: 14px;
+    height: 2px;
+    background-color: var(--terracotta-orange);
+}
+
+.sia-navbar .nav-link.sale-link {
+    color: var(--terracotta-dark);
+}
+
+.sia-navbar .nav-link:hover,
+.sia-navbar .nav-link:focus-visible {
+    color: var(--chocolate-brown);
+}
+
+
+/* ---------- Mobile navigation button ---------- */
+
+.sia-navbar .navbar-toggler {
+    padding: 10px 18px;
+    color: var(--chocolate-brown);
+    border: 1px solid var(--caramel-brown);
+    border-radius: 8px;
+    font-family: var(--body-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sia-navbar .navbar-toggler:hover {
+    background-color: var(--soft-beige);
+}
+
+.sia-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(112, 69, 45, 0.15);
+}
+
+
+/* ---------- Header search ---------- */
+
+.sia-header-search .form-control {
+    padding: 12px 16px;
+    border-radius: 8px 0 0 8px;
+    font-size: 0.9rem;
+}
+
+.sia-header-search .form-control::placeholder {
+    color: var(--chocolate-brown);
+    opacity: 0.75;
+}
+
+.sia-header-search .btn {
+    min-width: 52px;
+    border-radius: 0 8px 8px 0;
+}
+
+#header-search {
+    scroll-margin-top: 20px;
+}
+
+
+/* ---------- Keyboard accessibility ---------- */
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+    outline: 2px solid var(--chocolate-brown);
+    outline-offset: 4px;
+}
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+
+
+/* ---------- Footer background ---------- */
+
+.site-footer {
+    margin-top: 48px;
+    padding-top: 40px;
+    background-color: var(--warm-cream);
+    color: var(--chocolate-brown);
+    border-top: 1px solid var(--soft-beige);
+}
+
+
+/* ---------- Footer introduction ---------- */
+
+.site-footer .footer-intro {
+    padding-bottom: 32px;
+    text-align: center;
+    border-bottom: 1px solid var(--soft-beige);
+}
+
+.site-footer .footer-intro h2 {
+    margin-bottom: 12px;
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-weight: 500;
+}
+
+.site-footer .footer-intro p {
+    margin-bottom: 0;
+    color: var(--chocolate-brown);
+    font-size: 1rem;
+}
+
+
+/* ---------- Footer columns ---------- */
+
+.sia-footer-column h3 {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-weight: 600;
+}
+
+.footer-brand {
+    color: var(--chocolate-brown);
+    font-family: var(--heading-font);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.footer-brand:hover {
+    color: var(--terracotta-orange);
+}
+
+.footer-description {
+    color: var(--chocolate-brown);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+
+/* ---------- Footer navigation ---------- */
+
+.sia-footer-column .nav-link {
+    color: var(--chocolate-brown);
+    font-family: var(--body-font);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.sia-footer-column .nav-link.footer-sale-link {
+    color: var(--terracotta-dark);
+    font-weight: 700;
+}
+
+.sia-footer-column .nav-link:hover,
+.sia-footer-column .nav-link:focus-visible {
+    color: var(--chocolate-brown);
+    text-decoration: underline;
+}
+
+
+/* ---------- Footer bottom ---------- */
+
+.site-footer .footer-bottom {
+    padding-block: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    border-top: 1px solid var(--soft-beige);
+}
+
+.site-footer .footer-bottom p {
+    margin: 0;
+    color: var(--chocolate-brown);
+}
+
+
+/* ---------- Payment information ---------- */
+
+.footer-payment {
+    color: var(--chocolate-brown);
+}
+
+.footer-payment-icons {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.footer-payment-icons i {
+    color: var(--chocolate-brown);
+}
+
+
+/* ---------- Keyboard accessibility ---------- */
+
+.site-footer a:focus-visible {
+    outline: 2px solid var(--chocolate-brown);
+    outline-offset: 4px;
+}
 
 /* ==================================================
    PRODUCT LISTING PAGE
@@ -1427,7 +1719,7 @@ th {
 /* ---------- Collections section ---------- */
 
 .home-collections {
-    background-color: #ffffff;
+    background-color: var(--pure-white);
 }
 
 .home-collections h2 {
@@ -1491,6 +1783,24 @@ th {
 }
 
 
+/* Homepage collection images */
+.home-collection-card .collection-visual {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    padding: 0;
+}
+
+.collection-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
 /* ---------- Collection links ---------- */
 
 .collection-link {
@@ -1543,311 +1853,307 @@ th {
 }
 
 
-/* ---------- Mobile layout ---------- */
+/* ========================================
+   Homepage Hero Banner
+======================================== */
 
-@media (max-width: 767.98px) {
-
-    .home-hero {
-        min-height: 380px;
-    }
-
-    .home-hero-description {
-        font-size: 1rem;
-    }
-
-    .home-eyebrow {
-        letter-spacing: 1.5px;
-    }
-
-    .home-brand-tagline {
-        font-size: 1rem;
-    }
-}
-
-/* ==================================================
-   HEADER AND NAVIGATION
-   ================================================== */
-
-
-/* ---------- Site header ---------- */
-
-.site-header {
-    background-color: var(--warm-cream);
-    border-bottom: 1px solid var(--soft-beige);
-}
-
-.site-header .header-top {
-    min-height: 88px;
-    gap: 24px;
-    border-bottom: 1px solid var(--soft-beige);
-}
-
-
-/* ---------- Brand logo ---------- */
-
-.site-header .brand-logo {
-    color: var(--chocolate-brown);
-    font-family: var(--heading-font);
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
-    font-weight: 600;
-    letter-spacing: 3px;
-    line-height: 1.2;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.site-header .brand-logo:hover {
-    color: var(--terracotta-orange);
-}
-
-
-/* ---------- Header action icons ---------- */
-
-.site-header .header-actions {
-    flex-shrink: 0;
-}
-
-.site-header .header-icon {
-    min-width: 44px;
-    min-height: 44px;
-    display: inline-flex;
+.home-hero-banner {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
+    min-height: 600px;
+    padding: 80px 0;
+    background-color: #f3f3f3;
+    background-image: linear-gradient(90deg, rgba(247, 241, 232, 0.98) 0%, rgba(247, 241, 232, 0.95) 30%, rgba(247, 241, 232, 0.80) 45%, rgba(247, 241, 232, 0.20) 65%, rgba(247, 241, 232, 0) 80%), url("https://res.cloudinary.com/medmq5jr/image/upload/f_auto,q_auto,w_1920/v1797118858/hero-banner.jpg");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
+.home-hero-content {
+    max-width: 520px;
+    text-align: left;
+}
+
+.home-hero-banner .home-eyebrow {
     color: var(--chocolate-brown);
-    font-size: 1.2rem;
-    text-decoration: none;
-    border-radius: 50%;
-    transition: background-color 0.2s ease,
-                color 0.2s ease;
-}
-
-.site-header .header-icon:hover {
-    background-color: var(--soft-beige);
-    color: var(--terracotta-orange);
-}
-
-
-/* ---------- Navbar ---------- */
-
-.sia-navbar {
-    background-color: var(--warm-cream);
-
-    --bs-navbar-color: var(--chocolate-brown);
-    --bs-navbar-hover-color: var(--terracotta-orange);
-    --bs-navbar-active-color: var(--terracotta-orange);
-}
-
-.sia-navbar .nav-link {
-    position: relative;
-    padding: 10px 14px;
-    color: var(--chocolate-brown);
-    font-family: var(--body-font);
     font-size: 0.85rem;
     font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.sia-navbar .nav-link:hover,
-.sia-navbar .nav-link.active {
-    color: var(--terracotta-orange);
-}
-
-.sia-navbar .nav-link.active::after {
-    content: "";
-    position: absolute;
-    bottom: 2px;
-    left: 14px;
-    right: 14px;
-    height: 2px;
-    background-color: var(--terracotta-orange);
-}
-
-.sia-navbar .sale-link {
-    color: var(--terracotta-orange);
-}
-
-
-/* ---------- Mobile navigation button ---------- */
-
-.sia-navbar .navbar-toggler {
-    padding: 10px 18px;
-    color: var(--chocolate-brown);
-    border: 1px solid var(--caramel-brown);
-    border-radius: 8px;
-    font-family: var(--body-font);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.sia-navbar .navbar-toggler:hover {
-    background-color: var(--soft-beige);
-}
-
-.sia-navbar .navbar-toggler:focus {
-    box-shadow: 0 0 0 0.2rem rgba(112, 69, 45, 0.15);
-}
-
-
-/* ---------- Header search ---------- */
-
-.sia-header-search .form-control {
-    padding: 12px 16px;
-    border-radius: 8px 0 0 8px;
-    font-size: 0.9rem;
-}
-
-.sia-header-search .form-control::placeholder {
-    color: var(--chocolate-brown);
-    opacity: 0.75;
-}
-
-.sia-header-search .btn {
-    min-width: 52px;
-    border-radius: 0 8px 8px 0;
-}
-
-#header-search {
-    scroll-margin-top: 20px;
-}
-
-
-/* ---------- Keyboard accessibility ---------- */
-
-.site-header a:focus-visible,
-.site-header button:focus-visible {
-    outline: 2px solid var(--chocolate-brown);
-    outline-offset: 4px;
-}
-
-/* ==================================================
-   FOOTER
-   ================================================== */
-
-
-/* ---------- Footer background ---------- */
-
-.site-footer {
-    margin-top: 48px;
-    padding-top: 40px;
-    background-color: var(--warm-cream);
-    color: var(--chocolate-brown);
-    border-top: 1px solid var(--soft-beige);
-}
-
-
-/* ---------- Footer introduction ---------- */
-
-.site-footer .footer-intro {
-    padding-bottom: 32px;
-    text-align: center;
-    border-bottom: 1px solid var(--soft-beige);
-}
-
-.site-footer .footer-intro h2 {
-    margin-bottom: 12px;
-    color: var(--chocolate-brown);
-    font-family: var(--heading-font);
-    font-weight: 500;
-}
-
-.site-footer .footer-intro p {
-    margin-bottom: 0;
-    color: var(--chocolate-brown);
-    font-size: 1rem;
-}
-
-
-/* ---------- Footer columns ---------- */
-
-.sia-footer-column h3 {
-    color: var(--chocolate-brown);
-    font-family: var(--heading-font);
-    font-weight: 600;
-}
-
-.footer-brand {
-    color: var(--chocolate-brown);
-    font-family: var(--heading-font);
-    font-weight: 600;
     letter-spacing: 2px;
-    text-decoration: none;
 }
 
-.footer-brand:hover {
-    color: var(--terracotta-orange);
-}
-
-.footer-description {
+.home-hero-banner .home-hero-title {
     color: var(--chocolate-brown);
-    font-size: 0.95rem;
-    line-height: 1.8;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.home-hero-banner .home-hero-description {
+    max-width: 380px;
+    color: var(--soft-black);
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.home-hero-banner .home-shop-button {
+    min-width: 180px;
 }
 
 
-/* ---------- Footer navigation ---------- */
+/* ========================================
+   Homepage New Arrivals
+======================================== */
 
-.sia-footer-column .nav-link {
+.home-new-arrivals {
+    background-color: var(--pure-white);
+}
+
+.home-new-arrivals h2 {
     color: var(--chocolate-brown);
-    font-family: var(--body-font);
-    font-size: 0.95rem;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 600;
+}
+
+.new-arrival-card {
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+.new-arrival-image-link {
+    display: block;
+    border-radius: 16px;
+}
+
+.new-arrival-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: var(--warm-cream);
+}
+
+.new-arrival-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.new-arrival-image-link:hover .new-arrival-image {
+    transform: scale(1.04);
+}
+
+/* New arrival badge */
+
+.new-arrival-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 7px 16px;
+    border-radius: 30px;
+    background-color: var(--chocolate-brown);
+    color: var(--pure-white);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Product information */
+
+.new-arrival-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 4px 10px;
+}
+
+.new-arrival-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.new-arrival-name a {
+    color: var(--chocolate-brown);
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
-.sia-footer-column .nav-link:hover {
+.new-arrival-name a:hover {
     color: var(--terracotta-orange);
     text-decoration: underline;
 }
 
-.sia-footer-column .footer-sale-link {
-    color: var(--terracotta-orange);
+.new-arrival-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: auto;
+}
+
+/* Product prices */
+
+.new-arrival-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--soft-black);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.new-arrival-original-price {
+    color: #666666;
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+.home-latest-offers .new-arrival-sale-price {
+    color: var(--terracotta-dark);
+}
+
+/* Product detail arrow */
+
+.new-arrival-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #70452d;
+    border-radius: 50%;
+    color: var(--chocolate-brown);
+    background-color: transparent;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.new-arrival-arrow:hover {
+    background-color: var(--chocolate-brown);
+    color: var(--pure-white);
+}
+
+/* Missing product image */
+
+.new-arrival-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    color: var(--chocolate-brown);
+}
+
+.new-arrival-placeholder i {
+    font-size: 2.5rem;
 }
 
 
-/* ---------- Footer bottom ---------- */
+/* ========================================
+   Homepage Latest Offers
+======================================== */
 
-.site-footer .footer-bottom {
-    padding-block: 20px;
+.home-latest-offers {
+    background-color: var(--warm-cream);
+}
+
+.home-latest-offers h2 {
+    color: var(--chocolate-brown);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 600;
+}
+
+/* Sale badge */
+
+.latest-offer-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 7px 16px;
+    border-radius: 30px;
+    background-color: var(--terracotta-orange);
+    color: var(--pure-white);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Product information */
+
+.home-latest-offers .new-arrival-name {
+    font-size: 1.15rem;
+}
+
+.home-latest-offers .new-arrival-arrow {
+    width: 44px;
+    height: 44px;
+}
+
+
+/* ========================================
+   Homepage Why Shop With Us
+======================================== */
+
+.home-benefits {
+    background-color: var(--warm-cream);
+}
+
+.home-benefits h2 {
+    color: var(--chocolate-brown);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 600;
+}
+
+.home-benefit-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
     text-align: center;
-    font-size: 0.85rem;
-    border-top: 1px solid var(--soft-beige);
 }
 
-.site-footer .footer-bottom p {
-    margin: 0;
+.home-benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin-bottom: 24px;
+    border: 1px solid #c49a6c;
+    border-radius: 50%;
+    background-color: var(--pure-white);
     color: var(--chocolate-brown);
+    font-size: 2rem;
 }
 
-
-/* ---------- Payment information ---------- */
-
-.footer-payment {
+.home-benefit-card h3 {
     color: var(--chocolate-brown);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 12px;
 }
 
-.footer-payment-icons {
-    font-size: 1.8rem;
-    line-height: 1;
+.home-benefit-card p {
+    max-width: 260px;
+    color: var(--soft-black);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 0;
 }
 
-.footer-payment-icons i {
-    color: var(--chocolate-brown);
-}
-
-
-/* ---------- Keyboard accessibility ---------- */
-
-.site-footer a:focus-visible {
-    outline: 2px solid var(--chocolate-brown);
-    outline-offset: 4px;
-}
 
 /* ==================================================
    AUTHENTICATION PAGES
@@ -1938,330 +2244,6 @@ th {
 }
 
 
-/* Homepage collection images */
-.home-collection-card .collection-visual {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 3 / 2;
-    overflow: hidden;
-    padding: 0;
-}
-
-.collection-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-
-/* ========================================
-   Homepage Hero Banner
-======================================== */
-
-.home-hero-banner {
-    display: flex;
-    align-items: center;
-    min-height: 600px;
-    padding: 80px 0;
-    background-color: #f3f3f3;
-    background-image: linear-gradient(90deg, rgba(247, 241, 232, 0.98) 0%, rgba(247, 241, 232, 0.95) 30%, rgba(247, 241, 232, 0.80) 45%, rgba(247, 241, 232, 0.20) 65%, rgba(247, 241, 232, 0) 80%), url("https://res.cloudinary.com/medmq5jr/image/upload/f_auto,q_auto,w_1920/v1797118858/hero-banner.jpg");
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
-}
-
-.home-hero-content {
-    max-width: 520px;
-    text-align: left;
-}
-
-.home-hero-banner .home-eyebrow {
-    color: #70452d;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.home-hero-banner .home-hero-title {
-    color: #70452d;
-    font-size: clamp(2.5rem, 4vw, 4rem);
-    font-weight: 700;
-    line-height: 1.15;
-}
-
-.home-hero-banner .home-hero-description {
-    max-width: 380px;
-    color: #24211e;
-    font-size: 1.15rem;
-    font-weight: 400;
-    line-height: 1.7;
-}
-
-.home-hero-banner .home-shop-button {
-    min-width: 180px;
-}
-
-
-/* ========================================
-   Homepage New Arrivals
-======================================== */
-
-.home-new-arrivals {
-    background-color: #ffffff;
-}
-
-.home-new-arrivals h2 {
-    color: #70452d;
-    font-size: clamp(2rem, 3vw, 2.8rem);
-    font-weight: 600;
-}
-
-.new-arrival-card {
-    background-color: transparent;
-    display: flex;
-    flex-direction: column;
-}
-
-.new-arrival-image-link {
-    display: block;
-    border-radius: 16px;
-}
-
-.new-arrival-image-wrapper {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: 16px;
-    background-color: #f7f1e8;
-}
-
-.new-arrival-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-
-.new-arrival-image-link:hover .new-arrival-image {
-    transform: scale(1.04);
-}
-
-/* New arrival badge */
-
-.new-arrival-badge {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    padding: 7px 16px;
-    border-radius: 30px;
-    background-color: #70452d;
-    color: #ffffff;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* Product information */
-
-.new-arrival-info {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 20px 4px 10px;
-}
-
-.new-arrival-name {
-    font-size: 1.3rem;
-    font-weight: 600;
-    line-height: 1.4;
-    margin-bottom: 12px;
-}
-
-.new-arrival-name a {
-    color: #70452d;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.new-arrival-name a:hover {
-    color: #a65e32;
-    text-decoration: underline;
-}
-
-.new-arrival-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-top: auto;
-}
-
-/* Product prices */
-
-.new-arrival-price {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    color: #24211e;
-    font-size: 1.1rem;
-    font-weight: 700;
-}
-
-.new-arrival-original-price {
-    color: #666666;
-    font-size: 0.95rem;
-    font-weight: 400;
-}
-
-.new-arrival-sale-price {
-    color: #a65e32;
-}
-
-/* Product detail arrow */
-
-.new-arrival-arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 46px;
-    height: 46px;
-    border: 1px solid #70452d;
-    border-radius: 50%;
-    color: #70452d;
-    background-color: transparent;
-    text-decoration: none;
-    transition: background-color 0.2s ease,
-                color 0.2s ease;
-}
-
-.new-arrival-arrow:hover {
-    background-color: #70452d;
-    color: #ffffff;
-}
-
-/* Missing product image */
-
-.new-arrival-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-    height: 100%;
-    color: #70452d;
-}
-
-.new-arrival-placeholder i {
-    font-size: 2.5rem;
-}
-
-
-/* ========================================
-   Homepage Latest Offers
-======================================== */
-
-.home-latest-offers {
-    background-color: #f7f1e8;
-}
-
-.home-latest-offers h2 {
-    color: #70452d;
-    font-size: clamp(2rem, 3vw, 2.8rem);
-    font-weight: 600;
-}
-
-/* Sale badge */
-
-.latest-offer-badge {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    padding: 7px 16px;
-    border-radius: 30px;
-    background-color: #a65e32;
-    color: #ffffff;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* Product information */
-
-.home-latest-offers .new-arrival-name {
-    font-size: 1.15rem;
-}
-
-.home-latest-offers .new-arrival-sale-price {
-    color: #a65e32;
-}
-
-.home-latest-offers .new-arrival-arrow {
-    width: 44px;
-    height: 44px;
-}
-
-
-/* ========================================
-   Homepage Why Shop With Us
-======================================== */
-
-.home-benefits {
-    background-color: #f7f1e8;
-}
-
-.home-benefits h2 {
-    color: #70452d;
-    font-size: clamp(2rem, 3vw, 2.8rem);
-    font-weight: 600;
-}
-
-.home-benefit-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 30px 20px;
-    text-align: center;
-}
-
-.home-benefit-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 85px;
-    height: 85px;
-    margin-bottom: 24px;
-    border: 1px solid #c49a6c;
-    border-radius: 50%;
-    background-color: #ffffff;
-    color: #70452d;
-    font-size: 2rem;
-}
-
-.home-benefit-card h3 {
-    color: #70452d;
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-
-.home-benefit-card p {
-    max-width: 260px;
-    color: #24211e;
-    font-size: 1rem;
-    line-height: 1.7;
-    margin-bottom: 0;
-}
-
-
 /* ---------- Responsive layout ---------- */
 
 /* Mobile and tablet navigation overlay */
@@ -2280,7 +2262,7 @@ th {
         right: 0;
         z-index: 1050;
         padding: 20px;
-        background-color: #f7f1e8;
+        background-color: var(--warm-cream);
         border: 1px solid #e8d8c3;
         border-radius: 0 0 12px 12px;
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
@@ -2302,7 +2284,7 @@ th {
 
     .sia-navbar .dropdown-menu {
         position: static;
-        background-color: #ffffff;
+        background-color: var(--pure-white);
         border: 1px solid #e8d8c3;
         box-shadow: none;
     }
@@ -2319,14 +2301,14 @@ th {
         border: none;
         border-radius: 8px;
         background-color: transparent;
-        color: #70452d;
+        color: var(--chocolate-brown);
         font-size: 1.5rem;
         box-shadow: none;
         transition: background-color 0.2s ease;
     }
 
     .sia-navbar .navbar-toggler:hover {
-        background-color: #e8d8c3;
+        background-color: var(--soft-beige);
     }
 
     .sia-navbar .navbar-toggler:focus-visible {
@@ -2408,6 +2390,24 @@ th {
 /* Mobile screens */
 
 @media (max-width: 767.98px) {
+
+    /* Shared homepage typography */
+    .home-hero {
+        min-height: 380px;
+    }
+
+    .home-hero-description {
+        font-size: 1rem;
+    }
+
+    .home-eyebrow {
+        letter-spacing: 1.5px;
+    }
+
+    .home-brand-tagline {
+        font-size: 1rem;
+    }
+
 
     .container {
         width: calc(100% - 32px);
