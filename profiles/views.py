@@ -11,7 +11,7 @@ from .forms import UserProfileForm
 @login_required
 @never_cache
 def profile(request):
-    """Display and update the customer's profile."""
+    """Display and update the customer profile."""
 
     user_profile, created = UserProfile.objects.get_or_create(
         user=request.user
@@ -36,12 +36,10 @@ def profile(request):
     else:
         form = UserProfileForm(instance=user_profile)
 
-    # Retrieve the customer's paid orders.
     orders = Order.objects.filter(
         user=request.user,
         payment_status='paid',
     ).order_by('-date')
-
     context = {
         'form': form,
         'orders': orders,
@@ -57,7 +55,7 @@ def profile(request):
 @login_required
 @never_cache
 def order_history(request, order_number):
-    """Display an individual order belonging to the customer."""
+    """Display an individual order."""
 
     order = get_object_or_404(
         Order,
@@ -65,7 +63,6 @@ def order_history(request, order_number):
         user=request.user,
         payment_status='paid',
     )
-
     context = {
         'order': order,
     }

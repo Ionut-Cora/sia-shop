@@ -1,129 +1,76 @@
 <footer class="site-footer">
     <div class="container">
-
-        <!-- Footer introduction -->
         <div class="footer-intro text-center py-4">
-            <h2 class="h3 mb-3">
-                Everyday Style. Timeless Essentials.
-            </h2>
-            <p class="mb-0">
-                Clothing and accessories for men and women.
-            </p>
+            <h2 class="h3 mb-3">Everyday Style. Timeless Essentials.</h2>
+            <p class="mb-0">Clothing and accessories for men and women.</p>
         </div>
 
-        <!-- Footer navigation -->
         <div class="row g-4 py-5 sia-footer-content">
-
-            <!-- Brand information -->
             <div class="col-12 col-md-4">
                 <div class="sia-footer-column">
                     <h3 class="h5 mb-3">
-                        <a href="{% url 'home' %}" class="footer-brand">
-                            SIA SHOP
-                        </a>
+                        <a href="{% url 'home' %}" class="footer-brand">SIA SHOP</a>
                     </h3>
-                    <p class="footer-description mb-0">
-                        Explore our range of clothing and accessories for
-                        men and women, with a focus on everyday style,
-                        comfort and versatility.
-                    </p>
+                    <p class="footer-description mb-0">Explore our range of clothing and accessories for men and women, with a focus on everyday style, comfort and versatility.</p>
                 </div>
             </div>
 
-            <!-- Explore -->
             <div class="col-6 col-md-4">
                 <div class="sia-footer-column">
-                    <h3 class="h5 mb-3">
-                        Explore
-                    </h3>
+                    <h3 class="h5 mb-3">Explore</h3>
                     <nav aria-label="Footer shop navigation">
                         <ul class="nav flex-column gap-2">
                             <li class="nav-item">
-                                <a href="{% url 'home' %}" class="nav-link p-0">
-                                    Home
-                                </a>
+                                <a href="{% url 'home' %}" class="nav-link p-0">Home</a>
                             </li>
                             <li class="nav-item">
-                                <a href="{% url 'products' %}" class="nav-link p-0">
-                                    Shop All
-                                </a>
+                                <a href="{% url 'products' %}" class="nav-link p-0">Shop All</a>
                             </li>
                             <li class="nav-item">
-                                <a href="{% url 'products' %}?category=mens_clothing" class="nav-link p-0">
-                                    Men's Clothing
-                                </a>
+                                <a href="{% url 'products' %}?category=mens_clothing" class="nav-link p-0">Men's Clothing</a>
                             </li>
                             <li class="nav-item">
-                                <a href="{% url 'products' %}?category=womens_clothing" class="nav-link p-0">
-                                    Women's Clothing
-                                </a>
+                                <a href="{% url 'products' %}?category=womens_clothing" class="nav-link p-0">Women's Clothing</a>
                             </li>
                             <li class="nav-item">
-                                <a href="{% url 'products' %}?category=mens_accessories" class="nav-link p-0">
-                                    Men's Accessories
-                                </a>
+                                <a href="{% url 'products' %}?category=mens_accessories" class="nav-link p-0">Men's Accessories</a>
                             </li>
                             <li class="nav-item">
-                                <a href="{% url 'products' %}?category=womens_accessories" class="nav-link p-0">
-                                    Women's Accessories
-                                </a>
+                                <a href="{% url 'products' %}?category=womens_accessories" class="nav-link p-0">Women's Accessories</a>
                             </li>
                             <li class="nav-item">
-                                <a href="{% url 'products' %}?sale=true" class="nav-link p-0 footer-sale-link">
-                                    Sale
-                                </a>
+                                <a href="{% url 'products' %}?sale=true" class="nav-link p-0 footer-sale-link">Sale</a>
                             </li>
                         </ul>
                     </nav>
                 </div>
             </div>
 
-            <!-- Customer account -->
             <div class="col-6 col-md-4">
                 <div class="sia-footer-column">
-                    <h3 class="h5 mb-3">
-                        My Account
-                    </h3>
+                    <h3 class="h5 mb-3">My Account</h3>
                     <nav aria-label="Footer account navigation">
                         <ul class="nav flex-column gap-2">
-
                             {% if request.user.is_authenticated %}
-
                                 <li class="nav-item">
-                                    <a href="{% url 'profile' %}" class="nav-link p-0">
-                                        My Profile
-                                    </a>
+                                    <a href="{% url 'profile' %}" class="nav-link p-0">My Profile</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="{% url 'profile' %}#order-history" class="nav-link p-0">
-                                        Order History
-                                    </a>
+                                    <a href="{% url 'profile' %}#order-history" class="nav-link p-0">Order History</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="{% url 'account_logout' %}" class="nav-link p-0">
-                                        Logout
-                                    </a>
+                                    <a href="{% url 'account_logout' %}" class="nav-link p-0">Logout</a>
                                 </li>
-
                             {% else %}
-
                                 <li class="nav-item">
-                                    <a href="{% url 'account_login' %}" class="nav-link p-0">
-                                        Login
-                                    </a>
+                                    <a href="{% url 'account_login' %}" class="nav-link p-0">Login</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="{% url 'account_signup' %}" class="nav-link p-0">
-                                        Register
-                                    </a>
+                                    <a href="{% url 'account_signup' %}" class="nav-link p-0">Register</a>
                                 </li>
-
                             {% endif %}
-
                             <li class="nav-item">
-                                <a href="{% url 'view_bag' %}" class="nav-link p-0">
-                                    Shopping Bag
-                                </a>
+                                <a href="{% url 'view_bag' %}" class="nav-link p-0">Shopping Bag</a>
                             </li>
                         </ul>
                     </nav>
@@ -131,15 +78,12 @@
             </div>
         </div>
 
-        <!-- Footer bottom -->
         <div class="footer-bottom py-4">
             <div class="row g-3 align-items-center">
                 <div class="col-12 text-center">
                     <p class="mb-0">
                         &copy; {% now "Y" %} Sia Shop - Developed by
-                        <a href="https://github.com/Ionut-Cora" target="_blank" rel="noopener noreferrer">
-                            Ionut Cora
-                        </a>
+                        <a href="https://github.com/Ionut-Cora" target="_blank" rel="noopener noreferrer">Ionut Cora</a>
                     </p>
                 </div>
             </div>

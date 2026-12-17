@@ -1,35 +1,20 @@
 {% extends "account/base.html" %}
-
 {% load i18n %}
 {% load crispy_forms_tags %}
-
 {% block head_title %}Manage Email Addresses{% endblock %}
-
 {% block account_content %}
 
-    <!-- Email management heading -->
     <div class="text-center mb-4">
         <i class="fa-regular fa-envelope auth-icon mb-3" aria-hidden="true"></i>
-        <h1 class="auth-title h2 mb-3">
-            Manage Email Addresses
-        </h1>
-        <p class="auth-description mb-0">
-            Manage the email addresses associated
-            with your account.
-        </p>
+        <h1 class="auth-title h2 mb-3">Manage Email Addresses</h1>
+        <p class="auth-description mb-0">Manage the email addresses associated with your account.</p>
     </div>
 
-    <!-- Existing email addresses -->
     {% if user.emailaddress_set.all %}
-
         <form action="{% url 'account_email' %}" class="email_list" method="POST">
-
             {% csrf_token %}
-
             <fieldset>
-                <legend class="h5 mb-3">
-                    Your Email Addresses
-                </legend>
+                <legend class="h5 mb-3">Your Email Addresses</legend>
 
                 {% for emailaddress in user.emailaddress_set.all %}
 
@@ -42,43 +27,25 @@
                                    required>
 
                             <label for="email_radio_{{ forloop.counter }}" class="form-check-label text-break">
-
                                 {{ emailaddress.email }}
-
                             </label>
                         </div>
 
-                        <!-- Email status badges -->
                         <div class="d-flex flex-wrap gap-2 mt-2">
-
                             {% if emailaddress.verified %}
-
-                                <span class="badge text-bg-success">
-                                    Verified
-                                </span>
-
+                                <span class="badge text-bg-success">Verified</span>
                             {% else %}
-
-                                <span class="badge text-bg-warning">
-                                    Unverified
-                                </span>
-
+                                <span class="badge text-bg-warning">Unverified</span>
                             {% endif %}
 
                             {% if emailaddress.primary %}
-
-                                <span class="badge auth-primary-badge">
-                                    Primary
-                                </span>
-
+                                <span class="badge auth-primary-badge">Primary</span>
                             {% endif %}
-
                         </div>
                     </div>
 
                 {% endfor %}
 
-                <!-- Email management actions -->
                 <div class="d-grid gap-2 mt-4">
                     <button type="submit" name="action_primary" class="btn btn-primary py-2">
                         <i class="fa-solid fa-check me-2" aria-hidden="true"></i>
@@ -98,37 +65,23 @@
 
     {% else %}
 
-        <!-- No email addresses -->
         <div class="alert alert-warning mb-4">
             <h2 class="h6 fw-bold">
                 <i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i>
                 No Email Address
             </h2>
-            <p class="mb-0">
-                Add an email address to receive account
-                notifications and access password recovery.
-            </p>
+            <p class="mb-0">Add an email address to receive account notifications and access password recovery.</p>
         </div>
 
     {% endif %}
 
-    <!-- Add email address -->
     {% if can_add_email %}
-
         <hr class="auth-divider my-4">
-        <h2 class="auth-title h5 mb-3">
-            Add Email Address
-        </h2>
-        <p class="auth-description">
-            Enter an additional email address to associate
-            with your account.
-        </p>
+        <h2 class="auth-title h5 mb-3">Add Email Address</h2>
+        <p class="auth-description">Enter an additional email address to associate with your account.</p>
         <form method="POST" action="{% url 'account_email' %}" class="add_email">
-
             {% csrf_token %}
-
             {{ form|crispy }}
-
             <div class="d-grid mt-3">
                 <button type="submit" name="action_add" class="btn btn-primary py-3">
                     <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>
@@ -136,19 +89,16 @@
                 </button>
             </div>
         </form>
-
     {% endif %}
 
     <hr class="auth-divider my-4">
 
-    <!-- Return to profile -->
     <div class="text-center">
         <a href="{% url 'profile' %}" class="auth-link small">
             <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>
             Back to My Profile
         </a>
     </div>
-
 {% endblock %}
 
 

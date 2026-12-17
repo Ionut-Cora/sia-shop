@@ -1,21 +1,14 @@
 {% extends 'base.html' %}
 {% load static %}
-
 {% block title %}Products | Sia Shop{% endblock %}
-
 {% block meta_description %}Explore clothing and accessories for men and women at Sia Shop. Browse our products, discover everyday essentials and shop the latest offers.{% endblock %}
-
 {% block content %}
 
 <section class="shop-heading py-5">
     <div class="container text-center">
-        <p class="text-uppercase shop-subtitle mb-2">
-            Clothing &amp; Accessories
-        </p>
+        <p class="text-uppercase shop-subtitle mb-2">Clothing &amp; Accessories</p>
         <h1 class="mb-3">Our Products</h1>
-        <p class="mb-4">
-            Explore our range of clothing and accessories for men and women.
-        </p>
+        <p class="mb-4">Explore our range of clothing and accessories for men and women.</p>
         <a href="{% url 'products' %}?sale=true" class="btn btn-primary">
             <i class="fa-solid fa-tag" aria-hidden="true"></i>
             View Sale Items
@@ -25,8 +18,6 @@
 
 <section class="py-5">
     <div class="container">
-
-        <!-- Search, category and sorting filters -->
         <div class="card filter-card border-0 shadow-sm mb-5">
             <div class="card-body p-3 p-md-4">
                 <form method="GET" action="{% url 'products' %}" role="search" aria-label="Search and filter products">
@@ -36,24 +27,16 @@
                     {% endif %}
 
                     <div class="row g-3 align-items-end">
-
-                        <!-- Search -->
                         <div class="col-12 col-lg-4">
-                            <label for="search" class="form-label">
-                                Search Products
-                            </label>
+                            <label for="search" class="form-label">Search Products</label>
                             <input type="search" class="form-control" id="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search products">
                         </div>
 
-                        <!-- Category -->
                         <div class="col-12 col-sm-6 col-lg-3">
-                            <label for="category" class="form-label">
-                                Category
-                            </label>
+                            <label for="category" class="form-label">Category</label>
                             <select name="category" id="category" class="form-select">
                                 <option value="">All Categories</option>
 
-                                <!-- Combined clothing categories -->
                                 <option value="mens_clothing,womens_clothing"
                                     {% if request.GET.category == 'mens_clothing,womens_clothing' %}
                                         selected
@@ -61,7 +44,6 @@
                                     All Clothing
                                 </option>
 
-                                <!-- Combined accessories categories -->
                                 <option value="mens_accessories,womens_accessories"
                                     {% if request.GET.category == 'mens_accessories,womens_accessories' %}
                                         selected
@@ -69,46 +51,43 @@
                                     All Accessories
                                 </option>
 
-                                <!-- Individual categories -->
                                 {% for category in categories %}
-
                                     <option value="{{ category.name }}"
                                         {% if request.GET.category == category.name %}
                                             selected
                                         {% endif %}>
                                         {{ category.friendly_name|default:category.name }}
                                     </option>
-
                                 {% endfor %}
-
                             </select>
                         </div>
 
-                        <!-- Sorting -->
                         <div class="col-12 col-sm-6 col-lg-3">
-                            <label for="sort" class="form-label">
-                                Sort By
-                            </label>
+                            <label for="sort" class="form-label">Sort By</label>
                             <select name="sort" id="sort" class="form-select">
                                 <option value="">Default Sorting</option>
+
                                 <option value="price"
                                     {% if request.GET.sort == 'price' %}
                                         selected
                                     {% endif %}>
                                     Price: Low to High
                                 </option>
+
                                 <option value="rating"
                                     {% if request.GET.sort == 'rating' %}
                                         selected
                                     {% endif %}>
                                     Rating: Highest First
                                 </option>
+
                                 <option value="category"
                                     {% if request.GET.sort == 'category' %}
                                         selected
                                     {% endif %}>
                                     Category
                                 </option>
+
                                 <option value="name"
                                     {% if request.GET.sort == 'name' %}
                                         selected
@@ -118,11 +97,8 @@
                             </select>
                         </div>
 
-                        <!-- Filter button -->
                         <div class="col-12 col-lg-2">
-                            <button type="submit" class="btn btn-primary w-100">
-                                Apply Filters
-                            </button>
+                            <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
                         </div>
                     </div>
                 </form>
@@ -139,7 +115,6 @@
             </div>
         </div>
 
-        <!-- Product results -->
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
             <h2 class="h4 mb-0">
                 {% if request.GET.sale == 'true' %}
@@ -156,57 +131,39 @@
             </p>
         </div>
 
-        <!-- Product grid -->
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
-
             {% for product in products %}
-
                 <div class="col">
                     <article class="card product-card h-100 border-0 shadow-sm">
-
-                        <!-- Product image -->
                         <div class="product-image-wrapper position-relative">
                             <a href="{% url 'product_detail' product.id %}" class="d-block" aria-label="View details for {{ product.name }}">
 
                                 {% if product.image %}
-
                                     <img src="{{ product.image.url }}" class="card-img-top product-image" alt="{{ product.name }}" loading="lazy" decoding="async">
-
                                 {% elif product.image_url %}
-
                                     <img src="{{ product.image_url }}" class="card-img-top product-image" alt="{{ product.name }}" loading="lazy" decoding="async">
-
                                 {% else %}
-
                                     <div class="product-placeholder d-flex flex-column align-items-center justify-content-center">
                                         <i class="fa-solid fa-image fa-3x mb-3" aria-hidden="true"></i>
                                         <span>Image unavailable</span>
                                     </div>
-
                                 {% endif %}
 
                             </a>
 
-                            <!-- Sale badge -->
                             {% if product.sale_price != None and product.sale_price < product.price %}
-
                                 <span class="badge sale-badge position-absolute top-0 start-0 m-3">
                                     SALE
                                 </span>
-
                             {% endif %}
-
                         </div>
 
-                        <!-- Product information -->
                         <div class="card-body d-flex flex-column p-3 p-xl-4">
 
                             {% if product.category %}
-
                                 <p class="product-category small text-uppercase mb-2">
                                     {{ product.category.friendly_name|default:product.category.name }}
                                 </p>
-
                             {% endif %}
 
                             <h3 class="card-title h5 mb-3">
@@ -215,86 +172,54 @@
                                 </a>
                             </h3>
 
-                            <!-- Product price -->
                             <div class="d-flex flex-wrap align-items-baseline gap-2 mb-3">
-
                                 {% if product.sale_price != None and product.sale_price < product.price %}
-
-                                    <span class="visually-hidden">
-                                        Original price:
-                                    </span>
+                                    <span class="visually-hidden">Original price:</span>
                                     <del class="original-price">
                                         £{{ product.price|floatformat:2 }}
                                     </del>
-                                    <span class="visually-hidden">
-                                        Sale price:
-                                    </span>
+                                    <span class="visually-hidden">Sale price:</span>
                                     <span class="sale-price fw-bold">
                                         £{{ product.sale_price|floatformat:2 }}
                                     </span>
-
                                 {% else %}
-
-                                    <span class="visually-hidden">
-                                        Price:
-                                    </span>
+                                    <span class="visually-hidden">Price:</span>
                                     <span class="product-price fw-bold">
                                         £{{ product.price|floatformat:2 }}
                                     </span>
-
                                 {% endif %}
-
                             </div>
 
-                            <!-- Product rating -->
                             {% if product.rating != None %}
-
                                 <p class="product-rating small mb-4">
                                     <i class="fa-solid fa-star me-1" aria-hidden="true"></i>
-
                                     Rating: {{ product.rating|floatformat:1 }}
-
                                 </p>
-
                             {% endif %}
 
-                            <!-- Product details button -->
-                            <a href="{% url 'product_detail' product.id %}" class="btn btn-primary w-100 mt-auto" aria-label="View details for {{ product.name }}">
-                                View Details
-                            </a>
+                            <a href="{% url 'product_detail' product.id %}" class="btn btn-primary w-100 mt-auto" aria-label="View details for {{ product.name }}">View Details</a>
                         </div>
                     </article>
                 </div>
 
             {% empty %}
-
                 <div class="col-12 w-100">
                     <div class="empty-products text-center py-5">
                         <i class="fa-solid fa-magnifying-glass fa-3x mb-4" aria-hidden="true"></i>
                         <h2>No Products Found</h2>
 
                         {% if request.GET.q %}
-
                             <p>No products found matching your search.</p>
-
                         {% elif request.GET.category or request.GET.sale %}
-
                             <p>No products match your selected filters.</p>
-
                         {% else %}
-
                             <p>No products are available yet.</p>
-
                         {% endif %}
 
-                        <a href="{% url 'products' %}" class="btn btn-primary mt-3">
-                            Browse All Products
-                        </a>
+                        <a href="{% url 'products' %}" class="btn btn-primary mt-3">Browse All Products</a>
                     </div>
                 </div>
-
             {% endfor %}
-
         </div>
     </div>
 </section>

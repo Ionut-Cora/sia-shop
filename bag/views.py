@@ -51,7 +51,7 @@ def view_bag(request):
     return render(request, 'bag/bag.html', context)
 
 def add_to_bag(request, item_id):
-    """Add a product and its selected size to the shopping bag."""
+    """Add a product to the shopping bag."""
 
     product = get_object_or_404(Product, pk=item_id)
 

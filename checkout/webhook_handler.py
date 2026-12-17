@@ -1,8 +1,6 @@
 import logging
-
 from django.http import HttpResponse
 from django.db import transaction
-
 from .models import Order
 from .emails import send_confirmation_email
 
@@ -29,12 +27,10 @@ class StripeWH_Handler:
 
         intent = event['data']['object']
         pid = intent['id']
-
         amount_received = intent['amount_received']
         currency = intent['currency']
         payment_status = intent['status']
 
-        # Validate the payment information.
         if payment_status != 'succeeded':
             return HttpResponse(status=400)
 
@@ -44,7 +40,6 @@ class StripeWH_Handler:
         if amount_received <= 0:
             return HttpResponse(status=400)
 
-        # Retrieve the matching order.
         try:
             order = Order.objects.get(stripe_pid=pid)
 
@@ -54,7 +49,6 @@ class StripeWH_Handler:
                 status=503,
             )
 
-        # Verify the received payment amount.
         expected_amount = int(order.order_total * 100)
 
         if amount_received != expected_amount:
@@ -63,7 +57,6 @@ class StripeWH_Handler:
                 status=400,
             )
 
-        # Safely update the payment status.
         with transaction.atomic():
             updated = Order.objects.filter(
                 pk=order.pk,
@@ -83,7 +76,6 @@ class StripeWH_Handler:
                 if not already_paid:
                     return HttpResponse(status=503)
 
-        # Send the order confirmation email.
         try:
             email_sent = send_confirmation_email(order.pk)
 
@@ -115,7 +107,6 @@ class StripeWH_Handler:
         intent = event['data']['object']
         pid = intent['id']
 
-        # Update pending orders only.
         with transaction.atomic():
             updated = Order.objects.filter(
                 stripe_pid=pid,

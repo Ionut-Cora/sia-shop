@@ -1,61 +1,35 @@
 {% extends "socialaccount/base.html" %}
-
 {% load i18n %}
 {% load socialaccount %}
-
 {% block head_title %}Account Connections{% endblock %}
-
 {% block socialaccount_content %}
 
-    <!-- Account connections heading -->
     <div class="text-center mb-4">
         <i class="fa-solid fa-link auth-icon mb-3" aria-hidden="true"></i>
-        <h1 class="auth-title h2 mb-3">
-            Account Connections
-        </h1>
-        <p class="auth-description mb-0">
-            Manage external accounts connected to your
-            Sia Shop account.
-        </p>
+        <h1 class="auth-title h2 mb-3">Account Connections</h1>
+        <p class="auth-description mb-0">Manage external accounts connected to your Sia Shop account.</p>
     </div>
 
-    <!-- Existing account connections -->
     {% if form.accounts %}
-
-        <h2 class="auth-title h5 mb-3">
-            Connected Accounts
-        </h2>
-        <p class="auth-description">
-            You can sign in using any of the following
-            connected accounts.
-        </p>
+        <h2 class="auth-title h5 mb-3">Connected Accounts</h2>
+        <p class="auth-description">You can sign in using any of the following connected accounts.</p>
         <form method="POST" action="{% url 'socialaccount_connections' %}">
 
             {% csrf_token %}
 
             <fieldset>
-                <legend class="visually-hidden">
-                    Select a connected account
-                </legend>
+                <legend class="visually-hidden">Select a connected account</legend>
 
                 {% if form.non_field_errors %}
-
                     <div class="alert alert-danger" id="errorMsg" role="alert">
-
                         {{ form.non_field_errors }}
-
                     </div>
-
                 {% endif %}
 
                 {% if form.account.errors %}
-
                     <div class="alert alert-danger" role="alert">
-
                         {{ form.account.errors }}
-
                     </div>
-
                 {% endif %}
 
                 {% for base_account in form.accounts %}
@@ -67,14 +41,10 @@
                                 <input id="id_account_{{ base_account.id }}" class="form-check-input" type="radio" name="account" value="{{ base_account.id }}" required>
                                 <label for="id_account_{{ base_account.id }}" class="form-check-label text-break">
                                     <span class="socialaccount_provider {{ base_account.provider }} {{ account.get_brand.id }} fw-bold">
-
                                         {{ account.get_brand.name }}
-
                                     </span>
                                     <span class="d-block small mt-1">
-
                                         {{ account }}
-
                                     </span>
                                 </label>
                             </div>
@@ -95,40 +65,28 @@
 
     {% else %}
 
-        <!-- No connected accounts -->
         <div class="alert alert-info mb-4">
             <h2 class="h6 fw-bold mb-2">
                 <i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>
                 No Connected Accounts
             </h2>
-            <p class="mb-0">
-                You currently have no external accounts
-                connected to your Sia Shop account.
-            </p>
+            <p class="mb-0">You currently have no external accounts connected to your Sia Shop account.</p>
         </div>
 
     {% endif %}
 
     <hr class="auth-divider my-4">
 
-    <!-- Add external account -->
-    <h2 class="auth-title h5 mb-3">
-        Add an External Account
-    </h2>
+    <h2 class="auth-title h5 mb-3">Add an External Account</h2>
 
     {% get_providers as socialaccount_providers %}
 
     {% if socialaccount_providers %}
 
-        <p class="auth-description">
-            Select an available provider to connect
-            an additional account.
-        </p>
+        <p class="auth-description">Select an available provider to connect an additional account.</p>
 
         <ul class="socialaccount_providers list-unstyled mb-4">
-
             {% include "socialaccount/snippets/provider_list.html" with process="connect" %}
-
         </ul>
 
         {% include "socialaccount/snippets/login_extra.html" %}
@@ -136,10 +94,7 @@
     {% else %}
 
         <div class="alert alert-info mb-4">
-            <p class="mb-0">
-                External account connections are currently
-                unavailable.
-            </p>
+            <p class="mb-0">External account connections are currently unavailable.</p>
         </div>
 
     {% endif %}

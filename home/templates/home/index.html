@@ -1,25 +1,18 @@
 {% extends "base.html" %}
 {% load static %}
-
 {% block title %}Home | Sia Shop{% endblock %}
-
 {% block content %}
 
 <!-- Hero section -->
 <section class="home-hero-banner" aria-labelledby="hero-heading">
     <div class="container">
         <div class="home-hero-content">
-            <p class="home-eyebrow text-uppercase mb-3">
-                Discover Our Collections
-            </p>
+            <p class="home-eyebrow text-uppercase mb-3">Discover Our Collections</p>
             <h1 id="hero-heading" class="home-hero-title mb-4">
                 Everyday Style.<br>
                 Timeless Essentials.
             </h1>
-            <p class="home-hero-description mb-4">
-                Explore our range of clothing and accessories
-                for men and women.
-            </p>
+            <p class="home-hero-description mb-4">Explore our range of clothing and accessoriesfor men and women.</p>
             <a href="{% url 'products' %}" class="btn btn-primary home-shop-button px-5 py-3">
                 Shop Now
                 <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
@@ -32,28 +25,16 @@
 {% if new_arrivals %}
 <section class="home-new-arrivals py-5" aria-labelledby="new-arrivals-heading">
     <div class="container">
-
-        <!-- Section heading -->
         <div class="text-center mb-5">
-            <p class="home-eyebrow text-uppercase mb-2">
-                Latest Additions
-            </p>
-            <h2 id="new-arrivals-heading" class="mb-3">
-                New Arrivals
-            </h2>
-            <p class="home-section-description mb-0">
-                Explore the latest additions to our collections.
-            </p>
+            <p class="home-eyebrow text-uppercase mb-2">Latest Additions</p>
+            <h2 id="new-arrivals-heading" class="mb-3">New Arrivals</h2>
+            <p class="home-section-description mb-0">Explore the latest additions to our collections.</p>
         </div>
 
-        <!-- New arrival products -->
         <div class="row g-4 justify-content-center">
-
             {% for product in new_arrivals %}
             <div class="col-12 col-sm-6 col-lg-4">
                 <article class="new-arrival-card h-100">
-
-                    <!-- Product image -->
                     <a href="{% url 'product_detail' product.id %}" class="new-arrival-image-link" aria-label="View {{ product.name }}">
                         <div class="new-arrival-image-wrapper">
 
@@ -68,14 +49,10 @@
                                 </div>
                             {% endif %}
 
-                            <span class="new-arrival-badge">
-                                New
-                            </span>
-
+                            <span class="new-arrival-badge">New</span>
                         </div>
                     </a>
 
-                    <!-- Product information -->
                     <div class="new-arrival-info">
                         <h3 class="new-arrival-name">
                             <a href="{% url 'product_detail' product.id %}">
@@ -117,28 +94,15 @@
 {% if latest_offers %}
 <section class="home-latest-offers py-5" aria-labelledby="latest-offers-heading">
     <div class="container">
-
-        <!-- Section heading -->
         <div class="text-center mb-5">
-            <p class="home-eyebrow text-uppercase mb-2">
-                Selected Discounts
-            </p>
-            <h2 id="latest-offers-heading" class="mb-3">
-                Latest Offers
-            </h2>
-            <p class="home-section-description mb-0">
-                Explore our latest offers on clothing and accessories.
-            </p>
+            <p class="home-eyebrow text-uppercase mb-2">Selected Discounts</p>
+            <h2 id="latest-offers-heading" class="mb-3">Latest Offers</h2>
+            <p class="home-section-description mb-0">Explore our latest offers on clothing and accessories.</p>
         </div>
-
-        <!-- Sale products -->
         <div class="row g-4 justify-content-center">
-
             {% for product in latest_offers %}
             <div class="col-12 col-sm-6 col-lg-3">
                 <article class="new-arrival-card h-100">
-
-                    <!-- Product image -->
                     <a href="{% url 'product_detail' product.id %}" class="new-arrival-image-link" aria-label="View {{ product.name }}">
                         <div class="new-arrival-image-wrapper">
 
@@ -153,13 +117,10 @@
                                 </div>
                             {% endif %}
 
-                            <span class="latest-offer-badge">
-                                Sale
-                            </span>
+                            <span class="latest-offer-badge">Sale</span>
                         </div>
                     </a>
 
-                    <!-- Product information -->
                     <div class="new-arrival-info">
                         <h3 class="new-arrival-name">
                             <a href="{% url 'product_detail' product.id %}">
@@ -169,15 +130,11 @@
                         <div class="new-arrival-bottom">
                             <div class="new-arrival-price">
                                 <del class="new-arrival-original-price">
-                                    <span class="visually-hidden">
-                                        Original price:
-                                    </span>
+                                    <span class="visually-hidden">Original price:</span>
                                     £{{ product.price|floatformat:2 }}
                                 </del>
                                 <span class="new-arrival-sale-price">
-                                    <span class="visually-hidden">
-                                        Sale price:
-                                    </span>
+                                    <span class="visually-hidden">Sale price:</span>
                                     £{{ product.sale_price|floatformat:2 }}
                                 </span>
                             </div>
@@ -189,10 +146,8 @@
                 </article>
             </div>
             {% endfor %}
-
         </div>
 
-        <!-- View all offers -->
         <div class="text-center mt-5">
             <a href="{% url 'products' %}?sale=true" class="btn btn-primary px-5 py-3">
                 View All Offers
@@ -206,24 +161,13 @@
 <!-- Collections section -->
 <section class="home-collections py-5" aria-labelledby="collections-heading">
     <div class="container">
-
-        <!-- Section heading -->
         <div class="text-center mb-5">
-            <p class="home-eyebrow text-uppercase mb-2">
-                Shop by Category
-            </p>
-            <h2 id="collections-heading" class="mb-3">
-                Explore Our Collections
-            </h2>
-            <p class="home-section-description mb-0">
-                Discover styles for every occasion.
-            </p>
+            <p class="home-eyebrow text-uppercase mb-2">Shop by Category</p>
+            <h2 id="collections-heading" class="mb-3">Explore Our Collections</h2>
+            <p class="home-section-description mb-0">Discover styles for every occasion.</p>
         </div>
 
-        <!-- Collection cards -->
         <div class="row g-4 justify-content-center">
-
-            <!-- Men's Clothing -->
             <div class="col-12 col-md-6">
                 <article class="card home-collection-card border-0 h-100">
                     <a href="{% url 'products' %}?category=mens_clothing" class="collection-image-link" aria-label="Explore men's clothing">
@@ -232,15 +176,9 @@
                         </div>
                     </a>
                     <div class="card-body text-center p-4">
-                        <p class="home-eyebrow small text-uppercase mb-2">
-                            Clothing
-                        </p>
-                        <h3 class="h4 mb-3">
-                            Men's Clothing
-                        </h3>
-                        <p class="collection-description mb-3">
-                            Discover versatile clothing for everyday wear.
-                        </p>
+                        <p class="home-eyebrow small text-uppercase mb-2">Clothing</p>
+                        <h3 class="h4 mb-3">Men's Clothing</h3>
+                        <p class="collection-description mb-3">Discover versatile clothing for everyday wear.</p>
                         <a href="{% url 'products' %}?category=mens_clothing" class="collection-link">
                             Shop Men's Clothing
                             <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
@@ -249,7 +187,6 @@
                 </article>
             </div>
 
-            <!-- Women's Clothing -->
             <div class="col-12 col-md-6">
                 <article class="card home-collection-card border-0 h-100">
                     <a href="{% url 'products' %}?category=womens_clothing" class="collection-image-link" aria-label="Explore women's clothing">
@@ -258,15 +195,9 @@
                         </div>
                     </a>
                     <div class="card-body text-center p-4">
-                        <p class="home-eyebrow small text-uppercase mb-2">
-                            Clothing
-                        </p>
-                        <h3 class="h4 mb-3">
-                            Women's Clothing
-                        </h3>
-                        <p class="collection-description mb-3">
-                            Explore everyday essentials and versatile styles.
-                        </p>
+                        <p class="home-eyebrow small text-uppercase mb-2">Clothing</p>
+                        <h3 class="h4 mb-3">Women's Clothing</h3>
+                        <p class="collection-description mb-3">Explore everyday essentials and versatile styles.</p>
                         <a href="{% url 'products' %}?category=womens_clothing" class="collection-link">
                             Shop Women's Clothing
                             <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
@@ -275,7 +206,6 @@
                 </article>
             </div>
 
-            <!-- Men's Accessories -->
             <div class="col-12 col-md-6">
                 <article class="card home-collection-card border-0 h-100">
                     <a href="{% url 'products' %}?category=mens_accessories" class="collection-image-link" aria-label="Explore men's accessories">
@@ -284,15 +214,9 @@
                         </div>
                     </a>
                     <div class="card-body text-center p-4">
-                        <p class="home-eyebrow small text-uppercase mb-2">
-                            Accessories
-                        </p>
-                        <h3 class="h4 mb-3">
-                            Men's Accessories
-                        </h3>
-                        <p class="collection-description mb-3">
-                            Discover practical accessories to complete your everyday style.
-                        </p>
+                        <p class="home-eyebrow small text-uppercase mb-2">Accessories</p>
+                        <h3 class="h4 mb-3">Men's Accessories</h3>
+                        <p class="collection-description mb-3">Discover practical accessories to complete your everyday style.</p>
                         <a href="{% url 'products' %}?category=mens_accessories" class="collection-link">
                             Shop Men's Accessories
                             <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
@@ -301,7 +225,6 @@
                 </article>
             </div>
 
-            <!-- Women's Accessories -->
             <div class="col-12 col-md-6">
                 <article class="card home-collection-card border-0 h-100">
                     <a href="{% url 'products' %}?category=womens_accessories" class="collection-image-link" aria-label="Explore women's accessories">
@@ -310,15 +233,9 @@
                         </div>
                     </a>
                     <div class="card-body text-center p-4">
-                        <p class="home-eyebrow small text-uppercase mb-2">
-                            Accessories
-                        </p>
-                        <h3 class="h4 mb-3">
-                            Women's Accessories
-                        </h3>
-                        <p class="collection-description mb-3">
-                            Complete your look with our range of accessories.
-                        </p>
+                        <p class="home-eyebrow small text-uppercase mb-2">Accessories</p>
+                        <h3 class="h4 mb-3">Women's Accessories</h3>
+                        <p class="collection-description mb-3">Complete your look with our range of accessories.</p>
                         <a href="{% url 'products' %}?category=womens_accessories" class="collection-link">
                             Shop Women's Accessories
                             <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
@@ -333,75 +250,50 @@
 <!-- Why Shop With Us section -->
 <section class="home-benefits py-5" aria-labelledby="benefits-heading">
     <div class="container">
-
-        <!-- Section heading -->
         <div class="text-center mb-5">
-            <p class="home-eyebrow text-uppercase mb-2">
-                The Sia Shop Experience
-            </p>
-            <h2 id="benefits-heading" class="mb-3">
-                Why Shop With Us?
-            </h2>
+            <p class="home-eyebrow text-uppercase mb-2">The Sia Shop Experience</p>
+            <h2 id="benefits-heading" class="mb-3">Why Shop With Us?</h2>
         </div>
-
         <div class="row g-4">
-
-            <!-- Secure payments -->
             <div class="col-12 col-sm-6 col-lg-3">
                 <article class="home-benefit-card h-100">
                     <div class="home-benefit-icon">
                         <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
                     </div>
                     <h3>Secure Payments</h3>
-                    <p>
-                        Shop with secure online payments
-                        powered by Stripe.
-                    </p>
+                    <p>Shop with secure online payments powered by Stripe.</p>
                 </article>
             </div>
 
-            <!-- Versatile collections -->
             <div class="col-12 col-sm-6 col-lg-3">
                 <article class="home-benefit-card h-100">
                     <div class="home-benefit-icon">
                         <i class="fa-solid fa-shirt" aria-hidden="true"></i>
                     </div>
                     <h3>Versatile Collections</h3>
-                    <p>
-                        Explore clothing and accessories
-                        for men and women.
-                    </p>
+                    <p>Explore clothing and accessories for men and women.</p>
                 </article>
             </div>
 
-            <!-- Easy shopping -->
             <div class="col-12 col-sm-6 col-lg-3">
                 <article class="home-benefit-card h-100">
                     <div class="home-benefit-icon">
                         <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
                     </div>
                     <h3>Easy Shopping</h3>
-                    <p>
-                        Browse, select and order products
-                        through our simple online checkout.
-                    </p>
+                    <p>Browse, select and order products through our simple online checkout.</p>
                 </article>
             </div>
 
-            <!-- Customer accounts -->
             <div class="col-12 col-sm-6 col-lg-3">
                 <article class="home-benefit-card h-100">
                     <div class="home-benefit-icon">
                         <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
                     </div>
                     <h3>Customer Accounts</h3>
-                    <p>
-                        Manage your personal details
-                        and access your order history.
-                    </p>
+                    <p>Manage your personal details and access your order history.</p>
                 </article>
             </div>
-
         </div>
     </div>
 </section>
@@ -414,17 +306,9 @@
                 <div class="home-brand-icon mb-4">
                     <i class="fa-solid fa-store" aria-hidden="true"></i>
                 </div>
-                <h2 class="mb-3">
-                    About Sia Shop
-                </h2>
-                <p class="home-brand-tagline mb-3">
-                    Quality, comfort and versatility.
-                </p>
-                <p class="home-brand-description mb-0">
-                    Sia Shop is an online destination for clothing and
-                    accessories for men and women. Our collections focus
-                    on everyday style, comfort and versatility.
-                </p>
+                <h2 class="mb-3">About Sia Shop</h2>
+                <p class="home-brand-tagline mb-3">Quality, comfort and versatility.</p>
+                <p class="home-brand-description mb-0">Sia Shop is an online destination for clothing and accessories for men and women. Our collections focus on everyday style, comfort and versatility.</p>
             </div>
         </div>
     </div>

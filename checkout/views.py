@@ -28,7 +28,6 @@ def checkout(request):
     total = Decimal('0.00')
 
     for item_id, item_data in bag.items():
-        # Check that the product still exists.
         try:
             product = Product.objects.get(pk=item_id)
 
@@ -47,7 +46,6 @@ def checkout(request):
             quantity = item_data
             subtotal = price * quantity
             total += subtotal
-
             order_items.append({
                 'product': product,
                 'product_name': product.name,
@@ -60,7 +58,6 @@ def checkout(request):
             for size, quantity in item_data['items_by_size'].items():
                 subtotal = price * quantity
                 total += subtotal
-
                 order_items.append({
                     'product': product,
                     'product_name': product.name,
@@ -72,7 +69,6 @@ def checkout(request):
 
     stripe_total = int(total * 100)
 
-    # Prevent checkout with an invalid order total.
     if stripe_total < 30:
         return JsonResponse({
             'success': False,
@@ -81,7 +77,6 @@ def checkout(request):
 
     existing_intent_id = request.session.get('payment_intent_id')
     
-    # Verify ownership of any order linked to this payment session.
     if existing_intent_id:
         linked_order = Order.objects.filter(
             stripe_pid=existing_intent_id
@@ -100,7 +95,6 @@ def checkout(request):
                     'error': 'Unable to access this payment session.',
                 }, status=403)
 
-    # Verify the submitted PaymentIntent ID.
     if request.method == 'POST':
         submitted_intent_id = request.POST.get('payment_intent_id')
 
@@ -116,7 +110,6 @@ def checkout(request):
         try:
             existing_intent = stripe.PaymentIntent.retrieve(existing_intent_id)
 
-            # Prevent duplicate payments.
             if existing_intent.status in (
                 'succeeded',
                 'processing',
@@ -136,14 +129,12 @@ def checkout(request):
                 and existing_intent.currency == 'gbp'
             ):
                 if existing_intent.amount != stripe_total:
-                    # Prevent amount changes during form submission.
                     if request.method == 'POST':
                         return JsonResponse({
                             'success': False,
                             'error': 'Order total changed. Please refresh the checkout page.',
                         }, status=400)
 
-                    # Prevent amount changes after order creation.
                     if Order.objects.filter(
                         stripe_pid=existing_intent_id
                     ).exists():
@@ -172,7 +163,6 @@ def checkout(request):
             }, status=503)
 
     if intent is None:
-        # Prevent PaymentIntent replacement during form submission.
         if request.method == 'POST':
             return JsonResponse({
                 'success': False,
@@ -197,12 +187,10 @@ def checkout(request):
     if request.method == 'POST':
         form = OrderForm(request.POST)
         if form.is_valid():
-            # Retrieve any existing order for this PaymentIntent.
             existing_order = Order.objects.filter(
                 stripe_pid=intent.id
             ).first()
 
-            # Verify existing order ownership.
             if existing_order is not None:
                 current_user_id = (
                     request.user.id
@@ -216,21 +204,18 @@ def checkout(request):
                         'error': 'Unable to access this order.',
                     }, status=403)
 
-                # Prevent payment retries for paid orders.
                 if existing_order.payment_status == 'paid':
                     return JsonResponse({
                         'success': False,
                         'error': 'This order has already been paid.',
                     }, status=409)
 
-                # Verify that the existing order total is unchanged.
                 if existing_order.order_total != total:
                     return JsonResponse({
                         'success': False,
                         'error': 'Your shopping bag total has changed.',
                     }, status=409)
 
-                # Retrieve the existing order line items.
                 existing_items = list(
                     existing_order.lineitems.values_list(
                         'product_id',
@@ -241,7 +226,6 @@ def checkout(request):
                     )
                 )
 
-                # Prepare the current shopping bag items.
                 current_items = [
                     (
                         item['product'].id,
@@ -253,14 +237,12 @@ def checkout(request):
                     for item in order_items
                 ]
 
-                # Verify that the shopping bag contents are unchanged.
                 if sorted(existing_items, key=str) != sorted(current_items, key=str):
                     return JsonResponse({
                         'success': False,
                         'error': 'Your shopping bag contents have changed.',
                     }, status=409)
 
-                # Verify that the delivery information is unchanged.
                 for field in form.Meta.fields:
                     if getattr(existing_order, field) != form.cleaned_data[field]:
                         return JsonResponse({
@@ -268,20 +250,15 @@ def checkout(request):
                             'error': 'Your delivery information has changed.',
                         }, status=409)
 
-            # Prepare the order without saving it yet.
             order = form.save(commit=False)
 
-            # Associate the order with the logged-in customer.
             if request.user.is_authenticated:
                 order.user = request.user
 
-            # Assign the server-calculated order total.
             order.order_total = total
 
-            # Associate the order with the Stripe PaymentIntent.
             order.stripe_pid = intent.id
 
-            # Safely reuse an existing order.
             if existing_order is not None:
                 updated = Order.objects.filter(
                     pk=existing_order.pk,
@@ -308,11 +285,9 @@ def checkout(request):
 
             else:
                 try:
-                    # Save the order and line items together.
                     with transaction.atomic():
                         order.save()
 
-                        # Loop through the order items.
                         for item in order_items:
                             OrderLineItem.objects.create(
                                 order=order,
@@ -329,7 +304,6 @@ def checkout(request):
                         'error': 'Unable to create the order due to a database conflict.',
                     }, status=409)
 
-                # Return successful order creation response.
                 return JsonResponse({
                     'success': True,
                     'order_number': order.order_number,
@@ -342,13 +316,11 @@ def checkout(request):
                     ),
                 })
 
-        # Return checkout validation errors.
         return JsonResponse({
             'success': False,
             'errors': form.errors.get_json_data(),
         }, status=400)
     else:
-        # Prepopulate delivery information for registered customers.
         if request.user.is_authenticated:
             user_profile, created = UserProfile.objects.get_or_create(
                 user=request.user
@@ -390,7 +362,6 @@ def checkout_success(request, order_number):
         order_number=order_number,
     )
 
-    # Verify that the customer can access this order.
     if order.user_id is not None:
         if (
             not request.user.is_authenticated
@@ -405,7 +376,6 @@ def checkout_success(request, order_number):
         ):
             return redirect('view_bag')
 
-    # Clear the shopping bag only after confirmed payment.
     if order.payment_status == 'paid':
         if request.session.get('payment_intent_id') == order.stripe_pid:
             request.session['completed_payment_intent_id'] = order.stripe_pid

@@ -3,7 +3,7 @@ from .models import Order, OrderLineItem
 
 
 class OrderLineItemAdminInline(admin.TabularInline):
-    """Display purchased products within an order."""
+    """Display purchased products."""
 
     model = OrderLineItem
     extra = 0
@@ -21,7 +21,6 @@ class OrderAdmin(admin.ModelAdmin):
     """Manage customer orders in Django Admin."""
 
     inlines = (OrderLineItemAdminInline,)
-
     readonly_fields = (
         'order_number',
         'date',
@@ -30,9 +29,7 @@ class OrderAdmin(admin.ModelAdmin):
         'stripe_pid',
         'confirmation_email_sent',
     )
-
     list_filter = ('payment_status',)
-
     list_display = (
         'order_number',
         'full_name',
@@ -42,5 +39,4 @@ class OrderAdmin(admin.ModelAdmin):
         'payment_status',
         'stripe_pid',
     )
-
     ordering = ('-date',)

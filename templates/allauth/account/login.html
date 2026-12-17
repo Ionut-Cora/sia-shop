@@ -1,34 +1,23 @@
 {% extends "account/base.html" %}
-
 {% load i18n %}
 {% load account socialaccount %}
 {% load crispy_forms_tags %}
-
 {% block head_title %}Login{% endblock %}
-
 {% block account_content %}
 
-    <!-- Login heading -->
     <div class="text-center mb-4">
         <i class="fa-regular fa-user auth-icon mb-3" aria-hidden="true"></i>
-        <h1 class="auth-title h2 mb-3">
-            Login
-        </h1>
-        <p class="auth-description mb-0">
-            Sign in to access your account and order history.
-        </p>
+        <h1 class="auth-title h2 mb-3">Login</h1>
+        <p class="auth-description mb-0">Sign in to access your account and order history.</p>
     </div>
 
-    <!-- Social authentication -->
     {% get_providers as socialaccount_providers %}
 
     {% if socialaccount_providers %}
 
         <div class="socialaccount_ballot mb-4">
             <ul class="socialaccount_providers list-unstyled">
-
                 {% include "socialaccount/snippets/provider_list.html" with process="login" %}
-
             </ul>
             <div class="text-center auth-description">
                 or
@@ -39,27 +28,17 @@
 
     {% endif %}
 
-    <!-- Login form -->
     <form method="POST" action="{% url 'account_login' %}" class="login">
-
         {% csrf_token %}
-
         {{ form|crispy }}
-
         {% if redirect_field_value %}
-
             <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
-
         {% endif %}
 
-        <!-- Password reset -->
         <div class="text-end mb-4">
-            <a href="{% url 'account_reset_password' %}" class="auth-link small">
-                Forgot password?
-            </a>
+            <a href="{% url 'account_reset_password' %}" class="auth-link small">Forgot password?</a>
         </div>
 
-        <!-- Login button -->
         <div class="d-grid">
             <button type="submit" class="btn btn-primary py-3">
                 <i class="fa-solid fa-right-to-bracket me-2" aria-hidden="true"></i>
@@ -70,19 +49,13 @@
 
     <hr class="auth-divider my-4">
 
-    <!-- Registration -->
     <div class="text-center">
-        <p class="auth-description mb-3">
-            Don't have an account?
-        </p>
+        <p class="auth-description mb-3">Don't have an account?</p>
         <div class="d-grid">
-            <a href="{{ signup_url }}" class="btn btn-outline py-3">
-                Create an Account
-            </a>
+            <a href="{{ signup_url }}" class="btn btn-outline py-3">Create an Account</a>
         </div>
     </div>
 
-    <!-- Return to homepage -->
     <div class="text-center mt-4">
         <a href="{% url 'home' %}" class="auth-link small">
             <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i>

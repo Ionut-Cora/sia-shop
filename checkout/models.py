@@ -1,5 +1,4 @@
 import uuid
-
 from django.db import models
 from django.contrib.auth.models import User
 
@@ -50,7 +49,7 @@ class Order(models.Model):
         return self.order_number
 
 class OrderLineItem(models.Model):
-    """Store individual products purchased in an order."""
+    """Store individual products."""
 
     order = models.ForeignKey(
         Order,

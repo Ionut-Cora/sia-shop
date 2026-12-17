@@ -3,7 +3,7 @@ from .models import Order
 
 
 class OrderForm(forms.ModelForm):
-    """Form for collecting customer delivery information."""
+    """Collecting customer delivery information."""
 
     class Meta:
         model = Order
@@ -20,7 +20,7 @@ class OrderForm(forms.ModelForm):
         )
 
     def clean_full_name(self):
-        """Ensure the customer enters a valid full name."""
+        """Validation of the full name."""
 
         full_name = self.cleaned_data.get('full_name', '').strip()
 

@@ -15,16 +15,12 @@ class ProductAdmin(admin.ModelAdmin):
         'category',
         'is_new_arrival',
     )
-
     list_filter = (
         'category',
         'is_new_arrival',
     )
-
     list_editable = ('is_new_arrival',)
-
     search_fields = ('name', 'sku')
-
     ordering = ('name',)
 
 

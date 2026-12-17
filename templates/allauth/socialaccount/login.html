@@ -1,7 +1,5 @@
 {% extends "socialaccount/base.html" %}
-
 {% load i18n %}
-
 {% block head_title %}
     {% if process == "connect" %}
         Connect External Account
@@ -9,10 +7,8 @@
         Sign In with {{ provider.name }}
     {% endif %}
 {% endblock %}
-
 {% block socialaccount_content %}
 
-    <!-- Social authentication heading -->
     <div class="text-center mb-4">
 
         {% if process == "connect" %}
@@ -41,7 +37,6 @@
 
     </div>
 
-    <!-- Authentication information -->
     <div class="alert alert-info mb-4">
         <h2 class="h6 fw-bold mb-2">
             <i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>
@@ -53,7 +48,6 @@
         </p>
     </div>
 
-    <!-- Social authentication form -->
     <form method="POST">
 
         {% csrf_token %}
@@ -83,7 +77,6 @@
 
     <hr class="auth-divider my-4">
 
-    <!-- Return navigation -->
     <div class="text-center">
 
         {% if process == "connect" %}

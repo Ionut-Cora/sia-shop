@@ -8,7 +8,6 @@ def all_products(request):
 
     products = Product.objects.all()
     categories = Category.objects.all().order_by('friendly_name')
-
     sale_only = request.GET.get('sale')
 
     if sale_only == 'true':
@@ -61,7 +60,6 @@ def product_detail(request, product_id):
     """Display an individual product."""
 
     product = get_object_or_404(Product, pk=product_id)
-
     context = {
         'product': product,
     }

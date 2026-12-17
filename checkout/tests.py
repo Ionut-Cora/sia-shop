@@ -1,24 +1,21 @@
 from decimal import Decimal
 from unittest.mock import patch, MagicMock
-
 from django.test import TestCase, RequestFactory
 from django.contrib.auth.models import User
 from django.urls import reverse
-
 from products.models import Product
 from .models import Order, OrderLineItem
 from .webhook_handler import StripeWH_Handler
 
 
 class StripeWebhookHandlerTests(TestCase):
-    """Test essential Stripe webhook functionality."""
+    """Essential Stripe webhook functionality."""
 
     def setUp(self):
         """Prepare the webhook handler and test order."""
 
         request = RequestFactory().post('/checkout/wh/')
         self.handler = StripeWH_Handler(request)
-
         self.order = Order.objects.create(
             full_name='Test Customer',
             email='customer@example.com',
@@ -31,7 +28,6 @@ class StripeWebhookHandlerTests(TestCase):
             stripe_pid='pi_test_webhook_001',
             payment_status='pending',
         )
-
         self.event = {
             'type': 'payment_intent.succeeded',
             'data': {
@@ -50,9 +46,7 @@ class StripeWebhookHandlerTests(TestCase):
         response = self.handler.handle_payment_intent_succeeded(
             self.event
         )
-
         self.order.refresh_from_db()
-
         self.assertEqual(response.status_code, 200)
         self.assertEqual(self.order.payment_status, 'paid')
 
@@ -63,13 +57,10 @@ class StripeWebhookHandlerTests(TestCase):
         self.event['data']['object']['status'] = (
             'requires_payment_method'
         )
-
         response = self.handler.handle_payment_intent_payment_failed(
             self.event
         )
-
         self.order.refresh_from_db()
-
         self.assertEqual(response.status_code, 200)
         self.assertEqual(self.order.payment_status, 'failed')
 
@@ -79,13 +70,10 @@ class StripeWebhookHandlerTests(TestCase):
         first_response = (
             self.handler.handle_payment_intent_succeeded(self.event)
         )
-
         second_response = (
             self.handler.handle_payment_intent_succeeded(self.event)
         )
-
         self.order.refresh_from_db()
-
         self.assertEqual(first_response.status_code, 200)
         self.assertEqual(second_response.status_code, 200)
         self.assertEqual(self.order.payment_status, 'paid')
@@ -95,19 +83,16 @@ class StripeWebhookHandlerTests(TestCase):
         """An incorrect payment amount should be rejected."""
 
         self.event['data']['object']['amount_received'] = 2000
-
         response = self.handler.handle_payment_intent_succeeded(
             self.event
         )
-
         self.order.refresh_from_db()
-
         self.assertEqual(response.status_code, 400)
         self.assertEqual(self.order.payment_status, 'pending')
 
 
 class CheckoutPaymentRetryTests(TestCase):
-    """Test essential checkout payment retry functionality."""
+    """Essential checkout payment retry functionality."""
 
     def setUp(self):
         """Prepare a customer, product, order and shopping bag."""
@@ -116,7 +101,6 @@ class CheckoutPaymentRetryTests(TestCase):
             username='testcustomer',
             email='customer@example.com',
         )
-
         self.product = Product.objects.create(
             name='Test Product',
             description='Product for automated testing.',
@@ -125,7 +109,6 @@ class CheckoutPaymentRetryTests(TestCase):
             has_sizes=True,
             available_sizes='S,M,L',
         )
-
         self.delivery_data = {
             'full_name': 'Test Customer',
             'email': 'customer@example.com',
@@ -137,7 +120,6 @@ class CheckoutPaymentRetryTests(TestCase):
             'postcode': 'SW1A 1AA',
             'country': 'United Kingdom',
         }
-
         self.order = Order.objects.create(
             user=self.user,
             order_total=Decimal('40.00'),
@@ -145,7 +127,6 @@ class CheckoutPaymentRetryTests(TestCase):
             payment_status='pending',
             **self.delivery_data,
         )
-
         OrderLineItem.objects.create(
             order=self.order,
             product=self.product,
@@ -154,9 +135,7 @@ class CheckoutPaymentRetryTests(TestCase):
             quantity=2,
             lineitem_total=Decimal('40.00'),
         )
-
         self.client.force_login(self.user)
-
         session = self.client.session
         session['bag'] = {
             str(self.product.id): {
@@ -165,10 +144,8 @@ class CheckoutPaymentRetryTests(TestCase):
         }
         session['payment_intent_id'] = self.order.stripe_pid
         session.save()
-
         self.form_data = self.delivery_data.copy()
         self.form_data['payment_intent_id'] = self.order.stripe_pid
-
         self.intent = MagicMock()
         self.intent.id = self.order.stripe_pid
         self.intent.amount = 4000
@@ -180,12 +157,10 @@ class CheckoutPaymentRetryTests(TestCase):
         """A valid payment retry should reuse the existing order."""
 
         mock_retrieve.return_value = self.intent
-
         response = self.client.post(
             reverse('checkout'),
             self.form_data,
         )
-
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.json()['success'])
         self.assertEqual(
@@ -200,7 +175,6 @@ class CheckoutPaymentRetryTests(TestCase):
         """Changed shopping bag contents should prevent order reuse."""
 
         mock_retrieve.return_value = self.intent
-
         session = self.client.session
         session['bag'] = {
             str(self.product.id): {
@@ -208,12 +182,10 @@ class CheckoutPaymentRetryTests(TestCase):
             }
         }
         session.save()
-
         response = self.client.post(
             reverse('checkout'),
             self.form_data,
         )
-
         self.assertEqual(response.status_code, 409)
         self.assertFalse(response.json()['success'])
         self.assertEqual(
