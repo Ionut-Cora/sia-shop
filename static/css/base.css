@@ -17,18 +17,14 @@
     --container-width: 1280px;
     --transition: 0.2s ease;
 
-    /* Bootstrap theme integration */
     --bs-body-font-family: var(--body-font);
     --bs-body-font-size: 1rem;
     --bs-body-line-height: 1.6;
     --bs-body-color: var(--soft-black);
     --bs-body-bg: var(--warm-cream);
-
     --bs-heading-color: var(--chocolate-brown);
-
     --bs-link-color: var(--chocolate-brown);
     --bs-link-color-rgb: 112, 69, 45;
-
     --bs-link-hover-color: var(--terracotta-orange);
     --bs-link-hover-color-rgb: 166, 94, 50;
 }
