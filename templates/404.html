@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block extra_title %} - Page Not Found{% endblock %}
+
+{% block content %}
+
+<section class="error-page">
+    <div class="container">
+        <div class="error-card">
+
+            <div class="error-icon" aria-hidden="true">
+                <i class="fa-solid fa-compass"></i>
+            </div>
+
+            <p class="error-eyebrow">PAGE NOT FOUND</p>
+
+            <h1 class="error-code">404</h1>
+
+            <h2>We couldn't find that page</h2>
+
+            <p class="error-description">
+                The requested page could not be found.
+            </p>
+
+            <p class="error-description">
+                Return to our homepage or continue exploring our collections.
+            </p>
+
+            <div class="error-actions">
+                <a href="{% url 'home' %}" class="btn btn-primary">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    Back to Home
+                </a>
+
+                <a href="{% url 'products' %}" class="btn btn-outline-secondary">
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    Browse Products
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

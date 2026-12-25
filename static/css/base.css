@@ -2013,6 +2013,93 @@ th {
 }
 
 
+/* 404 Error Page */
+
+.error-page {
+    padding: 60px 0 80px;
+    background-color: var(--warm-cream);
+}
+
+.error-card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 50px 40px;
+    background-color: var(--pure-white);
+    border-radius: 12px;
+    text-align: center;
+    -webkit-box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    background-color: var(--soft-beige);
+    color: var(--chocolate-brown);
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.error-eyebrow {
+    margin-bottom: 10px;
+    color: var(--chocolate-brown);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.error-card .error-code {
+    margin-bottom: 15px;
+    color: var(--chocolate-brown);
+    font-size: clamp(3.5rem, 6vw, 5rem);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.error-card h2 {
+    margin-bottom: 20px;
+    color: var(--chocolate-brown);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 600;
+}
+
+.error-description {
+    max-width: 500px;
+    margin: 0 auto 15px;
+    color: var(--soft-black);
+    line-height: 1.7;
+}
+
+.error-actions {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.error-actions .btn-outline-secondary {
+    color: var(--chocolate-brown);
+    border-color: var(--chocolate-brown);
+    background-color: transparent;
+}
+
+.error-actions .btn-outline-secondary:hover {
+    color: var(--pure-white);
+    border-color: var(--chocolate-brown);
+    background-color: var(--chocolate-brown);
+}
+
+
 /* Media Queries */
 
 /* Mobile & Tablet Navigation */
@@ -2275,6 +2362,31 @@ th {
 
     .form-card {
         padding: 20px;
+    }
+
+    /* 404 Error Page */
+
+    .error-page {
+        padding: 30px 0 50px;
+    }
+
+    .error-card {
+        padding: 30px 20px;
+    }
+
+    .error-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.25rem;
+    }
+
+    .error-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .error-actions .btn {
+        width: 100%;
     }
 }
 
