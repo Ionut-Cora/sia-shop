@@ -29,3 +29,27 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Why Shop With Us | View homepage benefits section | Four customer benefits and associated icons are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/why-shop-with-us.png) |
 | About Section | View homepage About section | Sia Shop information is displayed correctly | Pass | ![screenshot](documentation/images/testing-screenshots/about-section.png) |
 | Footer | View website footer | Footer content and navigation links are displayed correctly | Pass | ![screenshot](documentation/images/testing-screenshots/footer.png) |
+
+### Product Catalogue and Product Details
+
+| Feature | Test | Expected Result | Result | Screenshot |
+|---|---|---|---|---|
+| Product Catalogue | Open Shop All page | All 30 products are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/product-catalogue.png) |
+| Men's Clothing | Select Men's Clothing | 10 matching products are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/mens-clothing.png) |
+| Women's Clothing | Select Women's Clothing | 10 matching products are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/womens-clothing.png) |
+| Men's Accessories | Select Men's Accessories | 5 matching products are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/mens-accessories.png) |
+| Women's Accessories | Select Women's Accessories | 5 matching products are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/womens-accessories.png) |
+| Product Images | Browse product catalogue | Product images load correctly from Cloudinary | Pass | ![screenshot](documentation/images/testing-screenshots/product-catalogue.png) |
+| Product Details | Select a product | Product image, name, description, price and purchase options are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/product-details.png) |
+| Product Sizes | Open a product requiring a size | Available product sizes are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/product-details.png) |
+| Product Without Sizes | Open a product without size options | Product can be purchased without selecting a size | Pass | ![screenshot](documentation/images/testing-screenshots/product-without-sizes.png) |
+| Product Quantity | Select a valid quantity | Selected quantity is accepted | Pass | ![screenshot](documentation/images/testing-screenshots/product-details.png) |
+| Sale Products | Open Sale page | 10 discounted products are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/sale-products.png) |
+| Sale Price | Open a discounted product | Original price and discounted price are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/sale-price.png) |
+| Product Search | Search for a valid product name | Matching products are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/search-valid-product.png) |
+| Product Search | Search for an unknown term | No-results feedback is displayed | Pass | ![screenshot](documentation/images/testing-screenshots/search-unknown.png) |
+| Category Filter | Select a product category | Only products belonging to the selected category are displayed | Pass | ![screenshot](documentation/images/testing-screenshots/category-filter.png) |
+| Product Sorting | Sort products by price | Products are displayed in the selected price order | Pass | ![screenshot](documentation/images/testing-screenshots/sort-price.png) |
+| Product Sorting | Sort products by name | Products are displayed in the selected alphabetical order | Pass | ![screenshot](documentation/images/testing-screenshots/sort-name.png) |
+| Product Sorting | Sort products within a category | Selected category is retained and products are sorted correctly | Pass | ![screenshot](documentation/images/testing-screenshots/sort-category.png) |
+| Clear Filters | Clear active search and filtering options | Product catalogue returns to its default state | Pass | ![screenshot](documentation/images/testing-screenshots/product-catalogue.png) |
