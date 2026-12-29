@@ -171,3 +171,19 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Guest Confirmation Email | Complete successful guest payment | Guest customer receives confirmation email | Pass |
 | Guest Shopping Bag | Complete confirmed paid guest order | Shopping bag is cleared | Pass |
 | Guest Order | Review guest order in administration | Order is paid and is not associated with a registered user | Pass |
+
+### Order Confirmation Emails
+
+| Feature | Test | Expected Result | Result |
+|---|---|---|---|
+| Email Sender | Review received confirmation email | Correct sender information is displayed | Pass |
+| Email Subject | Review confirmation email subject | Appropriate order confirmation subject is displayed | Pass |
+| Email Branding | Review email content | Sia Shop branding is displayed | Pass |
+| Customer Information | Review customer name | Correct customer name is displayed | Pass |
+| Order Number | Compare email order number with database record | Order numbers match | Pass |
+| Purchased Products | Compare email products with completed order | Purchased products match | Pass |
+| Product Quantities and Sizes | Review purchased quantities and sizes | Quantities and selected sizes match completed order | Pass |
+| Order Total | Compare email total with paid order | Order totals match | Pass |
+| Delivery Information | Review delivery information | Correct customer delivery information is displayed | Pass |
+| Website Links | Review links within email | Links reference the correct Sia Shop website | Pass |
+| Email Formatting | Review complete email | Email is readable and does not contain unintended placeholder content | Pass |
