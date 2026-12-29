@@ -308,3 +308,21 @@ The following functionality was evaluated from the perspective of an unauthentic
 - Receiving an order confirmation email.
 - Accessing the associated guest order confirmation page.
 - Registering for a customer account.
+
+### Registered Customer User Stories
+
+The following functionality was evaluated from the perspective of a registered customer:
+- Registering and verifying an account.
+- Logging in using a username or email address.
+- Logging out.
+- Resetting a forgotten password.
+- Changing an existing password.
+- Managing account email addresses.
+- Accessing a personal profile.
+- Saving and updating default delivery information.
+- Using saved delivery information during checkout.
+- Completing successful payments.
+- Receiving order confirmation emails.
+- Viewing previous paid orders.
+- Viewing individual order details.
+- Accessing only information associated with the authenticated account.
