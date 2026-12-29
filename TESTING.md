@@ -187,3 +187,27 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Delivery Information | Review delivery information | Correct customer delivery information is displayed | Pass |
 | Website Links | Review links within email | Links reference the correct Sia Shop website | Pass |
 | Email Formatting | Review complete email | Email is readable and does not contain unintended placeholder content | Pass |
+
+### Customer Profile and Order History
+
+| Feature | Test | Expected Result | Result |
+|---|---|---|---|
+| Customer Profile | Open profile while authenticated | Personal profile is displayed | Pass |
+| Delivery Information | Submit valid default delivery information | Delivery information is saved | Pass |
+| Delivery Information | Update existing delivery information | Updated information is saved | Pass |
+| Profile Persistence | Refresh profile page | Saved delivery information is retained | Pass |
+| Profile Persistence | Log out and log in again | Saved delivery information is retained | Pass |
+| Checkout Prepopulation | Open checkout while authenticated with saved details | Saved delivery information populates checkout form | Pass |
+| Email Management | Select email management link | Email management page opens | Pass |
+| Password Management | Select password management link | Password management page opens | Pass |
+| Protected Profile | Open profile while logged out | Visitor is redirected to login | Pass |
+| Order History | Open registered customer profile | Previous paid orders are displayed | Pass |
+| Order Details | Select a previous paid order | Correct order details are displayed | Pass |
+| Order Items | Review purchased products within order details | Correct products, quantities and sizes are displayed | Pass |
+| Order Total | Review previous order total | Correct historical order total is displayed | Pass |
+| Delivery Information | Review previous order delivery information | Correct historical delivery information is displayed | Pass |
+| Order Sorting | Review multiple paid orders | Most recent paid orders appear first | Pass |
+| Order Status | Review customer order history | Pending and failed orders are excluded | Pass |
+| Invalid Order | Request a non-existent order number | Application returns a 404 response | Pass |
+| Order Ownership | Attempt to access another customer's order | Unauthorised access is prevented | Pass |
+| Protected Order History | Request order details while logged out | Visitor is redirected to login | Pass |
