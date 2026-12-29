@@ -140,3 +140,21 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Shopping Bag | Complete a confirmed paid order | Shopping bag is cleared when the paid confirmation page is processed | Pass |
 | Confirmation Email | Complete a successful payment | Customer receives an order confirmation email | Pass |
 | Order History | Complete a payment while authenticated | Paid order appears within the customer order history | Pass |
+
+### Failed Payments and Payment Retries
+
+| Feature | Test | Expected Result | Result |
+|---|---|---|---|
+| Declined Payment | Submit a declined Stripe test card | Payment is unsuccessful | Pass |
+| Payment Error | Submit unsuccessful payment | Appropriate payment error feedback is displayed | Pass |
+| Failed Payment | Attempt an unsuccessful payment | Customer remains within the checkout process | Pass |
+| Failed Payment | Review shopping bag following declined payment | Shopping bag contents are retained | Pass |
+| Failed Payment Email | Complete an unsuccessful payment attempt | Successful order confirmation email is not sent | Pass |
+| Failed Order History | Review registered customer order history | Failed orders are excluded from paid order history | Pass |
+| Payment Button | Complete an unsuccessful payment attempt | Payment submission becomes available again | Pass |
+| Failed Payment Webhook | Process failed payment event | Webhook returns a successful HTTP response | Pass |
+| Payment Retry | Retry an eligible failed payment using a successful test card | Existing eligible order is reused | Pass |
+| Pending Payment | Reach confirmation page before webhook completion | Pending payment information is displayed | Pass |
+| Payment Status | Refresh confirmation page after successful webhook processing | Order confirmation displays successful payment | Pass |
+| Duplicate Orders | Review database after successful payment retry | Additional duplicate order is not created | Pass |
+| Retry Confirmation Email | Complete a successful payment retry | Order confirmation email is received | Pass |
