@@ -452,3 +452,18 @@ Testing through browser device emulation does not replace testing on physical de
 | Desktop | Checkout | Checkout form and order summary display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/checkout-page.png) |
 | Mobile Phone | Stripe Payment Element | Payment fields remain visible and usable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-stripe-payment.png) |
 | Desktop | Order Confirmation | Order confirmation content displays correctly | Pass | ![screenshot](documentation/images/testing-screenshots/checkout-success.png) |
+
+### Authentication and Customer Profile
+
+| Device / Size | Area Tested | Expected Result | Result | Screenshot |
+|---|---|---|---|---|
+| Mobile Phone | Registration | Registration form fits within available screen width | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-registration.png) |
+| Tablet | Registration | Registration form remains correctly positioned | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-registration.png) |
+| Desktop | Registration | Registration form remains readable and correctly aligned | Pass | ![screenshot](documentation/images/testing-screenshots/registration-page.png) |
+| Mobile Phone | Login | Login fields and buttons remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-login.png) |
+| Mobile Phone | Password Reset | Password reset form remains readable and usable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-password-reset.png) |
+| Mobile Phone | Password Change | Password change form adapts correctly | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-password-change.png) |
+| Mobile Phone | Customer Profile | Delivery information form and account links remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-profile.png) |
+| Tablet | Customer Profile | Profile content adapts correctly to tablet dimensions | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-profile.png) |
+| Desktop | Customer Profile | Profile information and order history display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/customer-profile.png) |
+| Mobile Phone | Order History | Previous orders remain readable and accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-order-history.png) |
