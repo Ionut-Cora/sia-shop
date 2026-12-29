@@ -123,3 +123,20 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Empty Shopping Bag | Remove all products | Empty shopping bag message is displayed | Pass |
 | Empty Checkout | Attempt to access checkout with an empty shopping bag | Customer is redirected to the shopping bag page | Pass |
 | Continue Shopping | Click Continue Shopping | Customer returns to the product catalogue | Pass |
+
+### Checkout and Payment Processing
+
+| Feature | Test | Expected Result | Result |
+|---|---|---|---|
+| Checkout | Proceed to checkout with products in the shopping bag | Checkout form and order summary are displayed | Pass |
+| Checkout Validation | Submit checkout with missing required fields | Checkout submission is prevented | Pass |
+| Order Summary | Review checkout order summary | Products, quantities, sizes and totals match the shopping bag | Pass |
+| Stripe Payment Element | Open checkout page | Stripe payment interface loads correctly | Pass |
+| Successful Payment | Submit a successful Stripe test payment | Payment is processed successfully | Pass |
+| Payment Intent | Review successful payment in Stripe Dashboard | Payment Intent displays the correct amount, currency and successful status | Pass |
+| Successful Webhook | Process successful payment event | Webhook returns a successful HTTP response | Pass |
+| Paid Order | Review order in Django administration | Order payment status is marked as paid | Pass |
+| Order Confirmation | Complete a successful payment | Order confirmation page displays order information | Pass |
+| Shopping Bag | Complete a confirmed paid order | Shopping bag is cleared when the paid confirmation page is processed | Pass |
+| Confirmation Email | Complete a successful payment | Customer receives an order confirmation email | Pass |
+| Order History | Complete a payment while authenticated | Paid order appears within the customer order history | Pass |
