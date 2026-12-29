@@ -53,3 +53,23 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Product Sorting | Sort products by name | Products are displayed in the selected alphabetical order | Pass | ![screenshot](documentation/images/testing-screenshots/sort-name.png) |
 | Product Sorting | Sort products within a category | Selected category is retained and products are sorted correctly | Pass | ![screenshot](documentation/images/testing-screenshots/sort-category.png) |
 | Clear Filters | Clear active search and filtering options | Product catalogue returns to its default state | Pass | ![screenshot](documentation/images/testing-screenshots/product-catalogue.png) |
+
+### Customer Registration and Authentication
+
+| Feature | Test | Expected Result | Result |
+|---|---|---|---|
+| Register | Open registration page | Registration form is displayed | Pass |
+| Register | Submit valid registration information | Customer account is created | Pass |
+| Register | Submit empty required fields | Validation feedback is displayed | Pass |
+| Register | Enter mismatched passwords | Registration is prevented and validation feedback is displayed | Pass |
+| Register | Enter mismatched email addresses | Registration is prevented and validation feedback is displayed | Pass |
+| Register | Enter an existing username | Duplicate username registration is prevented | Pending |
+| Register | Enter an existing email address | A duplicate customer account is not created | Pass |
+| Email Verification | Complete valid registration | Verification email is generated | Pass |
+| Email Verification | Follow valid verification link | Customer email address is verified | Pass |
+| Login | Enter valid username and password | Customer is authenticated successfully | Pass |
+| Login | Enter valid email address and password | Customer is authenticated successfully | Pass |
+| Login | Enter an incorrect password | Authentication is prevented and feedback is displayed | Pass |
+| Login | Enter an unknown username | Authentication is prevented | Pass |
+| Logout | Confirm logout | Customer session is logged out | Pass |
+| Protected Profile | Open profile page while logged out | Visitor is redirected to the login page | Pass |
