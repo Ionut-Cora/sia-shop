@@ -421,3 +421,19 @@ Testing through browser device emulation does not replace testing on physical de
 | Desktop | Why Shop With Us | Four customer benefits are displayed correctly | Pass | ![screenshot](documentation/images/testing-screenshots/why-shop-with-us.png) |
 | Mobile Phone | About Section | Website information remains readable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-about-section.png) |
 | Desktop | About Section | Website information remains correctly aligned | Pass | ![screenshot](documentation/images/testing-screenshots/about-section.png) |
+
+### Product Catalogue and Product Details
+
+| Device / Size | Area Tested | Expected Result | Result | Screenshot |
+|---|---|---|---|---|
+| Mobile Phone | Product Catalogue | Product cards adapt to smaller screen dimensions | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-product-catalogue.png) |
+| Tablet | Product Catalogue | Product grid adapts correctly to tablet dimensions | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-product-catalogue.png) |
+| Laptop | Product Catalogue | Product grid displays correctly | Pass | ![screenshot](documentation/images/testing-screenshots/product-catalogue.png) |
+| Desktop | Product Catalogue | Product cards display correctly within the available content area | Pass | ![screenshot](documentation/images/testing-screenshots/product-catalogue.png) |
+| Mobile Phone | Product Filters | Search, filtering and sorting controls remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-product-filters.png) |
+| Mobile Phone | Product Images | Images retain suitable proportions without distortion | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-product-catalogue.png) |
+| Mobile Phone | Product Details | Product image and information stack correctly | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-product-details.png) |
+| Tablet | Product Details | Product information adapts correctly to tablet dimensions | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-product-details.png) |
+| Desktop | Product Details | Product image and product information display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/product-details.png) |
+| Mobile Phone | Product Size and Quantity | Size selection and quantity controls remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-product-details.png) |
+| Mobile Phone | Add to Bag | Add to Bag button remains visible and usable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-product-details.png) |
