@@ -235,3 +235,20 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Administration Models | Open registered administration model pages | Authorised administrator can access management pages | Pass |
 | Administrator Logout | Log out of administration interface | Administrator session is logged out | Pass |
 | Protected Administration | Reopen protected administration page after logout | Administrator is required to authenticate again | Pass |
+
+### Responsive Layout
+
+| Feature | Test | Expected Result | Result | Screenshot |
+|---|---|---|---|---|
+| Responsive Layout | Test mobile viewport | Content adapts without horizontal overflow | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-layout.png) |
+| Responsive Layout | Test tablet viewport | Content adapts correctly to tablet screen dimensions | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-layout.png) |
+| Responsive Layout | Test desktop viewport | Full desktop layout displays correctly | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-desktop-home.png) |
+| Responsive Layout | Test large desktop viewport | Homepage content and hero banner display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/large-desktop-layout.png) |
+| Responsive Navigation | Open mobile navigation menu | Menu opens without pushing the main page content down | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-navigation.png) |
+| Responsive Product Catalogue | Browse products on smaller screens | Product grid adapts to available screen width | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-product-catalogue.png) |
+| Responsive Product Details | Open product details on mobile | Product information and purchase controls remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-product-details.png) |
+| Responsive Shopping Bag | Open shopping bag on mobile | Product information and shopping bag controls remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-shopping-bag.png) |
+| Responsive Checkout | Open checkout on mobile | Order summary, delivery form and payment interface remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-checkout.png) |
+| Responsive Authentication | Open authentication pages on mobile | Forms remain readable and usable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-authentication.png) |
+| Responsive Profile | Open customer profile on mobile | Profile information and order history remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-profile.png) |
+| Responsive Footer | Review footer across different screen widths | Footer content adapts without overlapping | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-footer.png) |
