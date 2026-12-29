@@ -91,3 +91,16 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Password Change | Enter incorrect current password | Password change is prevented | Pass |
 | Password Change | Submit correct current password and valid new password | Password is successfully changed | Pass |
 | Password Change | Log in using updated password | Customer is authenticated successfully | Pass |
+
+### Email Address Management
+
+| Feature | Test | Expected Result | Result |
+|---|---|---|---|
+| Email Management | Open email management page | Existing account email addresses are displayed | Pass |
+| Primary Email | View existing primary email | Primary and verification statuses are displayed | Pass |
+| Add Email | Add an additional valid email address | Additional email address is associated with the account | Pass |
+| Email Verification | Request another verification email | Verification email is generated again | Pass |
+| Email Verification | Verify additional email address | Additional email is marked as verified | Pass |
+| Primary Email | Select verified secondary email as primary | Primary email address is updated | Pass |
+| Remove Email | Remove an additional email address | Selected email address is removed | Pass |
+| Remove Email | Attempt to remove the only remaining email address | Removal is prevented | Pass |
