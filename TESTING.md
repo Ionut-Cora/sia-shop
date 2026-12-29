@@ -211,3 +211,27 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Invalid Order | Request a non-existent order number | Application returns a 404 response | Pass |
 | Order Ownership | Attempt to access another customer's order | Unauthorised access is prevented | Pass |
 | Protected Order History | Request order details while logged out | Visitor is redirected to login | Pass |
+
+### Administration and Product Management
+
+| Feature | Test | Expected Result | Result |
+|---|---|---|---|
+| Administrator Login | Log in using valid superuser credentials | Django administration interface opens | Pass |
+| Create Product | Submit valid product information | New product is created | Pass |
+| Product Category | Assign a product to an existing category | Product is associated with the selected category | Pass |
+| Product Price | Assign a valid product price | Product price is saved | Pass |
+| Sale Price | Assign a valid discounted price | Discounted price is saved and displayed | Pass |
+| Product Sizes | Configure available product sizes | Configured sizes are saved | Pass |
+| Product Image | Configure product image | Product image is saved and displayed | Pass |
+| Read Product | Open newly created product on website | Product information is displayed correctly | Pass |
+| Update Product | Edit existing product information | Updated product information is saved | Pass |
+| Update Price | Change existing product price | Updated price is displayed on website | Pass |
+| Delete Product | Confirm deletion of temporary test product | Product is removed from the database and catalogue | Pass |
+| Catalogue Integrity | Review catalogue after deleting temporary test product | Original 30 products and four categories remain | Pass |
+| New Arrivals | Mark selected products as new arrivals | Selected products appear in homepage New Arrivals section | Pass |
+| Category Management | Create, edit and delete a temporary category | Category CRUD operations complete successfully | Pass |
+| Anonymous Admin Access | Open administration interface while logged out | Administration login page is displayed | Pass |
+| Customer Admin Access | Attempt administration access using an ordinary customer account | Administrative access is prevented | Pass |
+| Administration Models | Open registered administration model pages | Authorised administrator can access management pages | Pass |
+| Administrator Logout | Log out of administration interface | Administrator session is logged out | Pass |
+| Protected Administration | Reopen protected administration page after logout | Administrator is required to authenticate again | Pass |
