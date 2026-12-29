@@ -104,3 +104,22 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Primary Email | Select verified secondary email as primary | Primary email address is updated | Pass |
 | Remove Email | Remove an additional email address | Selected email address is removed | Pass |
 | Remove Email | Attempt to remove the only remaining email address | Removal is prevented | Pass |
+
+### Shopping Bag
+
+| Feature | Test | Expected Result | Result |
+|---|---|---|---|
+| Add Product | Add a product with a selected size | Product and selected size are added to the shopping bag | Pass |
+| Size Validation | Attempt to add a sized product without selecting a size | Product is not added and validation feedback is displayed | Pass |
+| Add Product | Add a product without size options | Product is added successfully | Pass |
+| Product Quantity | Add the same product with the same size again | Existing shopping bag quantity increases | Pass |
+| Product Sizes | Add the same product with a different size | Separate size entries are maintained | Pass |
+| Update Quantity | Change an existing product quantity | Shopping bag quantity and total are updated | Pass |
+| Quantity Validation | Submit a quantity of zero | Invalid quantity is rejected | Pass |
+| Quantity Validation | Submit a negative quantity | Invalid quantity is rejected | Pass |
+| Sale Price | Add a discounted product | Discounted price is used in the shopping bag total | Pass |
+| Remove Product | Remove a product from the shopping bag | Product is removed and total is recalculated | Pass |
+| Session Persistence | Refresh the shopping bag page | Existing shopping bag contents are retained | Pass |
+| Empty Shopping Bag | Remove all products | Empty shopping bag message is displayed | Pass |
+| Empty Checkout | Attempt to access checkout with an empty shopping bag | Customer is redirected to the shopping bag page | Pass |
+| Continue Shopping | Click Continue Shopping | Customer returns to the product catalogue | Pass |
