@@ -345,3 +345,41 @@ The following functionality was evaluated from the perspective of an authorised 
 - Reviewing payment statuses.
 - Reviewing guest and registered customer orders.
 - Preventing ordinary customers from accessing administrative functionality.
+
+---
+
+## Responsive Testing
+I have tested Sia Shop to highlight any responsiveness problems and also to make sure the shopping experience appears to remain constant regardless of the size of the screen.
+To test the responsiveness I used the viewport size alteration when testing both locally and on the live website as well as using Google Chrome DevTools.
+Sia Shop implements responsive by using flexible layouts, responsive images, custom CSS, media queries and Bootstrap 5 to adapt the page to various sizes.
+
+### Screen Sizes Tested
+
+The following viewport widths were used during responsive testing:
+
+| Device / Size | Viewport Width |
+|---|---:|
+| Mobile Small | 320px |
+| Mobile Medium | 375px |
+| Mobile Large | 425px |
+| Tablet | 768px |
+| Laptop | 1024px |
+| Desktop | 1440px |
+| Large Desktop | 1920px |
+
+These viewport sizes represent common mobile, tablet, laptop and desktop screen dimensions.
+
+Testing through browser device emulation does not replace testing on physical devices.
+
+### Responsive Design Testing
+
+| Device / Size | Area Tested | Expected Result | Result | Screenshot |
+|---|---|---|---|---|
+| Mobile Small - 320px | Homepage | Content remains readable without horizontal scrolling | Retest Required | ![screenshot](documentation/images/testing-screenshots/mobile-small-home.png) |
+| Mobile Medium - 375px | Homepage | Homepage sections adapt correctly to available screen width | Retest Required | ![screenshot](documentation/images/testing-screenshots/mobile-medium-home.png) |
+| Mobile Large - 425px | Homepage | Images, headings and buttons display correctly | Retest Required | ![screenshot](documentation/images/testing-screenshots/mobile-large-home.png) |
+| Tablet - 768px | Homepage | Homepage layout adapts correctly to tablet dimensions | Retest Required | ![screenshot](documentation/images/testing-screenshots/tablet-portrait-home.png) |
+| Tablet Landscape | Homepage | Content remains readable and correctly positioned | Retest Required | ![screenshot](documentation/images/testing-screenshots/tablet-landscape-home.png) |
+| Laptop - 1024px | Homepage | Desktop navigation and homepage content display correctly | Retest Required | ![screenshot](documentation/images/testing-screenshots/laptop-home.png) |
+| Desktop - 1440px | Homepage | Full desktop layout displays correctly | Retest Required | ![screenshot](documentation/images/testing-screenshots/chrome-desktop-home.png) |
+| Large Desktop - 1920px | Homepage | Hero banner and homepage content remain correctly positioned | Pass | ![screenshot](documentation/images/testing-screenshots/large-desktop-layout.png) |
