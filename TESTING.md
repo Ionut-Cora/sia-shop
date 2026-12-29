@@ -326,3 +326,22 @@ The following functionality was evaluated from the perspective of a registered c
 - Viewing previous paid orders.
 - Viewing individual order details.
 - Accessing only information associated with the authenticated account.
+
+### Store Owner and Administrator User Stories
+
+The following functionality was evaluated from the perspective of an authorised administrator:
+- Accessing the Django administration interface.
+- Viewing existing product records.
+- Creating new products.
+- Assigning products to categories.
+- Configuring product prices.
+- Configuring discounted prices.
+- Configuring available product sizes.
+- Managing product images.
+- Editing existing products.
+- Deleting products.
+- Managing new arrival statuses.
+- Reviewing customer orders.
+- Reviewing payment statuses.
+- Reviewing guest and registered customer orders.
+- Preventing ordinary customers from accessing administrative functionality.
