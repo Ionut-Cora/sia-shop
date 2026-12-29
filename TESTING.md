@@ -383,3 +383,18 @@ Testing through browser device emulation does not replace testing on physical de
 | Laptop - 1024px | Homepage | Desktop navigation and homepage content display correctly | Retest Required | ![screenshot](documentation/images/testing-screenshots/laptop-home.png) |
 | Desktop - 1440px | Homepage | Full desktop layout displays correctly | Retest Required | ![screenshot](documentation/images/testing-screenshots/chrome-desktop-home.png) |
 | Large Desktop - 1920px | Homepage | Hero banner and homepage content remain correctly positioned | Pass | ![screenshot](documentation/images/testing-screenshots/large-desktop-layout.png) |
+
+### Header and Navigation
+
+| Device / Size | Area Tested | Expected Result | Result | Screenshot |
+|---|---|---|---|---|
+| Mobile Phone | Header | Website branding, account icon and shopping bag icon remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-header.png) |
+| Mobile Phone | Navigation | Collapsed navigation button is displayed | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-navigation.png) |
+| Mobile Phone | Navigation | Navigation menu opens correctly | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-navigation.png) |
+| Mobile Phone | Navigation | Navigation menu closes correctly | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-navigation-closed.png) |
+| Mobile Phone | Navigation Overlay | Expanded navigation does not push the homepage content down | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-navigation.png) |
+| Mobile Phone | Search Bar | Search input and submission button remain accessible | Retest Required | ![screenshot](documentation/images/testing-screenshots/mobile-navigation-closed.png) |
+| Tablet Portrait | Navigation | Collapsed navigation remains accessible | Retest Required | ![screenshot](documentation/images/testing-screenshots/tablet-navigation.png) |
+| Tablet Landscape | Navigation | Navigation adapts according to the available viewport width | Retest Required | ![screenshot](documentation/images/testing-screenshots/tablet-landscape-navigation.png) |
+| Laptop | Navigation | Desktop navigation links are displayed correctly | Retest Required | ![screenshot](documentation/images/testing-screenshots/navigation.png) |
+| Desktop | Navigation | Navigation links, dropdowns and search functionality remain accessible | Retest Required | ![screenshot](documentation/images/testing-screenshots/navigation.png) |
