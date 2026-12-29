@@ -63,7 +63,7 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Register | Submit empty required fields | Validation feedback is displayed | Pass |
 | Register | Enter mismatched passwords | Registration is prevented and validation feedback is displayed | Pass |
 | Register | Enter mismatched email addresses | Registration is prevented and validation feedback is displayed | Pass |
-| Register | Enter an existing username | Duplicate username registration is prevented | Pending |
+| Register | Enter an existing username | Duplicate username registration is prevented | Pass |
 | Register | Enter an existing email address | A duplicate customer account is not created | Pass |
 | Email Verification | Complete valid registration | Verification email is generated | Pass |
 | Email Verification | Follow valid verification link | Customer email address is verified | Pass |
@@ -73,3 +73,21 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Login | Enter an unknown username | Authentication is prevented | Pass |
 | Logout | Confirm logout | Customer session is logged out | Pass |
 | Protected Profile | Open profile page while logged out | Visitor is redirected to the login page | Pass |
+
+### Password Management
+
+| Feature | Test | Expected Result | Result |
+|---|---|---|---|
+| Password Reset | Open password reset page | Password reset request form is displayed | Pass |
+| Password Reset | Submit registered email address | Password reset request is processed | Pass |
+| Password Reset | Check registered email inbox | Password reset email is received | Pass |
+| Password Reset | Follow valid reset link | New password form is displayed | Pass |
+| Password Reset | Enter mismatched new passwords | Password reset is prevented | Pass |
+| Password Reset | Submit matching valid passwords | Password is successfully updated | Pass |
+| Password Reset | Attempt login using old password | Authentication is prevented | Pass |
+| Password Reset | Attempt login using new password | Customer is authenticated successfully | Pass |
+| Password Reset | Reuse a completed reset link | Previously used reset link is rejected | Pass |
+| Password Change | Open password change page | Password change form is displayed | Pass |
+| Password Change | Enter incorrect current password | Password change is prevented | Pass |
+| Password Change | Submit correct current password and valid new password | Password is successfully changed | Pass |
+| Password Change | Log in using updated password | Customer is authenticated successfully | Pass |
