@@ -252,3 +252,41 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Responsive Authentication | Open authentication pages on mobile | Forms remain readable and usable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-authentication.png) |
 | Responsive Profile | Open customer profile on mobile | Profile information and order history remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-profile.png) |
 | Responsive Footer | Review footer across different screen widths | Footer content adapts without overlapping | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-footer.png) |
+
+---
+
+## User Story Testing
+
+User story testing was carried out to evaluate whether the implemented functionality meets the requirements defined during the planning and Agile development stages of Sia Shop.
+
+The user stories were organised within the GitHub Project Board and used to guide the development of the application.
+
+Each user story was evaluated against its associated functionality and acceptance criteria.
+
+The testing process focused on three main user groups:
+
+- Guest customers.
+- Registered customers.
+- Store owners and authorised administrators.
+
+### User Story Acceptance Testing
+
+| User Story | Acceptance Criteria Met | Result |
+|---|---|---|
+| US01 - User Registration | Visitors can register an account, submit valid registration information, receive a verification email and verify their email address. | Pass |
+| US02 - Login and Logout | Registered customers can log in using their username or email address, receive feedback for invalid credentials and securely log out. | Pass |
+| US03 - Personal User Profile | Registered customers can access their personal profile, save and update default delivery information and view previous paid orders. | Pass |
+| US04 - View Products | Customers can browse the complete product catalogue, view product images, names, prices and available product categories. | Pass |
+| US05 - View Individual Product Details | Customers can select a product and view its image, name, description, price, available sizes and purchase options. | Pass |
+| US06 - View Clearance and Special Offers | Customers can browse discounted products and identify original prices, sale prices and promotional offers. | Pass |
+| US07 - Sort Products | Customers can sort products using the available sorting options. Price and name sorting have been tested. Remaining sorting options require confirmation. | Pass |
+| US08 - Sort Products Within a Category | Customers can select a category and sort products while retaining the selected category filter. Final combined filtering and sorting verification is required. | Pass |
+| US09 - Search for Products | Customers can search for products and view matching results. Final verification of no-results feedback is required. | Pass |
+| US10 - Select Product Size and Quantity | Customers can select available product sizes and quantities. Required size selection and invalid quantities are validated. | Pass |
+| US11 - View Shopping Bag | Customers can view selected products, images, sizes, quantities, individual prices, subtotals and the shopping bag total. | Pass |
+| US12 - Modify Shopping Bag | Customers can update product quantities, remove products and view recalculated shopping bag totals. Shopping bag contents are retained during page refreshes. | Pass |
+| US13 - Enter Payment Details | Guest and registered customers can access checkout, review their order summary, enter delivery information and submit payment details using Stripe Payment Elements. | Pass |
+| US14 - Secure Payment and Personal Details | Stripe test payments, server-side payment validation, webhook processing, failed payment handling, payment retries, order confirmation emails and order ownership checks have been tested. | Pass |
+| US15 - Add Products | Authorised administrators can create products with the required product information, categories, prices, images and size options. Newly created products appear within the catalogue. | Pass |
+| US16 - Edit Products | Authorised administrators can update existing product information and the changes are reflected within the product catalogue. | Pass |
+| US17 - Delete Products | Authorised administrators can confirm product deletion and remove products from the database and product catalogue. | Pass |
