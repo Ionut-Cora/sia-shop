@@ -467,3 +467,11 @@ Testing through browser device emulation does not replace testing on physical de
 | Tablet | Customer Profile | Profile content adapts correctly to tablet dimensions | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-profile.png) |
 | Desktop | Customer Profile | Profile information and order history display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/customer-profile.png) |
 | Mobile Phone | Order History | Previous orders remain readable and accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-order-history.png) |
+
+### Footer
+
+| Device / Size | Area Tested | Expected Result | Result | Screenshot |
+|---|---|---|---|---|
+| Mobile Phone | Footer | Footer sections stack correctly without overlapping | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-footer.png) |
+| Tablet | Footer | Footer content adapts to available screen width | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-footer.png) |
+| Desktop | Footer | Footer content remains correctly aligned | Pass | ![screenshot](documentation/images/testing-screenshots/footer.png) |
