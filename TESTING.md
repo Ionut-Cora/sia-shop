@@ -290,3 +290,21 @@ The testing process focused on three main user groups:
 | US15 - Add Products | Authorised administrators can create products with the required product information, categories, prices, images and size options. Newly created products appear within the catalogue. | Pass |
 | US16 - Edit Products | Authorised administrators can update existing product information and the changes are reflected within the product catalogue. | Pass |
 | US17 - Delete Products | Authorised administrators can confirm product deletion and remove products from the database and product catalogue. | Pass |
+
+### Guest Customer User Stories
+
+The following functionality was evaluated from the perspective of an unauthenticated customer:
+- Browsing the product catalogue.
+- Viewing individual product details.
+- Browsing product categories.
+- Viewing discounted products.
+- Searching for products.
+- Sorting products.
+- Selecting product sizes and quantities.
+- Adding products to the shopping bag.
+- Updating shopping bag quantities.
+- Removing products from the shopping bag.
+- Completing guest checkout.
+- Receiving an order confirmation email.
+- Accessing the associated guest order confirmation page.
+- Registering for a customer account.
