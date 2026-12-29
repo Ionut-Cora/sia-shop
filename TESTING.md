@@ -158,3 +158,16 @@ Manual testing was performed to evaluate the main functionality available to gue
 | Payment Status | Refresh confirmation page after successful webhook processing | Order confirmation displays successful payment | Pass |
 | Duplicate Orders | Review database after successful payment retry | Additional duplicate order is not created | Pass |
 | Retry Confirmation Email | Complete a successful payment retry | Order confirmation email is received | Pass |
+
+### Guest Checkout
+
+| Feature | Test | Expected Result | Result |
+|---|---|---|---|
+| Guest Shopping | Add products while logged out | Products are added to the shopping bag | Pass |
+| Guest Checkout | Proceed to checkout while logged out | Checkout is available without registration | Pass |
+| Guest Payment | Submit valid checkout information and successful test payment | Payment is processed successfully | Pass |
+| Guest Webhook | Process successful guest payment event | Webhook returns a successful HTTP response | Pass |
+| Guest Confirmation | Complete guest payment | Guest order confirmation page is displayed | Pass |
+| Guest Confirmation Email | Complete successful guest payment | Guest customer receives confirmation email | Pass |
+| Guest Shopping Bag | Complete confirmed paid guest order | Shopping bag is cleared | Pass |
+| Guest Order | Review guest order in administration | Order is paid and is not associated with a registered user | Pass |
