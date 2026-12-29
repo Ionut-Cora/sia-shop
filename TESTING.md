@@ -437,3 +437,18 @@ Testing through browser device emulation does not replace testing on physical de
 | Desktop | Product Details | Product image and product information display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/product-details.png) |
 | Mobile Phone | Product Size and Quantity | Size selection and quantity controls remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-product-details.png) |
 | Mobile Phone | Add to Bag | Add to Bag button remains visible and usable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-product-details.png) |
+
+### Shopping Bag and Checkout
+
+| Device / Size | Area Tested | Expected Result | Result | Screenshot |
+|---|---|---|---|---|
+| Mobile Phone | Shopping Bag | Product information remains readable without horizontal overflow | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-shopping-bag.png) |
+| Tablet | Shopping Bag | Shopping bag content adapts correctly | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-shopping-bag.png) |
+| Desktop | Shopping Bag | Product information and order summary display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/shopping-bag.png) |
+| Mobile Phone | Quantity Controls | Quantity controls and update buttons remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-bag-controls.png) |
+| Mobile Phone | Remove Product | Remove product controls remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-bag-controls.png) |
+| Mobile Phone | Checkout | Checkout form and order summary adapt correctly | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-checkout.png) |
+| Tablet | Checkout | Delivery form and order summary remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-checkout.png) |
+| Desktop | Checkout | Checkout form and order summary display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/checkout-page.png) |
+| Mobile Phone | Stripe Payment Element | Payment fields remain visible and usable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-stripe-payment.png) |
+| Desktop | Order Confirmation | Order confirmation content displays correctly | Pass | ![screenshot](documentation/images/testing-screenshots/checkout-success.png) |
