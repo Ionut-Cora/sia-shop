@@ -375,13 +375,13 @@ Testing through browser device emulation does not replace testing on physical de
 
 | Device / Size | Area Tested | Expected Result | Result | Screenshot |
 |---|---|---|---|---|
-| Mobile Small - 320px | Homepage | Content remains readable without horizontal scrolling | Retest Required | ![screenshot](documentation/images/testing-screenshots/mobile-small-home.png) |
-| Mobile Medium - 375px | Homepage | Homepage sections adapt correctly to available screen width | Retest Required | ![screenshot](documentation/images/testing-screenshots/mobile-medium-home.png) |
-| Mobile Large - 425px | Homepage | Images, headings and buttons display correctly | Retest Required | ![screenshot](documentation/images/testing-screenshots/mobile-large-home.png) |
-| Tablet - 768px | Homepage | Homepage layout adapts correctly to tablet dimensions | Retest Required | ![screenshot](documentation/images/testing-screenshots/tablet-portrait-home.png) |
-| Tablet Landscape | Homepage | Content remains readable and correctly positioned | Retest Required | ![screenshot](documentation/images/testing-screenshots/tablet-landscape-home.png) |
-| Laptop - 1024px | Homepage | Desktop navigation and homepage content display correctly | Retest Required | ![screenshot](documentation/images/testing-screenshots/laptop-home.png) |
-| Desktop - 1440px | Homepage | Full desktop layout displays correctly | Retest Required | ![screenshot](documentation/images/testing-screenshots/chrome-desktop-home.png) |
+| Mobile Small - 320px | Homepage | Content remains readable without horizontal scrolling | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-small-home.png) |
+| Mobile Medium - 375px | Homepage | Homepage sections adapt correctly to available screen width | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-medium-home.png) |
+| Mobile Large - 425px | Homepage | Images, headings and buttons display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-large-home.png) |
+| Tablet - 768px | Homepage | Homepage layout adapts correctly to tablet dimensions | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-portrait-home.png) |
+| Tablet Landscape | Homepage | Content remains readable and correctly positioned | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-landscape-home.png) |
+| Laptop - 1024px | Homepage | Desktop navigation and homepage content display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/laptop-home.png) |
+| Desktop - 1440px | Homepage | Full desktop layout displays correctly | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-desktop-home.png) |
 | Large Desktop - 1920px | Homepage | Hero banner and homepage content remain correctly positioned | Pass | ![screenshot](documentation/images/testing-screenshots/large-desktop-layout.png) |
 
 ### Header and Navigation
@@ -393,8 +393,31 @@ Testing through browser device emulation does not replace testing on physical de
 | Mobile Phone | Navigation | Navigation menu opens correctly | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-navigation.png) |
 | Mobile Phone | Navigation | Navigation menu closes correctly | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-navigation-closed.png) |
 | Mobile Phone | Navigation Overlay | Expanded navigation does not push the homepage content down | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-navigation.png) |
-| Mobile Phone | Search Bar | Search input and submission button remain accessible | Retest Required | ![screenshot](documentation/images/testing-screenshots/mobile-navigation-closed.png) |
-| Tablet Portrait | Navigation | Collapsed navigation remains accessible | Retest Required | ![screenshot](documentation/images/testing-screenshots/tablet-navigation.png) |
-| Tablet Landscape | Navigation | Navigation adapts according to the available viewport width | Retest Required | ![screenshot](documentation/images/testing-screenshots/tablet-landscape-navigation.png) |
-| Laptop | Navigation | Desktop navigation links are displayed correctly | Retest Required | ![screenshot](documentation/images/testing-screenshots/navigation.png) |
-| Desktop | Navigation | Navigation links, dropdowns and search functionality remain accessible | Retest Required | ![screenshot](documentation/images/testing-screenshots/navigation.png) |
+| Mobile Phone | Search Bar | Search input and submission button remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-navigation-closed.png) |
+| Tablet Portrait | Navigation | Collapsed navigation remains accessible | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-navigation.png) |
+| Tablet Landscape | Navigation | Navigation adapts according to the available viewport width | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-landscape-navigation.png) |
+| Laptop | Navigation | Desktop navigation links are displayed correctly | Pass | ![screenshot](documentation/images/testing-screenshots/navigation.png) |
+| Desktop | Navigation | Navigation links, dropdowns and search functionality remain accessible | Pass | ![screenshot](documentation/images/testing-screenshots/navigation.png) |
+
+### Homepage Sections
+
+| Device / Size | Area Tested | Expected Result | Result | Screenshot |
+|---|---|---|---|---|
+| Mobile Phone | Hero Banner | Hero image, heading, description and button remain visible | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-hero-banner.png) |
+| Tablet | Hero Banner | Hero image and promotional content adapt to tablet dimensions | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-hero-banner.png) |
+| Desktop | Hero Banner | Hero image and promotional content display correctly | Pass | ![screenshot](documentation/images/testing-screenshots/hero-banner.png) |
+| Large Desktop | Hero Banner | Main subject of hero image remains appropriately positioned | Pass | ![screenshot](documentation/images/testing-screenshots/large-desktop-monitor-home.png) |
+| Mobile Phone | New Arrivals | Product cards adapt to available screen width | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-new-arrivals.png) |
+| Tablet | New Arrivals | Product cards remain readable and correctly aligned | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-new-arrivals.png) |
+| Desktop | New Arrivals | Product cards are displayed correctly | Pass | ![screenshot](documentation/images/testing-screenshots/new-arrivals.png) |
+| Mobile Phone | Latest Offers | Promotional product cards and prices remain readable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-latest-offers.png) |
+| Tablet | Latest Offers | Promotional product grid adapts correctly | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-latest-offers.png) |
+| Desktop | Latest Offers | Discounted products are displayed correctly | Pass | ![screenshot](documentation/images/testing-screenshots/latest-offers.png) |
+| Mobile Phone | Collections | Collection cards stack correctly | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-collections.png) |
+| Tablet | Collections | Collection cards adapt to available screen width | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-collections.png) |
+| Desktop | Collections | Collection cards display correctly in the desktop layout | Pass | ![screenshot](documentation/images/testing-screenshots/collections.png) |
+| Mobile Phone | Why Shop With Us | Benefit icons and descriptions remain readable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-why-shop-with-us.png) |
+| Tablet | Why Shop With Us | Benefit cards adapt correctly to tablet dimensions | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-why-shop-with-us.png) |
+| Desktop | Why Shop With Us | Four customer benefits are displayed correctly | Pass | ![screenshot](documentation/images/testing-screenshots/why-shop-with-us.png) |
+| Mobile Phone | About Section | Website information remains readable | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-about-section.png) |
+| Desktop | About Section | Website information remains correctly aligned | Pass | ![screenshot](documentation/images/testing-screenshots/about-section.png) |
