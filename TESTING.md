@@ -663,3 +663,27 @@ However, guest customers must not be able to access registered customer profiles
 | Attempt to access registered customer order history while logged out | Pass |
 | Attempt to access another guest customer's order confirmation page | Pass |
 | Attempt to access the administration interface while logged out | Pass |
+
+### Registered Customer Authorisation Testing
+
+Registered customers are permitted to access their personal profiles, manage their account information and view their own paid orders.
+Registered customers are not permitted to access personal information or order records belonging to other customers.
+
+| User Story | Result |
+|---|---|
+| Log in as a registered customer | Pass |
+| Access the authenticated customer's personal profile | Pass |
+| Save default delivery information | Pass |
+| Update existing default delivery information | Pass |
+| Confirm that saved delivery information is retained after logging out and logging in again | Pass |
+| Confirm that saved delivery information populates the checkout form | Pass |
+| Access personal email management functionality | Pass |
+| Access personal password management functionality | Pass |
+| View previous paid orders associated with the authenticated customer | Pass |
+| Open individual paid order details | Pass |
+| Confirm that pending orders are excluded from the paid order history | Pass |
+| Confirm that failed orders are excluded from the paid order history | Pass |
+| Attempt to access a non-existent order number | Pass |
+| Attempt to access another registered customer's order history record | Pass |
+| Confirm that unauthorised access to another customer's order is prevented | Pass |
+| Attempt to access the administration interface using an ordinary customer account | Pass |
