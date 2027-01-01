@@ -715,3 +715,26 @@ Unauthenticated users and normal registered users should not have the ability to
 | Attempt to access a direct product creation URL using an ordinary customer account | Pass |
 | Attempt to access a direct product editing URL using an ordinary customer account | Pass |
 | Attempt to access a direct product deletion URL using an ordinary customer account | Pass |
+
+---
+
+## Checks and Validation
+
+### Lighthouse
+
+I have used Google Lighthouse to evaluate the performance, accessibility, best practices and SEO of the Sia Shop website.
+
+| Page | Screenshot |
+|---|---|
+| Home | ![Home](./documentation/images/lighthouse_screenshots/lighthouse-home.png) |
+| Products | ![Products](./documentation/images/lighthouse_screenshots/lighthouse-products.png) |
+| Product Details | ![Product Details](./documentation/images/lighthouse_screenshots/lighthouse-product-details.png) |
+| Sale | ![Sale](./documentation/images/lighthouse_screenshots/lighthouse-products-sale.png) |
+| Shopping Bag | ![Shopping Bag](./documentation/images/lighthouse_screenshots/lighthouse-bag.png) |
+| Checkout | ![Checkout](./documentation/images/lighthouse_screenshots/lighthouse-checkout.png) |
+| My Profile | ![My Profile](./documentation/images/lighthouse_screenshots/lighthouse-profile.png) |
+| Register | ![Register](./documentation/images/lighthouse_screenshots/lighthouse-register.png) |
+| Login | ![Login](./documentation/images/lighthouse_screenshots/lighthouse-login.png) |
+| Logout | ![Logout](./documentation/images/lighthouse_screenshots/lighthouse-logout.png) |
+| Change Password | ![Change Password](./documentation/images/lighthouse_screenshots/lighthouse-password-change.png) |
+| Manage Email Addresses | ![Manage Email Addresses](./documentation/images/lighthouse_screenshots/lighthouse-accounts-email.png) |
