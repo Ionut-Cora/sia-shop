@@ -687,3 +687,31 @@ Registered customers are not permitted to access personal information or order r
 | Attempt to access another registered customer's order history record | Pass |
 | Confirm that unauthorised access to another customer's order is prevented | Pass |
 | Attempt to access the administration interface using an ordinary customer account | Pass |
+
+### Administrator Authorisation Testing
+
+The administrative product management functionality can only be accessed by authorised users and superusers using the correct Django permissions.
+Unauthenticated users and normal registered users should not have the ability to create, edit or delete products via the admin.
+
+| User Story | Result |
+|---|---|
+| Attempt to access the Django administration interface while logged out | Pass |
+| Confirm that the administration login page is displayed | Pass |
+| Attempt administration login using an ordinary registered customer account | Pass |
+| Confirm that administrative access is denied to the ordinary customer | Pass |
+| Log in using valid superuser credentials | Pass |
+| Confirm that the Django administration interface is accessible | Pass |
+| Access the product management section | Pass |
+| Access the category management section | Pass |
+| Access the order management section | Pass |
+| Access the registered customer and profile management sections | Pass |
+| Create a new temporary product | Pass |
+| Assign a product category and configure product information | Pass |
+| Update an existing product | Pass |
+| Delete a temporary product | Pass |
+| Log out of the administration interface | Pass |
+| Attempt to reopen a protected administration page after logging out | Pass |
+| Confirm that administrative authentication is required again | Pass |
+| Attempt to access a direct product creation URL using an ordinary customer account | Pass |
+| Attempt to access a direct product editing URL using an ordinary customer account | Pass |
+| Attempt to access a direct product deletion URL using an ordinary customer account | Pass |
