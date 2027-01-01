@@ -606,3 +606,21 @@ The application supports three main access levels:
 | Log out of an authenticated customer account | Pass |
 | Attempt to access the customer profile after logging out | Pass |
 | Confirm that protected functionality requires authentication | Pass |
+
+### Password Management Testing
+
+| User Story | Result |
+|---|---|
+| Open the password reset request page | Pass |
+| Submit a registered email address to request a password reset | Pass |
+| Receive a password reset email | Pass |
+| Follow the valid password reset link | Pass |
+| Attempt to reset the password using mismatched passwords | Pass |
+| Reset the password using valid matching passwords | Pass |
+| Attempt login using the previous password | Pass |
+| Log in successfully using the new password | Pass |
+| Attempt to reuse a previously completed password reset link | Pass |
+| Open the password change page while authenticated | Pass |
+| Attempt to change the password using an incorrect current password | Pass |
+| Change the password using the correct current password | Pass |
+| Confirm that the updated password can be used to authenticate | Pass |
