@@ -509,3 +509,65 @@ Additional improvements included:
 - Visible keyboard focus styling.
 
 The updated mobile navigation was visually reviewed during development.
+
+---
+
+## Cross-Browser Testing
+
+Cross-browser testing is used to evaluate the compatibility of Sia Shop across different web browsers, operating systems and devices.
+The aim of cross browser testing is to allow the user to utilise the website and complete the primary shopping processes using their preferred supported browser regardless of browser.
+Sia Shop aims to function across all current popular browsers using Django templates, JavaScript, Bootstrap 5, CSS3 and HTML5 to provide a uniform experience across all modern browsers.
+Chrome was used mainly for the development and testing of Sia Shop.
+Further cross browser testing will be carried out using Mozilla Firefox, Safari, Microsoft Edge and Chrome on Android.
+
+### Browser Compatibility Testing
+
+| Browser | Device | Page | Result | Screenshot |
+|---|---|---|---|---|
+| Google Chrome | Desktop | Homepage | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-desktop-home.png) |
+| Google Chrome | Desktop | Product Catalogue | Pass | ![screenshot](documentation/images/testing-screenshots/product-catalogue.png) |
+| Google Chrome | Desktop | Product Details | Pass | ![screenshot](documentation/images/testing-screenshots/product-details.png) |
+| Google Chrome | Desktop | Shopping Bag | Pass | ![screenshot](documentation/images/testing-screenshots/shopping-bag.png) |
+| Google Chrome | Desktop | Checkout | Pass | ![screenshot](documentation/images/testing-screenshots/checkout-page.png) |
+| Google Chrome | Desktop | Order Confirmation | Pass | ![screenshot](documentation/images/testing-screenshots/checkout_success.png) |
+| Google Chrome | Desktop | Customer Registration | Pass | ![screenshot](documentation/images/testing-screenshots/registration-page.png) |
+| Google Chrome | Desktop | Customer Login | Pass | ![screenshot](documentation/images/testing-screenshots/login-page.png) |
+| Google Chrome | Desktop | Customer Profile | Pass | ![screenshot](documentation/images/testing-screenshots/customer-profile.png) |
+| Google Chrome | Desktop | Order History | Pass | ![screenshot](documentation/images/testing-screenshots/order-history.png) |
+| Microsoft Edge | Desktop | Homepage | Pass | ![screenshot](documentation/images/testing-screenshots/edge-desktop-home.png) |
+| Microsoft Edge | Desktop | Product Catalogue | Pass | ![screenshot](documentation/images/testing-screenshots/edge-desktop-products.png) |
+| Microsoft Edge | Desktop | Product Details | Pass | ![screenshot](documentation/images/testing-screenshots/edge-desktop-product-details.png) |
+| Microsoft Edge | Desktop | Shopping Bag | Pass | ![screenshot](documentation/images/testing-screenshots/edge-desktop-bag.png) |
+| Microsoft Edge | Desktop | Checkout | Pass | ![screenshot](documentation/images/testing-screenshots/edge-desktop-checkout.png) |
+| Microsoft Edge | Desktop | Order Confirmation | Pass | ![screenshot](documentation/images/testing-screenshots/edge-desktop-checkout-success.png) |
+| Microsoft Edge | Desktop | Customer Registration | Pass | ![screenshot](documentation/images/testing-screenshots/edge-desktop-registration.png) |
+| Microsoft Edge | Desktop | Customer Login | Pass | ![screenshot](documentation/images/testing-screenshots/edge-desktop-login.png) |
+| Microsoft Edge | Desktop | Customer Profile | Pass | ![screenshot](documentation/images/testing-screenshots/edge-desktop-profile.png) |
+| Microsoft Edge | Desktop | Order History | Pass | ![screenshot](documentation/images/testing-screenshots/edge-desktop-order-history.png) |
+| Mozilla Firefox | Desktop | Homepage | Pass | ![screenshot](documentation/images/testing-screenshots/firefox-desktop-home.png) |
+| Mozilla Firefox | Desktop | Product Catalogue | Pass | ![screenshot](documentation/images/testing-screenshots/firefox-desktop-products.png) |
+| Mozilla Firefox | Desktop | Product Details | Pass | ![screenshot](documentation/images/testing-screenshots/firefox-desktop-product-details.png) |
+| Mozilla Firefox | Desktop | Shopping Bag | Pass | ![screenshot](documentation/images/testing-screenshots/firefox-desktop-bag.png) |
+| Mozilla Firefox | Desktop | Checkout | Pass | ![screenshot](documentation/images/testing-screenshots/firefox-desktop-checkout.png) |
+| Mozilla Firefox | Desktop | Order Confirmation | Pass | ![screenshot](documentation/images/testing-screenshots/firefox-desktop-checkout-success.png) |
+| Mozilla Firefox | Desktop | Customer Registration | Pass | ![screenshot](documentation/images/testing-screenshots/firefox-desktop-registration.png) |
+| Mozilla Firefox | Desktop | Customer Login | Pass | ![screenshot](documentation/images/testing-screenshots/firefox-desktop-login.png) |
+| Mozilla Firefox | Desktop | Customer Profile | Pass | ![screenshot](documentation/images/testing-screenshots/firefox-desktop-profile.png) |
+| Mozilla Firefox | Desktop | Logout | Pass | ![screenshot](documentation/images/testing-screenshots/firefox-desktop-logout.png) |
+| Safari | iPhone | Homepage | Pass | ![screenshot](documentation/images/testing-screenshots/safari-iphone-home.png) |
+| Safari | iPhone | Mobile Navigation | Pass | ![screenshot](documentation/images/testing-screenshots/safari-iphone-navigation.png) |
+| Safari | iPhone | Product Catalogue | Pass | ![screenshot](documentation/images/testing-screenshots/safari-iphone-products.png) |
+| Safari | iPhone | Product Details | Pass | ![screenshot](documentation/images/testing-screenshots/safari-iphone-product-details.png) |
+| Safari | iPhone | Shopping Bag | Pass | ![screenshot](documentation/images/testing-screenshots/safari-iphone-bag.png) |
+| Safari | iPhone | Checkout | Pass | ![screenshot](documentation/images/testing-screenshots/safari-iphone-checkout.png) |
+| Safari | iPhone | Order Confirmation | Pass | ![screenshot](documentation/images/testing-screenshots/safari-iphone-checkout-success.png) |
+| Safari | iPhone | Customer Login | Pass | ![screenshot](documentation/images/testing-screenshots/safari-iphone-login.png) |
+| Safari | iPhone | Customer Profile | Pass | ![screenshot](documentation/images/testing-screenshots/safari-iphone-profile.png) |
+| Google Chrome | Android | Homepage | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-home.png) |
+| Google Chrome | Android | Mobile Navigation | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-navigation.png) |
+| Google Chrome | Android | Product Catalogue | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-products.png) |
+| Google Chrome | Android | Product Details | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-product-details.png) |
+| Google Chrome | Android | Shopping Bag | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-bag.png) |
+| Google Chrome | Android | Checkout | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-checkout.png) |
+| Google Chrome | Android | Customer Login | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-login.png) |
+| Google Chrome | Android | Customer Profile | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-profile.png) |
