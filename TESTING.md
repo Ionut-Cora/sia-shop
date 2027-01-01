@@ -639,3 +639,27 @@ The application supports three main access levels:
 | Remove an additional email address | Pass |
 | Attempt to remove the only remaining email address | Pass |
 | Attempt to access email management while logged out | Pass |
+
+### Guest Customer Authorisation Testing
+
+Guest customers are permitted to browse products and complete purchases without creating an account.
+However, guest customers must not be able to access registered customer profiles, personal order histories or administrative functionality.
+
+| User Story | Result |
+|---|---|
+| Open the homepage while logged out | Pass |
+| Browse the product catalogue while logged out | Pass |
+| Open individual product details while logged out | Pass |
+| Search for products while logged out | Pass |
+| Add products to the shopping bag while logged out | Pass |
+| Update shopping bag quantities while logged out | Pass |
+| Remove products from the shopping bag while logged out | Pass |
+| Access checkout without creating an account | Pass |
+| Complete a successful guest test payment | Pass |
+| Access the associated guest order confirmation page | Pass |
+| Receive a guest order confirmation email | Pass |
+| Confirm that the guest order is not associated with a registered customer account | Pass |
+| Attempt to access the customer profile while logged out | Pass |
+| Attempt to access registered customer order history while logged out | Pass |
+| Attempt to access another guest customer's order confirmation page | Pass |
+| Attempt to access the administration interface while logged out | Pass |
