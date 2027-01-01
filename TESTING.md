@@ -624,3 +624,18 @@ The application supports three main access levels:
 | Attempt to change the password using an incorrect current password | Pass |
 | Change the password using the correct current password | Pass |
 | Confirm that the updated password can be used to authenticate | Pass |
+
+### Email Address Management Testing
+
+| User Story | Result |
+|---|---|
+| Open the email management page while authenticated | Pass |
+| View the existing primary email address | Pass |
+| Confirm that the existing email verification status is displayed | Pass |
+| Add an additional email address to the customer account | Pass |
+| Request another email verification message | Pass |
+| Verify the additional email address | Pass |
+| Change the primary email address to a verified secondary address | Pass |
+| Remove an additional email address | Pass |
+| Attempt to remove the only remaining email address | Pass |
+| Attempt to access email management while logged out | Pass |
