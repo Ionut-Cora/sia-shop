@@ -475,3 +475,37 @@ Testing through browser device emulation does not replace testing on physical de
 | Mobile Phone | Footer | Footer sections stack correctly without overlapping | Pass | ![screenshot](documentation/images/testing-screenshots/mobile-footer.png) |
 | Tablet | Footer | Footer content adapts to available screen width | Pass | ![screenshot](documentation/images/testing-screenshots/tablet-footer.png) |
 | Desktop | Footer | Footer content remains correctly aligned | Pass | ![screenshot](documentation/images/testing-screenshots/footer.png) |
+
+### Responsive Issues Identified During Development
+
+#### Homepage Hero Banner Cropping
+
+During responsive testing, an issue was identified where the homepage hero image was cropped incorrectly on larger desktop screens.
+The main subject of the image was not positioned appropriately when the available screen dimensions increased.
+
+The issue was addressed by:
+- Adjusting the hero banner background positioning.
+- Introducing additional responsive media queries.
+- Increasing the hero banner minimum height on larger desktop screens.
+- Adjusting mobile hero banner dimensions.
+- Applying a mobile-specific Cloudinary image transformation.
+- Adjusting the positioning of promotional content.
+
+The updated hero banner was visually reviewed and approved during development.
+
+#### Mobile Navigation Layout
+
+The original mobile navigation expanded by pushing the main website content further down the page.
+This created an undesirable layout shift when opening and closing the navigation menu.
+The navigation was updated to use an overlay-style layout on smaller screens.
+
+Additional improvements included:
+- Responsive navigation positioning.
+- Appropriate navigation stacking order.
+- Maximum navigation menu height.
+- Vertical scrolling within the expanded menu when required.
+- Improved navigation toggle icons.
+- Accessible navigation toggle labels.
+- Visible keyboard focus styling.
+
+The updated mobile navigation was visually reviewed during development.
