@@ -571,3 +571,38 @@ Further cross browser testing will be carried out using Mozilla Firefox, Safari,
 | Google Chrome | Android | Checkout | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-checkout.png) |
 | Google Chrome | Android | Customer Login | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-login.png) |
 | Google Chrome | Android | Customer Profile | Pass | ![screenshot](documentation/images/testing-screenshots/chrome-android-profile.png) |
+
+---
+
+## Authentication and Authorisation Testing
+Testing was carried out for authentication and authorisation to ensure that the customer accounts, private data, admin access and safe features are all managed correctly in Sia Shop.
+Customer registration, email verification, login, logout, password and security are all implemented using Django’s authentication system and Django Allauth.
+Authentication refers to verifying who a user is, and authorisation refers to what features and data once a user has been authenticated may be accessed.
+
+The application supports three main access levels:
+- Unauthenticated visitors and guest customers.
+- Authenticated registered customers.
+- Authorised administrators and superusers.
+
+### Authentication Testing
+
+| User Story | Result |
+|---|---|
+| Open the customer registration page while logged out | Pass |
+| Register a new customer account using valid information | Pass |
+| Attempt registration with empty required fields | Pass |
+| Attempt registration with mismatched passwords | Pass |
+| Attempt registration with mismatched email addresses | Pass |
+| Attempt registration using an existing username | Pass |
+| Attempt registration using an existing email address and confirm that a duplicate account is not created | Pass |
+| Receive an account verification email following registration | Pass |
+| Follow the verification link and verify the customer account | Pass |
+| Attempt to access authenticated functionality before email verification | Pass |
+| Log in using a valid username and password | Pass |
+| Log in using a valid email address and password | Pass |
+| Attempt login using an incorrect password | Pass |
+| Attempt login using a non-existent username | Pass |
+| Confirm that invalid login credentials do not authenticate the customer | Pass |
+| Log out of an authenticated customer account | Pass |
+| Attempt to access the customer profile after logging out | Pass |
+| Confirm that protected functionality requires authentication | Pass |
