@@ -50,6 +50,7 @@ def view_bag(request):
 
     return render(request, 'bag/bag.html', context)
 
+
 def add_to_bag(request, item_id):
     """Add a product to the shopping bag."""
 
@@ -63,7 +64,7 @@ def add_to_bag(request, item_id):
 
         if quantity < 1 or quantity > 99:
             return redirect('view_bag')
-        
+
         size = request.POST.get('size')
 
         if product.has_sizes:
@@ -72,7 +73,7 @@ def add_to_bag(request, item_id):
         else:
             if size:
                 return redirect('view_bag')
-            
+
         bag = request.session.get('bag', {})
         item_id = str(item_id)
 
@@ -111,6 +112,7 @@ def add_to_bag(request, item_id):
 
     return redirect('view_bag')
 
+
 def update_bag(request, item_id):
     """Update the quantity of an item in the shopping bag."""
 
@@ -140,6 +142,7 @@ def update_bag(request, item_id):
                 request.session['bag'] = bag
 
     return redirect('view_bag')
+
 
 def remove_from_bag(request, item_id):
     """Remove an item from the shopping bag."""
