@@ -826,3 +826,13 @@ The [CI Python Linter](https://pep8ci.herokuapp.com/) is used to validate the Py
 | `home/views.py` | ![Home Views](./documentation/images/python-linter-screenshots/home-views.png) |
 | `home/urls.py` | ![Home URLs](./documentation/images/python-linter-screenshots/home-urls.png) |
 | `home/apps.py` | ![Home Apps](./documentation/images/python-linter-screenshots/home-apps.png) |
+
+#### Products Application
+
+| File | Screenshot |
+|---|---|
+| `products/models.py` | ![Products Models](./documentation/images/python-linter-screenshots/products-models.png) |
+| `products/views.py` | ![Products Views](./documentation/images/python-linter-screenshots/products-views.png) |
+| `products/urls.py` | ![Products URLs](./documentation/images/python-linter-screenshots/products-urls.png) |
+| `products/admin.py` | ![Products Admin](./documentation/images/python-linter-screenshots/products-admin.png) |
+| `products/apps.py` | ![Products Apps](./documentation/images/python-linter-screenshots/products-apps.png) |
