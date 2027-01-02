@@ -794,3 +794,14 @@ The [WAVE Web Accessibility Evaluation Tool](https://wave.webaim.org/) is used t
 | Womens Clothing Page | ![Womens Clothing Page](./documentation/images/wave_screenshots/wave-womens-clothing.png) |
 
 ---
+
+### JSHint JavaScript Code Validation
+
+I have used the recommended [JSHint Validator](https://jshint.com/) to validate the custom JavaScript code used in the Sia Shop project.
+
+| File | Screenshot |
+|---|---|
+| Stripe Elements JavaScript | ![Stripe Elements](./documentation/images/jshint/stripe-elements.png) |
+| Email Removal Confirmation JavaScript | ![Email Removal Confirmation](./documentation/images/jshint/email-removal.png) |
+
+---

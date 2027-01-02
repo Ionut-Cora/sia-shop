@@ -1,6 +1,12 @@
+
+/* jshint esversion: 11 */
+/* global Stripe */
+
 const stripePublicKey = JSON.parse(document.getElementById('stripe-public-key').textContent);
 const clientSecret = JSON.parse(document.getElementById('client-secret').textContent);
+
 const stripe = Stripe(stripePublicKey);
+
 const appearance = {
     theme: 'stripe',
     variables: {
@@ -46,8 +52,8 @@ const elements = stripe.elements({
     clientSecret: clientSecret,
     appearance: appearance
 });
-const paymentElement = elements.create('payment');
 
+const paymentElement = elements.create('payment');
 paymentElement.mount('#payment-element');
 
 const paymentForm = document.getElementById('payment-form');
@@ -74,10 +80,12 @@ paymentForm.addEventListener('submit', async function(event) {
         }
 
         const formData = new FormData(paymentForm);
+
         const response = await fetch(window.location.href, {
             method: 'POST',
-            body: formData,
+            body: formData
         });
+
         const data = await response.json();
 
         if (!response.ok || !data.success) {
@@ -85,8 +93,10 @@ paymentForm.addEventListener('submit', async function(event) {
                 const errorMessages = [];
 
                 for (const field in data.errors) {
-                    for (const error of data.errors[field]) {
-                        errorMessages.push(error.message);
+                    if (Object.prototype.hasOwnProperty.call(data.errors, field)) {
+                        for (const error of data.errors[field]) {
+                            errorMessages.push(error.message);
+                        }
                     }
                 }
 
@@ -102,8 +112,8 @@ paymentForm.addEventListener('submit', async function(event) {
         const { error } = await stripe.confirmPayment({
             elements: elements,
             confirmParams: {
-                return_url: data.success_url,
-            },
+                return_url: data.success_url
+            }
         });
 
         if (error) {

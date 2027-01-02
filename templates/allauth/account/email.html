@@ -105,6 +105,9 @@
 {% block extra_body %}
 
     <script>
+        
+        /* jshint esversion: 11 */
+
         (function () {
             const removeButton = document.querySelector(
                 'button[name="action_remove"]'
@@ -122,6 +125,7 @@
                 });
             }
         })();
+
     </script>
 
 {% endblock %}
