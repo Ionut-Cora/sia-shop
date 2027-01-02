@@ -818,3 +818,11 @@ The [CI Python Linter](https://pep8ci.herokuapp.com/) is used to validate the Py
 | `sia_shop/urls.py` | ![URLs](./documentation/images/python-linter-screenshots/sia-shop-urls.png) |
 | `sia_shop/asgi.py` | ![ASGI](./documentation/images/python-linter-screenshots/sia-shop-asgi.png) |
 | `sia_shop/wsgi.py` | ![WSGI](./documentation/images/python-linter-screenshots/sia-shop-wsgi.png) |
+
+#### Home Application
+
+| File | Screenshot |
+|---|---|
+| `home/views.py` | ![Home Views](./documentation/images/python-linter-screenshots/home-views.png) |
+| `home/urls.py` | ![Home URLs](./documentation/images/python-linter-screenshots/home-urls.png) |
+| `home/apps.py` | ![Home Apps](./documentation/images/python-linter-screenshots/home-apps.png) |
