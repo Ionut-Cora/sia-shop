@@ -773,3 +773,24 @@ The [W3C CSS Validator](https://jigsaw.w3.org/css-validator/) is used to validat
 | `static/css/base.css` | ![CSS Validation](./documentation/images/w3c_css_validator/css-validator.png) |
 
 ---
+
+### WAVE Web Accessibility Evaluation
+
+The [WAVE Web Accessibility Evaluation Tool](https://wave.webaim.org/) is used to evaluate the accessibility of the Sia Shop website.
+
+| Page | Screenshot |
+|---|---|
+| Home | ![Home](./documentation/images/wave_screenshots/wave-home.png) |
+| Products | ![Products](./documentation/images/wave_screenshots/wave-products.png) |
+| Product Details | ![Product Details](./documentation/images/wave_screenshots/wave-product-details.png) |
+| Sale | ![Sale](./documentation/images/wave_screenshots/wave-sale.png) |
+| Shopping Bag | ![Shopping Bag](./documentation/images/wave_screenshots/wave-bag.png) |
+| Register | ![Register](./documentation/images/wave_screenshots/wave-register.png) |
+| Login | ![Login](./documentation/images/wave_screenshots/wave-login.png) |
+| Accessories Page | ![Accessories Page](./documentation/images/wave_screenshots/wave-accessories.png) |
+| Mens Accessories Page | ![Mens Accessories Page](./documentation/images/wave_screenshots/wave-mens-accessories.png) |
+| Womens Accessories Page | ![Womens Accessories Page](./documentation/images/wave_screenshots/wave-womens-accessories.png) |
+| Mens Clothing Page | ![Mens Clothing Page](./documentation/images/wave_screenshots/wave-mens-clothing.png) |
+| Womens Clothing Page | ![Womens Clothing Page](./documentation/images/wave_screenshots/wave-womens-clothing.png) |
+
+---
