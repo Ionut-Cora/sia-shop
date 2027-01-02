@@ -761,3 +761,15 @@ The [W3C Markup Validator](https://validator.w3.org/) is used to validate the re
 | Womens Accessories Page | ![Womens Accessories Page](./documentation/images/w3c_markup_validator/html-checker-womens-accessories.png) |
 | Mens Clothing Page | ![Mens Clothing Page](./documentation/images/w3c_markup_validator/html-checker-mens-clothing.png) |
 | Womens Clothing Page | ![Womens Clothing Page](./documentation/images/w3c_markup_validator/html-checker-womens-clothing.png) |
+
+---
+
+### W3C CSS Validator
+
+The [W3C CSS Validator](https://jigsaw.w3.org/css-validator/) is used to validate the custom CSS stylesheet.
+
+| File | Screenshot |
+|---|---|
+| `static/css/base.css` | ![CSS Validation](./documentation/images/w3c_css_validator/css-validator.png) |
+
+---
