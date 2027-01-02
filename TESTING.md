@@ -805,3 +805,16 @@ I have used the recommended [JSHint Validator](https://jshint.com/) to validate 
 | Email Removal Confirmation JavaScript | ![Email Removal Confirmation](./documentation/images/jshint/email-removal.png) |
 
 ---
+
+### CI Python Linter (PEP8)
+
+The [CI Python Linter](https://pep8ci.herokuapp.com/) is used to validate the Python code against the PEP8 style guidelines.
+
+#### Sia Shop
+
+| File | Screenshot |
+|---|---|
+| `sia_shop/settings.py` | ![Settings](./documentation/images/python-linter-screenshots/sia-shop-settings.png) |
+| `sia_shop/urls.py` | ![URLs](./documentation/images/python-linter-screenshots/sia-shop-urls.png) |
+| `sia_shop/asgi.py` | ![ASGI](./documentation/images/python-linter-screenshots/sia-shop-asgi.png) |
+| `sia_shop/wsgi.py` | ![WSGI](./documentation/images/python-linter-screenshots/sia-shop-wsgi.png) |
