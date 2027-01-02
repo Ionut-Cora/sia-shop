@@ -738,3 +738,26 @@ I have used Google Lighthouse to evaluate the performance, accessibility, best p
 | Logout | ![Logout](./documentation/images/lighthouse_screenshots/lighthouse-logout.png) |
 | Change Password | ![Change Password](./documentation/images/lighthouse_screenshots/lighthouse-password-change.png) |
 | Manage Email Addresses | ![Manage Email Addresses](./documentation/images/lighthouse_screenshots/lighthouse-accounts-email.png) |
+
+---
+
+### W3C Markup Validator
+
+The [W3C Markup Validator](https://validator.w3.org/) is used to validate the rendered HTML pages of the Sia Shop website.
+
+| Page | Screenshot |
+|---|---|
+| Home | ![Home](./documentation/images/w3c_markup_validator/html-checker-home.png) |
+| Products | ![Products](./documentation/images/w3c_markup_validator/html-checker-products.png) |
+| Sale | ![Sale](./documentation/images/w3c_markup_validator/html-checker-sale.png) |
+| Shopping Bag | ![Shopping Bag](./documentation/images/w3c_markup_validator/html-checker-bag.png) |
+| My Profile | ![My Profile](./documentation/images/w3c_markup_validator/html-checker-profile.png) |
+| Login | ![Login](./documentation/images/w3c_markup_validator/html-checker-login.png) |
+| Logout | ![Logout](./documentation/images/w3c_markup_validator/html-checker-logout.png) |
+| Change Password | ![Change Password](./documentation/images/w3c_markup_validator/html-checker-password-change.png) |
+| Manage Email Addresses | ![Manage Email Addresses](./documentation/images/w3c_markup_validator/html-checker-accounts-email.png) |
+| Accessories Page | ![Accessories Page](./documentation/images/w3c_markup_validator/html-checker-accessories.png) |
+| Mens Accessories Page | ![Mens Accessories Page](./documentation/images/w3c_markup_validator/html-checker-mens-accessories.png) |
+| Womens Accessories Page | ![Womens Accessories Page](./documentation/images/w3c_markup_validator/html-checker-womens-accessories.png) |
+| Mens Clothing Page | ![Mens Clothing Page](./documentation/images/w3c_markup_validator/html-checker-mens-clothing.png) |
+| Womens Clothing Page | ![Womens Clothing Page](./documentation/images/w3c_markup_validator/html-checker-womens-clothing.png) |
